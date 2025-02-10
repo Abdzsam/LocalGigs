@@ -16,10 +16,6 @@ default:
       - build/
       - app/build/
 
-before_script:
-  - export GRADLE_USER_HOME=$(pwd)/.gradle
-  - chmod +x ./gradlew
-
 stages:
   - build
   - test
