@@ -42,7 +42,7 @@ install-android:
     - curl --output android.zip "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
     - unzip -d android android.zip
     - rm android.zip
-    - yes | ./android/cmdline-tools/bin/sdkmanager --licenses --sdk_root="${PWD}/android"
+   # - yes | ./android/cmdline-tools/bin/sdkmanager --licenses --sdk_root="${PWD}/android"
     - yes | ./android/cmdline-tools/bin/sdkmanager --install --sdk_root="${PWD}/android" "platforms;android-35" "build-tools;35.0.0"
 
 
