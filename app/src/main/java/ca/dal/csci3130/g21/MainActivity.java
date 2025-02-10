@@ -86,7 +86,6 @@ public class MainActivity extends AppCompatActivity {
         getMenuInflater().inflate(R.menu.main, menu);
         MenuItem loginItem = menu.findItem(R.id.action_login);
 
-        // Set title based on user's login state
         if (mAuth.getCurrentUser() != null) {
             loginItem.setTitle("Logout");
         } else {
@@ -101,13 +100,11 @@ public class MainActivity extends AppCompatActivity {
         int id = item.getItemId();
         if (id == R.id.action_login) {
             if (mAuth.getCurrentUser() != null) {
-                // User is logged in → Log them out
                 mAuth.signOut();
                 Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(this, LoginActivity.class));
                 finish();
             } else {
-                // User is logged out → Redirect to login
                 startActivity(new Intent(this, LoginActivity.class));
             }
             return true;

@@ -79,7 +79,6 @@ public class LoginActivity extends AppCompatActivity {
                         startActivity(new Intent(LoginActivity.this, MainActivity.class));
                         finish();
                     } else {
-                        // Enhanced error handling
                         String error = task.getException() != null ?
                                 task.getException().getMessage() : "Unknown error occurred";
                         Toast.makeText(LoginActivity.this, "Login failed: " + error, Toast.LENGTH_LONG).show();
