@@ -1,4 +1,4 @@
-image: jangrewe/gitlab-ci-android
+image: cimg/android:2025.02.1
 
 variables:
   GRADLE_USER_HOME: ".gradle"
