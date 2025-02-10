@@ -1,4 +1,4 @@
-image: cimg/android:2025.02.1
+image: amazoncorretto:17.0.14-al2023-headless
 
 variables:
   GRADLE_USER_HOME: ".gradle"
