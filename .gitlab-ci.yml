@@ -39,7 +39,6 @@ install-android:
   script:
     - yum -y install unzip
     - echo "sdk.dir=${PWD}/android" > local.properties
-    - rm -r android/
     - curl --output android.zip "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
     - unzip -d android android.zip
     - rm android.zip
