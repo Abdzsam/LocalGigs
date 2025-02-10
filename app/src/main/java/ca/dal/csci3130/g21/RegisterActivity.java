@@ -22,30 +22,37 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
+        // Initialize UI components
         email = findViewById(R.id.email);
         password = findViewById(R.id.password);
         registerBtn = findViewById(R.id.registerBtn);
         loginLink = findViewById(R.id.loginLink);
 
+        // Initialize Firebase authentication
         mAuth = FirebaseAuth.getInstance();
 
+        // Handle register button click
         registerBtn.setOnClickListener(v -> registerUser());
 
+        // Redirect to login activity when login link is clicked
         loginLink.setOnClickListener(v -> {
             startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
             finish();
         });
     }
 
+    // Method to handle user registration
     private void registerUser() {
         String emailStr = email.getText().toString().trim();
         String passwordStr = password.getText().toString().trim();
 
+        // Ensure fields are not empty
         if (emailStr.isEmpty() || passwordStr.isEmpty()) {
             Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        // Register user in Firebase
         mAuth.createUserWithEmailAndPassword(emailStr, passwordStr)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
