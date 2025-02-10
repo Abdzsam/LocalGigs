@@ -32,8 +32,10 @@ stages:
 
 install-android:
   stage: setup
-  only:
-    changes: [".gitlab-ci.yml"]
+  rules:
+    - changes:
+        - gitlab-ci.yml
+
   script:
     - yum install unzip
     - echo "sdk.dir=${PWD}/android" > local.properties
