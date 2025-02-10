@@ -3,6 +3,7 @@ package ca.dal.csci3130.g21;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Menu;
+import android.widget.TextView;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
@@ -17,6 +18,8 @@ import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
+import ca.dal.csci3130.g21.data.JobPostingDataLayer;
+import ca.dal.csci3130.g21.data.JobPostingModel;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
