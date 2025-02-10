@@ -37,7 +37,7 @@ install-android:
         - .gitlab-ci.yml
 
   script:
-    - yum install unzip
+    - yum -y install unzip
     - echo "sdk.dir=${PWD}/android" > local.properties
     - curl --output android.zip "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
     - unzip -d android android.zip
