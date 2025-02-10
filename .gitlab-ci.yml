@@ -1,4 +1,4 @@
-image: amazoncorretto:17.0.14-al2023-headless
+image: amazoncorretto:17
 
 variables:
   GRADLE_USER_HOME: ".gradle"
