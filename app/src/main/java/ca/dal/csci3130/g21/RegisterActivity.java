@@ -52,6 +52,12 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
+        if (passwordStr.length() < 6) {
+            password.setError("Password must be ≥6 characters");
+            password.requestFocus();
+            return;
+        }
+
         // Register user in Firebase
         mAuth.createUserWithEmailAndPassword(emailStr, passwordStr)
                 .addOnCompleteListener(this, task -> {

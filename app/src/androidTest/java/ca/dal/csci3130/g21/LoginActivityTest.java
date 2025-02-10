@@ -89,4 +89,22 @@ public class LoginActivityTest {
         Intents.release();
     }
 
+    @Test
+    public void testWrongEmailFormatDoesNotLogin() {
+        ActivityScenario.launch(LoginActivity.class);
+        onView(withId(R.id.loginEmail))
+                .perform(typeText("userexample.com"), closeSoftKeyboard());
+        onView(withId(R.id.loginPassword))
+                .perform(typeText("password"), closeSoftKeyboard());
+        onView(withId(R.id.loginBtn)).perform(click());
+
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        onView(withId(R.id.loginBtn)).check(matches(isDisplayed()));
+    }
+
 }
