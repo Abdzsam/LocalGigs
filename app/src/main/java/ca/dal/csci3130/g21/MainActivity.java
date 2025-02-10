@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Menu;
 import android.widget.TextView;
+import android.os.Handler;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
@@ -58,6 +59,14 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(navigationView, navController);
 
         db = FirebaseDatabase.getInstance(dbURL);
+        JobPostingDataLayer crud = new JobPostingDataLayer(db);
+        crud.readFromDb();
+        TextView text = findViewById(R.id.text_home);
+
+        Handler temp = new Handler();
+        temp.postDelayed(() -> {
+            text.setText(crud.getJob().getJobName());
+        }, 10000);
     }
 
     @Override
