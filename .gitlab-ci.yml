@@ -34,7 +34,7 @@ install-android:
   stage: setup
   rules:
     - changes:
-        - gitlab-ci.yml
+        - .gitlab-ci.yml
 
   script:
     - yum install unzip
