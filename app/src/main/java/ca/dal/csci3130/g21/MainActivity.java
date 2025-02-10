@@ -6,10 +6,12 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.Menu;
 import android.widget.Button;
+import android.widget.Toast;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.Firebase;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -27,6 +29,8 @@ public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration mAppBarConfiguration;
     private ActivityMainBinding binding;
     private FirebaseDatabase db;
+    private FirebaseAuth mAuth;
+    private FirebaseAuth.AuthStateListener authStateListener;
     private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
 
     @Override
@@ -58,20 +62,54 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(navigationView, navController);
 
         db = FirebaseDatabase.getInstance(dbURL);
+
+        mAuth = FirebaseAuth.getInstance();
+
+        authStateListener = firebaseAuth -> invalidateOptionsMenu();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        mAuth.addAuthStateListener(authStateListener);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        mAuth.removeAuthStateListener(authStateListener);
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.main, menu);
+        MenuItem loginItem = menu.findItem(R.id.action_login);
+
+        // Set title based on user's login state
+        if (mAuth.getCurrentUser() != null) {
+            loginItem.setTitle("Logout");
+        } else {
+            loginItem.setTitle("Login");
+        }
+
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.action_login) {
-            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-            startActivity(intent);
+        int id = item.getItemId();
+        if (id == R.id.action_login) {
+            if (mAuth.getCurrentUser() != null) {
+                // User is logged in → Log them out
+                mAuth.signOut();
+                Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, LoginActivity.class));
+                finish();
+            } else {
+                // User is logged out → Redirect to login
+                startActivity(new Intent(this, LoginActivity.class));
+            }
             return true;
         }
         return super.onOptionsItemSelected(item);
