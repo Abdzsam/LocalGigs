@@ -8,19 +8,19 @@
       <SelectionState runConfigName="Quick_Cash">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="LoginActivityTest">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="testEmptyPasswordShowsError()">
+      <SelectionState runConfigName="testWrongEmailFormatDoesNotNavigate()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
       <SelectionState runConfigName="testLoginLinkNavigatesToLoginActivity()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="MainActivity">
+      <SelectionState runConfigName="testPasswordTooShortShowsError()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="testPasswordTooShortShowsError()">
+      <SelectionState runConfigName="testMissingUserTypeSelectionShowsError()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="testSuccessfulRegistrationWithEmployeeRole()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

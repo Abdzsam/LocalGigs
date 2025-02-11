@@ -20,6 +20,26 @@
         android:hint="Password"
         android:inputType="textPassword" />
 
+    <RadioGroup
+        android:id="@+id/userTypeGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="10dp">
+
+        <RadioButton
+            android:id="@+id/employeeRadio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Employee"/>
+
+        <RadioButton
+            android:id="@+id/employerRadio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Employer"/>
+    </RadioGroup>
+
     <Button
         android:id="@+id/registerBtn"
         android:layout_width="match_parent"
