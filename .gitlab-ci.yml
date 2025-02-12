@@ -17,8 +17,8 @@ default:
     - key:
         files:
           - .gitlab-ci.yml
-        paths:
-          - .gradle/
+      paths:
+        - .gradle/
 
 stages:
   - build
