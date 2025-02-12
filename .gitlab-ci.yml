@@ -1,7 +1,8 @@
-image: redemonbr/android-sdk:alpine-api-35
+image: redemonbr/android-sdk:debian-api-35
 
 variables:
   ASDK_ACCEPT_LICENSES: "yes"
+  ASDK_PROMPT_LICENSES: "no"
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
 workflow:
@@ -19,6 +20,9 @@ default:
           - .gitlab-ci.yml
       paths:
         - .gradle/
+
+before_script:
+
 
 stages:
   - build
