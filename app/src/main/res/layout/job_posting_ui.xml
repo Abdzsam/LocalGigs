@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <EditText
+        android:id="@+id/job_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Name of the Job"
+        android:inputType="text"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+
+    <EditText
+        android:id="@+id/employer_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Employer Name"
+        android:inputType="text"
+        app:layout_constraintTop_toBottomOf="@id/job_name"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+
+    <EditText
+        android:id="@+id/job_location"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Job Location"
+        android:inputType="text"
+        app:layout_constraintTop_toBottomOf="@id/employer_name"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+
+    <EditText
+        android:id="@+id/job_description"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Job Description"
+        android:inputType="textMultiLine"
+        app:layout_constraintTop_toBottomOf="@id/job_location"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+
+    <EditText
+        android:id="@+id/type_of_job"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Job Type"
+        android:inputType="text"
+        app:layout_constraintTop_toBottomOf="@id/job_description"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+
+    <EditText
+        android:id="@+id/job_requirements"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Job Requirements"
+        android:inputType="textMultiLine"
+        app:layout_constraintTop_toBottomOf="@id/type_of_job"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+
+    <EditText
+        android:id="@+id/pay"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Pay"
+        android:inputType="numberDecimal"
+        app:layout_constraintTop_toBottomOf="@id/job_requirements"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+
+    <EditText
+        android:id="@+id/date_of_posting"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Date of Posting"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@id/pay"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+
+    <EditText
+        android:id="@+id/deadline"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Deadline"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@id/date_of_posting"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+
+    <Button
+        android:id="@+id/job_post_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Post Job"
+        app:layout_constraintTop_toBottomOf="@id/deadline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
+</androidx.constraintlayout.widget.ConstraintLayout>
