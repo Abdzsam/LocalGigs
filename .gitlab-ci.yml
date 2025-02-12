@@ -1,7 +1,8 @@
-image: redemonbr/android-sdk:alpine-api-33
+image: redemonbr/android-sdk:alpine-api-35
 
 variables:
   ASDK_ACCEPT_LICENSES: "yes"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
 workflow:
   rules:
@@ -11,9 +12,13 @@ default:
   cache:
     - key: ${CI_COMMIT_REF_SLUG}
       paths:
-        - .gradle/
         - build/
         - app/build/
+    - key:
+        files:
+          - .gitlab-ci.yml
+        paths:
+          - .gradle/
 
 stages:
   - build

@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "ca.dal.csci3130.g21"
-    compileSdk = 33
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "ca.dal.csci3130.g21"
         minSdk = 28
-        targetSdk = 33
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
