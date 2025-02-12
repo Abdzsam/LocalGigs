@@ -59,12 +59,6 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(navigationView, navController);
 
         db = FirebaseDatabase.getInstance(dbURL);
-        /////////////////////
-        String a = "test";
-        JobPostingModel b = new JobPostingModel(a, a ,a, a ,a, a, 15.75, a, a);
-        JobPostingDataLayer c = new JobPostingDataLayer(db);
-        c.savePostToDb(b);
-        c.getAllPostsFromDb();
     }
 
     @Override

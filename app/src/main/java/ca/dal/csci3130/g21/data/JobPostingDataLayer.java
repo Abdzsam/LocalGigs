@@ -22,7 +22,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.GenericTypeIndicator;
 import com.google.firebase.database.ValueEventListener;
 
-public class JobPostingDataLayer {
+public class JobPostingDataLayer implements IJobPostingDataLayer {
 
     private FirebaseDatabase db;
     private DatabaseReference ref;
@@ -36,6 +36,7 @@ public class JobPostingDataLayer {
             postings = new HashMap<String, JobPostingModel>();
     }
 
+    @Override
     public void savePostToDb(JobPostingModel job) {
         SimpleDateFormat date = new SimpleDateFormat("kkmmssSSSddMMyyyy");
         String postId = date.format(new Date());
@@ -43,6 +44,7 @@ public class JobPostingDataLayer {
         ref.child(postId).setValue(job);
     }
 
+    @Override
     public void getAllPostsFromDb(){
         ref.addValueEventListener(new ValueEventListener() {
             @Override
@@ -70,6 +72,7 @@ public class JobPostingDataLayer {
         });
     }
     
+    @Override
     public void getAPostFromDb(String postId){
         ref.addValueEventListener(new ValueEventListener() {
             @Override
@@ -89,10 +92,12 @@ public class JobPostingDataLayer {
         });
     }
 
+    @Override
     public HashMap<String, JobPostingModel> getAllPosts(){
         return postings;
     }
     
+    @Override
     public JobPostingModel getPost(String postId) {
         if (postings.get(postId) == null) {
             return null;
