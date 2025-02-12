@@ -21,9 +21,6 @@ default:
       paths:
         - .gradle/
 
-before_script:
-
-
 stages:
   - build
   - test
@@ -32,6 +29,9 @@ compile:
   stage: build
   script:
     - ./gradlew build
+  artifacts:
+    paths:
+      - app/build/outputs/apk/**/*.apk
 
 
 unit_tests:
