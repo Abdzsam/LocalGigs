@@ -1,0 +1,47 @@
+image: redemonbr/android-sdk:debian-api-35
+
+variables:
+  ASDK_ACCEPT_LICENSES: "yes"
+  ASDK_PROMPT_LICENSES: "no"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+default:
+  cache:
+    - key: ${CI_COMMIT_SHA}
+      paths:
+        - build/
+        - app/build/
+    - key:
+        files:
+          - .gitlab-ci.yml
+      paths:
+        - .gradle/
+
+stages:
+  - build
+  - test
+
+compile:
+  stage: build
+  script:
+    - ./gradlew assembleDebug
+  artifacts:
+    paths:
+      - app/build/outputs/apk/**/*.apk
+
+
+unit_tests:
+  stage: test
+  script:
+    - ./gradlew testDebugUnitTest
+    - ./gradlew createDebugCoverageReport
+  artifacts:
+    reports:
+      junit: app/build/test-results/testDebugUnitTest/**/TEST-*.xml
+      coverage_report:
+        coverage_format: jacoco
+        path: app/build/reports/coverage/test/debug/report.xml
