@@ -13,4 +13,9 @@ public interface IPreferenceDatalayer {
      * @throws NullPointerException if newPrefs is null
      */
     void update(UserPreferences newPrefs);
+
+    /**
+     * Resets all preferences to default values
+     */
+    void reset();
 }
