@@ -46,7 +46,7 @@ install-android:
     - mv android/cmdline-tools/* android/latest
     - mv android/latest android/cmdline-tools/latest
    # - yes | ./android/cmdline-tools/bin/sdkmanager --licenses --sdk_root="${PWD}/android"
-    - yes  | ./android/cmdline-tools/latest/bin/sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+    - yes | ./android/cmdline-tools/latest/bin/sdkmanager yes | sdkmanager "platforms;android-35"
 
 
 
