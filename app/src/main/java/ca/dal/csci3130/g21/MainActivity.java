@@ -59,14 +59,12 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(navigationView, navController);
 
         db = FirebaseDatabase.getInstance(dbURL);
-        JobPostingDataLayer crud = new JobPostingDataLayer(db);
-        crud.readFromDb();
-        TextView text = findViewById(R.id.text_home);
-
-        Handler temp = new Handler();
-        temp.postDelayed(() -> {
-            text.setText(crud.getJob().getJobName());
-        }, 10000);
+        /////////////////////
+        String a = "test";
+        JobPostingModel b = new JobPostingModel(a, a ,a, a ,a, a, 15.75, a, a);
+        JobPostingDataLayer c = new JobPostingDataLayer(db);
+        c.savePostToDb(b);
+        c.getAllPostsFromDb();
     }
 
     @Override
