@@ -1,6 +1,7 @@
 package ca.dal.csci3130.g21;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 import android.content.Context;
 
@@ -39,4 +40,13 @@ public class PreferenceTests {
         assertEquals(15, layer.get().maxJobDistanceKm(), 0.0001);
     }
 
+    @Test
+    public void androidSharedPrefs_throwsWhenUpdatingWithNull() {
+        Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        var layer = new AndroidSharedPrefsDataLayer(appContext);
+
+        assertThrows(NullPointerException.class, () -> {
+            layer.update(null);
+        });
+    }
 }
