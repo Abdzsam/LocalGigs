@@ -38,6 +38,4 @@ public interface IJobPostingModel {
     String getDateOfPosting();
 
     String getDeadline();
-
-    String getPostId();
 }
