@@ -1,15 +1,11 @@
-image: amazoncorretto:17
+image: redemonbr/android-sdk:alpine-api-33
 
 variables:
-  GRADLE_USER_HOME: ".gradle"
-  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  ASDK_ACCEPT_LICENSES: "yes"
 
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-
-before_script:
-  - export ANDROID_HOME="${PWD}/android"
 
 default:
   cache:
@@ -18,37 +14,10 @@ default:
         - .gradle/
         - build/
         - app/build/
-    - key:
-        files:
-          - .gitlab-ci.yml
-      paths:
-        - android/
-        - local.properties
 
 stages:
-  - setup
   - build
   - test
-
-install-android:
-  stage: setup
-  rules:
-    - changes:
-        - .gitlab-ci.yml
-
-  script:
-    - yum -y install unzip
-    - echo "sdk.dir=${PWD}/android" > local.properties
-    - curl --output android.zip "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
-    - unzip -d android android.zip
-    - rm android.zip
-    - mkdir android/latest
-    - mv android/cmdline-tools/* android/latest
-    - mv android/latest android/cmdline-tools/latest
-   # - yes | ./android/cmdline-tools/bin/sdkmanager --licenses --sdk_root="${PWD}/android"
-    - yes | ./android/cmdline-tools/latest/bin/sdkmanager "platforms;android-35"
-
-
 
 compile:
   stage: build
