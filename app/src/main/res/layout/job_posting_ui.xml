@@ -5,7 +5,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <EditText
-        android:id="@+id/job_name"
+        android:id="@+id/job_name_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Name of the Job"
@@ -16,89 +16,89 @@
         android:layout_margin="16dp" />
 
     <EditText
-        android:id="@+id/employer_name"
+        android:id="@+id/employer_name_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Employer Name"
         android:inputType="text"
-        app:layout_constraintTop_toBottomOf="@id/job_name"
+        app:layout_constraintTop_toBottomOf="@id/job_name_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
 
     <EditText
-        android:id="@+id/job_location"
+        android:id="@+id/job_location_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Job Location"
         android:inputType="text"
-        app:layout_constraintTop_toBottomOf="@id/employer_name"
+        app:layout_constraintTop_toBottomOf="@id/employer_name_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
 
     <EditText
-        android:id="@+id/job_description"
+        android:id="@+id/job_description_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Job Description"
         android:inputType="textMultiLine"
-        app:layout_constraintTop_toBottomOf="@id/job_location"
+        app:layout_constraintTop_toBottomOf="@id/job_location_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
 
     <EditText
-        android:id="@+id/type_of_job"
+        android:id="@+id/type_of_job_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Job Type"
         android:inputType="text"
-        app:layout_constraintTop_toBottomOf="@id/job_description"
+        app:layout_constraintTop_toBottomOf="@id/job_description_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
 
     <EditText
-        android:id="@+id/job_requirements"
+        android:id="@+id/job_requirements_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Job Requirements"
         android:inputType="textMultiLine"
-        app:layout_constraintTop_toBottomOf="@id/type_of_job"
+        app:layout_constraintTop_toBottomOf="@id/type_of_job_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
 
     <EditText
-        android:id="@+id/pay"
+        android:id="@+id/pay_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Pay"
         android:inputType="numberDecimal"
-        app:layout_constraintTop_toBottomOf="@id/job_requirements"
+        app:layout_constraintTop_toBottomOf="@id/job_requirements_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
 
     <EditText
-        android:id="@+id/date_of_posting"
+        android:id="@+id/date_of_posting_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Date of Posting"
         android:inputType="date"
-        app:layout_constraintTop_toBottomOf="@id/pay"
+        app:layout_constraintTop_toBottomOf="@id/pay_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
 
     <EditText
-        android:id="@+id/deadline"
+        android:id="@+id/deadline_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Deadline"
         android:inputType="date"
-        app:layout_constraintTop_toBottomOf="@id/date_of_posting"
+        app:layout_constraintTop_toBottomOf="@id/date_of_posting_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
@@ -108,7 +108,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Post Job"
-        app:layout_constraintTop_toBottomOf="@id/deadline"
+        app:layout_constraintTop_toBottomOf="@id/deadline_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />

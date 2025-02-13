@@ -6,7 +6,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 import ca.dal.csci3130.g21.data.JobPostingRepository;
 
-public class JobPostingDisplayActivity extends AppCompatActivity {
+public class JobViewingActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

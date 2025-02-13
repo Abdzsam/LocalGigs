@@ -23,7 +23,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".JobPostingDisplayActivity" />
+        <activity android:name=".JobViewingActivity" />
+        <activity android:name=".JobPostingActivity"/>
     </application>
 
 </manifest>
