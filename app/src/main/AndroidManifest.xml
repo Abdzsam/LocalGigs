@@ -15,6 +15,10 @@
         android:theme="@style/Theme.QuickCash"
         tools:targetApi="31">
         <activity
+            android:name=".PreferencesActivity"
+            android:exported="false"
+            android:label="@string/title_activity_preferences" />
+        <activity
             android:name=".LoginActivity"
             android:exported="false" />
         <activity
