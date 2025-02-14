@@ -96,6 +96,13 @@ public class MainActivity extends AppCompatActivity {
         getMenuInflater().inflate(R.menu.main, menu);
         MenuItem loginItem = menu.findItem(R.id.action_login);
 
+        MenuItem prefsItem = menu.findItem(R.id.action_settings);
+        prefsItem.setOnMenuItemClickListener((i) -> {
+            var intent = new Intent(this, PreferencesActivity.class);
+            startActivity(intent);
+            return true;
+        });
+
         // Update menu title based on authentication state
         if (mAuth.getCurrentUser() != null) {
             loginItem.setTitle("Logout");
