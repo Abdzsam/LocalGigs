@@ -41,6 +41,8 @@ import com.google.android.material.snackbar.Snackbar;
 
 import org.w3c.dom.Text;
 
+import ca.dal.csci3130.g21.data.JobPostingDataLayer;
+import ca.dal.csci3130.g21.data.JobPostingModel;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
@@ -63,7 +65,10 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        // Set up toolbar for the activity
         setSupportActionBar(binding.appBarMain.toolbar);
+
+        // Floating Action Button click listener (currently a placeholder)
         binding.appBarMain.fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -72,6 +77,7 @@ public class MainActivity extends AppCompatActivity {
                         .setAnchorView(R.id.fab).show();
             }
         });
+        // Setup navigation drawer
         DrawerLayout drawer = binding.drawerLayout;
         NavigationView navigationView = binding.navView;
         // Passing each menu ID as a set of Ids because each
@@ -130,13 +136,42 @@ public class MainActivity extends AppCompatActivity {
  }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
+        // Inflate the menu (adds login/logout option in the toolbar)
         getMenuInflater().inflate(R.menu.main, menu);
+        MenuItem loginItem = menu.findItem(R.id.action_login);
+
+        // Update menu title based on authentication state
+        if (mAuth.getCurrentUser() != null) {
+            loginItem.setTitle("Logout");
+        } else {
+            loginItem.setTitle("Login");
+        }
+
         return true;
     }
 
     @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        // Handle login/logout action
+        if (id == R.id.action_login) {
+            if (mAuth.getCurrentUser() != null) {
+                mAuth.signOut();
+                Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, LoginActivity.class));
+                finish();
+            } else {
+                startActivity(new Intent(this, LoginActivity.class));
+            }
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+
+    @Override
     public boolean onSupportNavigateUp() {
+        // Handle navigation for the action bar
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         return NavigationUI.navigateUp(navController, mAppBarConfiguration)
                 || super.onSupportNavigateUp();
