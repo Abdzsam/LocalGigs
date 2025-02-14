@@ -30,14 +30,9 @@ public class PreferencesActivity extends AppCompatActivity {
         distanceSlider = findViewById(R.id.prefs_maxDistanceSlider);
         distanceText = findViewById(R.id.prefs_maxDistanceText);
 
-        int maxDistance = preferences.get().maxJobDistanceKm();
-        distanceSlider.setProgress(maxDistance);
-        updateText(maxDistance);
-
         distanceSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (!fromUser) return;
                 updateText(progress);
             }
 
@@ -54,7 +49,8 @@ public class PreferencesActivity extends AppCompatActivity {
             }
         });
 
-
+        int maxDistance = preferences.get().maxJobDistanceKm();
+        distanceSlider.setProgress(maxDistance);
     }
 
     @Override
