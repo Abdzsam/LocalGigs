@@ -13,21 +13,15 @@ import android.widget.SeekBar;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.UiController;
 import androidx.test.espresso.ViewAction;
-import androidx.test.espresso.action.ViewActions;
-import androidx.test.espresso.intent.Intents;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
-
-import com.google.android.material.slider.Slider;
 
 import org.hamcrest.BaseMatcher;
 import org.hamcrest.Description;
 import org.hamcrest.Matcher;
-import org.hamcrest.Matchers;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import java.lang.reflect.InvocationTargetException;
 
 import ca.dal.csci3130.g21.data.preferences.UserPreferences;
 import ca.dal.csci3130.g21.data.preferences.impl.AndroidSharedPrefsDataLayer;
@@ -60,8 +54,8 @@ public class PreferenceUITests {
                 .check(matches(new CheckSliderValue(EXPECTED)));
     }
 
-    private class SetSliderValue implements ViewAction {
-        private int value;
+    private static class SetSliderValue implements ViewAction {
+        private final int value;
 
         public SetSliderValue(int value) {
             this.value = value;
@@ -97,8 +91,8 @@ public class PreferenceUITests {
         }
     }
 
-    private class CheckSliderValue extends BaseMatcher<View> {
-        int expected;
+    private static class CheckSliderValue extends BaseMatcher<View> {
+        final int expected;
 
         public CheckSliderValue(int expected) {
             this.expected = expected;
