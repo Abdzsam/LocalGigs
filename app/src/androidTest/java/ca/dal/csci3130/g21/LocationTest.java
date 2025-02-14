@@ -29,8 +29,6 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
-import static org.mockito.Mockito.when;
-
 import android.location.Location;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
