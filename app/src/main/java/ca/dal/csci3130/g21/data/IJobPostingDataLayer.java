@@ -1,6 +1,6 @@
 package ca.dal.csci3130.g21.data;
 
-import java.util.HashMap;
+import java.util.Map;
 
 public interface IJobPostingDataLayer {
     /**
@@ -25,7 +25,7 @@ public interface IJobPostingDataLayer {
      * Gets all posts currently stored in JobPostingDataLayer.
      * @return Returns HashMap containing jobs stored in JobPostingDataLayer.
      */
-    HashMap<String, JobPostingModel> getAllPosts();
+    Map<String, JobPostingModel> getAllPosts();
 
     /**
      * Takes a ID of a post and returns the corresponding job posting stored in JobPostingDataLayer

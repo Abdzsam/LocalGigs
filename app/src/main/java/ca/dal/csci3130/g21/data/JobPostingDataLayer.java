@@ -93,8 +93,8 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     }
 
     @Override
-    public HashMap<String, JobPostingModel> getAllPosts(){
-        return postings;
+    public Map<String, JobPostingModel> getAllPosts(){
+        return Map.copyOf(postings);
     }
     
     @Override
