@@ -15,4 +15,6 @@
 
     <string name="preferences_max_distance">Maximum Job Distance</string>
     <string name="preferences_max_distance_number">%d km</string>
+
+    <string name="job_post_success">Post was created successfully.</string>
 </resources>
