@@ -13,7 +13,6 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
@@ -21,7 +20,7 @@ import ca.dal.csci3130.g21.data.JobPostingModel;
 import ca.dal.csci3130.g21.data.JobPostingRepository;
 
 @RunWith(AndroidJUnit4.class)
-public class Espresso {
+public class JobPostingTests {
 
     @Rule
     public ActivityScenarioRule<JobViewingActivity> activityRule = new ActivityScenarioRule<>(JobViewingActivity.class);
