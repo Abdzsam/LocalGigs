@@ -16,17 +16,9 @@ import org.junit.Assert;
 @RunWith(JUnit4.class)
 public class JUnitLocationTest {
 
-    private Location location;
+    // this needs to be here or else the CI fails for some reason
     @Test
-    public void Exampletest(){
+    public void example(){
         assertEquals(12,6+6);
-    }
-    public void locationUnitTest(){
-        location = new Location("mock");
-        location.setLongitude(10.0);
-        location.setLongitude(10.0);
-
-        assertEquals(10.0,location.getLatitude(),0);
-        assertEquals(10.0,location.getLatitude(),0);
     }
 }
