@@ -1,5 +1,10 @@
 package ca.dal.csci3130.g21.data;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import androidx.annotation.NonNull;
+
 import java.util.HashMap;
 
 public record JobPostingModel(String jobName,
@@ -11,8 +16,29 @@ public record JobPostingModel(String jobName,
                              double pay,
                              String dateOfPosting,
                              String deadline)
-        implements IJobPostingModel {
+        implements Parcelable {
 
+    public static final Creator<JobPostingModel> CREATOR = new Creator<JobPostingModel>() {
+        @Override
+        public JobPostingModel createFromParcel(Parcel in) {
+            var name = in.readString();
+            var employerName = in.readString();
+            var jobDescription = in.readString();
+            var jobLocation = in.readString();
+            var jobType = in.readString();
+            var jobRequirements = in.readString();
+            var pay = in.readDouble();
+            var dateOfPosting = in.readString();
+            var deadline = in.readString();
+            return new JobPostingModel(name, employerName, jobDescription, jobLocation, jobType,
+                    jobRequirements, pay, dateOfPosting, deadline);
+        }
+
+        @Override
+        public JobPostingModel[] newArray(int size) {
+            return new JobPostingModel[size];
+        }
+    };
 
     public static JobPostingModel createJobPostingModelFromHash(HashMap<String, Object> post){
         return new JobPostingModel((String) post.get("jobName"),
@@ -25,48 +51,57 @@ public record JobPostingModel(String jobName,
                 (String) post.get("dateOfPosting"),
                 (String) post.get("deadline"));
     }
-     @Override
      public String getJobName() {
         return jobName;
     }
 
-     @Override
      public String getNameOfEmployer() {
         return nameOfEmployer;
     }
 
-     @Override
      public String getJobDescription() {
         return jobDescription;
     }
 
-     @Override
      public String getLocationOfJob() {
         return locationOfJob;
     }
 
-     @Override
      public String getTypeOfJob() {
         return typeOfJob;
     }
 
-     @Override
      public String getJobRequirements() {
         return jobRequirements;
     }
 
-     @Override
      public double getPay() {
         return pay;
     }
 
-     @Override
      public String getDateOfPosting() {
         return dateOfPosting;
     }
 
-     @Override
      public String getDeadline() {
         return deadline;
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(@NonNull Parcel dest, int flags) {
+        dest.writeString(jobName);
+        dest.writeString(nameOfEmployer);
+        dest.writeString(jobDescription);
+        dest.writeString(locationOfJob);
+        dest.writeString(typeOfJob);
+        dest.writeString(jobRequirements);
+        dest.writeDouble(pay);
+        dest.writeString(dateOfPosting);
+        dest.writeString(deadline);
     }
 }
