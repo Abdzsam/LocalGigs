@@ -38,6 +38,7 @@ preference = { group = "androidx.preference", name = "preference", version.ref =
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 core = { group = "androidx.test", name = "core", version.ref = "core" }
 rules = { group = "androidx.test", name = "rules", version.ref = "rules" }
+uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
