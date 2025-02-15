@@ -3,18 +3,26 @@ package ca.dal.csci3130.g21;
 import android.os.Bundle;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.firebase.database.FirebaseDatabase;
+
+import ca.dal.csci3130.g21.data.IJobPostingDataLayer;
+import ca.dal.csci3130.g21.data.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 import ca.dal.csci3130.g21.data.JobPostingRepository;
 
 public class JobViewingActivity extends AppCompatActivity {
+
+
+    private IJobPostingDataLayer dataLayer;
+    public static final String TARGET_POST_ID = "post_id";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.job_viewing_ui);
 
-        JobPostingModel jobPosting = JobPostingRepository.getJobPosting();
-
+        JobPostingModel post = getIntent().getParcelableExtra(TARGET_POST_ID);
         TextView jobNameTextView = findViewById(R.id.job_name);
         TextView employerNameTextView = findViewById(R.id.employer_name);
         TextView jobLocationTextView = findViewById(R.id.job_location);
@@ -40,14 +48,14 @@ public class JobViewingActivity extends AppCompatActivity {
 
 
         // Displaying job posting details
-        jobNameTextView.setText("JOB NAME: " + jobPosting.getJobName());
-        employerNameTextView.setText("NAME OF EMPLOYER: " + jobPosting.getNameOfEmployer());
-        jobLocationTextView.setText("LOCATION OF JOB: "+jobPosting.getLocationOfJob());
-        jobDescriptionTextView.setText("JOB DESCRIPTION: "+jobPosting.getJobDescription());
-        typeOfJobTextView.setText("TYPE OF JOB: " +jobPosting.getTypeOfJob());
-        jobRequirementsTextView.setText("JOB REQUIREMENTS: "+jobPosting.getJobRequirements());
-        payTextView.setText("PAY : $" + jobPosting.getPay());
-        dateOfPostingTextView.setText("DATE OF POSTING: "+jobPosting.getDateOfPosting());
-        deadlineTextView.setText("DEADLINE: "+jobPosting.getDeadline());
+        jobNameTextView.setText("JOB NAME: " + post.getJobName());
+        employerNameTextView.setText("NAME OF EMPLOYER: " + post.getNameOfEmployer());
+        jobLocationTextView.setText("LOCATION OF JOB: "+post.getLocationOfJob());
+        jobDescriptionTextView.setText("JOB DESCRIPTION: "+post.getJobDescription());
+        typeOfJobTextView.setText("TYPE OF JOB: " +post.getTypeOfJob());
+        jobRequirementsTextView.setText("JOB REQUIREMENTS: "+post.getJobRequirements());
+        payTextView.setText("PAY : $" + post.getPay());
+        dateOfPostingTextView.setText("DATE OF POSTING: "+post.getDateOfPosting());
+        deadlineTextView.setText("DEADLINE: "+post.getDeadline());
     }
 }
