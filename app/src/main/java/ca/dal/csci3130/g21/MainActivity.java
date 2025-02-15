@@ -58,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
         binding.appBarMain.addPost.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (userRole.equals("Employer")){
+                if (userRole != null && userRole.equals("Employer")){
                     createJobPostingActivity();
                 }
                 else {

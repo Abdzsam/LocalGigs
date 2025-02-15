@@ -17,4 +17,5 @@
     <string name="preferences_max_distance_number">%d km</string>
 
     <string name="job_post_success">Post was created successfully.</string>
+    <string name="add_post_button">Add post button</string>
 </resources>
