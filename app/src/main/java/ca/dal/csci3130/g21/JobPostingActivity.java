@@ -7,12 +7,16 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
+
 import ca.dal.csci3130.g21.data.FakeJobPostingDataLayer;
+import ca.dal.csci3130.g21.data.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 
 public class JobPostingActivity extends AppCompatActivity {
 
-    private FakeJobPostingDataLayer fakeDataLayer;
+    private JobPostingDataLayer dataLayer;
 
     private EditText jobNameEditText;
     private EditText employerNameEditText;
@@ -23,6 +27,8 @@ public class JobPostingActivity extends AppCompatActivity {
     private EditText payEditText;
     private EditText dateOfPostingEditText;
     private EditText deadlineEditText;
+    private FirebaseDatabase db;
+    private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,7 +36,7 @@ public class JobPostingActivity extends AppCompatActivity {
         setContentView(R.layout.job_posting_ui);
 
         // Initializing the Fake Data Layer
-        fakeDataLayer = new FakeJobPostingDataLayer();
+        dataLayer = new JobPostingDataLayer(FirebaseDatabase.getInstance(dbURL));
 
         // Binding UI elements
         jobNameEditText = findViewById(R.id.job_name_posting);
@@ -77,7 +83,7 @@ public class JobPostingActivity extends AppCompatActivity {
         );
 
         // Save the new job posting to the fake data layer
-        fakeDataLayer.savePostToDb(newJobPosting);
+        dataLayer.savePostToDb(newJobPosting);
 
         Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
 
