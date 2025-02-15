@@ -13,6 +13,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import com.google.firebase.Firebase;
 import com.google.firebase.database.DataSnapshot;
@@ -38,8 +39,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
 
     @Override
     public void savePostToDb(JobPostingModel job) {
-        SimpleDateFormat date = new SimpleDateFormat("kkmmssSSSddMMyyyy");
-        String postId = date.format(new Date());
+        String postId = UUID.randomUUID().toString();
 
         ref.child(postId).setValue(job);
     }
