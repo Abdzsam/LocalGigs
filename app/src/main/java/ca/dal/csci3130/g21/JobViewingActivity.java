@@ -15,7 +15,7 @@ public class JobViewingActivity extends AppCompatActivity {
 
 
     private IJobPostingDataLayer dataLayer;
-    public final String TARGET_POST_ID = "post_id";
+    public static final String TARGET_POST_ID = "post_id";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
