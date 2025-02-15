@@ -22,7 +22,7 @@ public class JobViewingActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.job_viewing_ui);
 
-        JobPostingModel post = savedInstanceState.getParcelable(TARGET_POST_ID);
+        JobPostingModel post = getIntent().getParcelableExtra(TARGET_POST_ID);
         TextView jobNameTextView = findViewById(R.id.job_name);
         TextView employerNameTextView = findViewById(R.id.employer_name);
         TextView jobLocationTextView = findViewById(R.id.job_location);
