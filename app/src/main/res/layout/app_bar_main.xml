@@ -29,6 +29,7 @@
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="@dimen/fab_margin"
         android:layout_marginBottom="16dp"
+        android:contentDescription="@string/add_post_button"
         app:srcCompat="@android:drawable/ic_input_add" />
 
     <TextView
@@ -37,11 +38,12 @@
         android:layout_height="wrap_content"
         android:text="Location "
         android:textColor="#f5f5f5" />
+
     <Button
         android:id="@+id/locationButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|right"
+        android:layout_gravity="bottom|left"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:text="Location"/>

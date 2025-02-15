@@ -52,6 +52,7 @@ dependencies {
     implementation(libs.play.services.location)
     implementation(libs.activity)
     implementation(libs.preference)
+    implementation(libs.uiautomator)
     testImplementation(libs.junit)
     testImplementation(libs.core)
     testImplementation(libs.rules)
