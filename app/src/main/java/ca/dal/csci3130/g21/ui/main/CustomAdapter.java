@@ -10,9 +10,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import ca.dal.csci3130.g21.R;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 
-public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder{
+public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder> {
 
-    private JobPostingModel post;
+    private final JobPostingModel post;
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         private final TextView textView;
