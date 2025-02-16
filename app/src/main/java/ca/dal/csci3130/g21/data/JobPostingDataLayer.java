@@ -1,21 +1,13 @@
 package ca.dal.csci3130.g21.data;
 
-import android.os.Bundle;
-import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 
-import java.sql.DatabaseMetaData;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import com.google.firebase.Firebase;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -30,6 +22,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     private HashMap<String, JobPostingModel> postings;
 
     private HashMap<String, HashMap<String, JobPostingModel>> tester;
+    private ArrayList<Runnable> runnables = new ArrayList<>();
 
     public JobPostingDataLayer(FirebaseDatabase db){
             this.db = db;
@@ -62,6 +55,10 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                     
                     //Puts post into postings HashMap for retrieval
                     postings.put(postId, p);
+                }
+
+                for (Runnable runnable : runnables){
+                    runnable.run();
                 }
             }
 
@@ -106,5 +103,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
         return postings.get(postId); 
     }
 
-
+    public void addPostChangeListener(Runnable runnable){
+        runnables.add(runnable);
+    }
 }

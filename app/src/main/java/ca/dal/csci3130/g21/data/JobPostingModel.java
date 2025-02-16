@@ -47,7 +47,7 @@ public record JobPostingModel(String jobName,
                 (String)  post.get("locationOfJob"),
                 (String) post.get("typeOfJob"),
                 (String) post.get("jobRequirements"),
-                (double) post.get("pay"),
+                new Double(post.get("pay").toString()),
                 (String) post.get("dateOfPosting"),
                 (String) post.get("deadline"));
     }

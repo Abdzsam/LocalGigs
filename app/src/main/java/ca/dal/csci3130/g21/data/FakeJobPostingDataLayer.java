@@ -35,4 +35,9 @@ public class FakeJobPostingDataLayer implements IJobPostingDataLayer {
     public JobPostingModel getPost(String postId) {
         return postings.get(postId);
     }
+
+    @Override
+    public void addPostChangeListener(Runnable runnable) {
+
+    }
 }
