@@ -87,7 +87,7 @@ public class JobPostingActivity extends AppCompatActivity {
 
         Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
 
-        // Optionally, redirect back to JobPostingDisplayActivity or other activity
-//        finish();
+        //Redirect back to JobPostingDisplayActivity or other activity
+        finish();
     }
 }
