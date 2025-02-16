@@ -7,8 +7,6 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.Map;
-
 import ca.dal.csci3130.g21.R;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 
@@ -17,16 +15,36 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder
     private final JobPostingModel[] posts;
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        private final TextView textView;
+        private final TextView title;
+        private final TextView pay;
+        private final TextView description;
+
+        private final TextView location;
+
 
         public ViewHolder(View view) {
             super (view);
 
-            textView = (TextView) view.findViewById(R.id.post_text);
+            title = (TextView) view.findViewById(R.id.post_text);
+            pay = (TextView) view.findViewById(R.id.post_pay);
+            description = (TextView) view.findViewById(R.id.post_description);
+            location = (TextView) view.findViewById(R.id.post_location);
         }
 
-        public TextView getTextView(){
-            return  textView;
+        public TextView getTitle(){
+            return title;
+        }
+
+        public TextView getPay(){
+            return pay;
+        }
+
+        public TextView getDescription(){
+            return description;
+        }
+
+        public TextView getLocation(){
+            return location;
         }
     }
 
@@ -44,7 +62,11 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder
 
     @Override
     public void onBindViewHolder(ViewHolder viewHolder, final int position){
-        viewHolder.getTextView().setText(posts[position].getJobName());
+        var pay = "$" + posts[position].getPay();
+        viewHolder.getTitle().setText(posts[position].getJobName());
+        viewHolder.getPay().setText(pay);
+        viewHolder.getDescription().setText(posts[position].getJobDescription());
+        viewHolder.getLocation().setText(posts[position].getLocationOfJob());
     }
 
     @Override
