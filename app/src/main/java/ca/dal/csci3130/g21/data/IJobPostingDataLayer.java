@@ -33,4 +33,6 @@ public interface IJobPostingDataLayer {
      * @return Returns job stored in JobPostingDataLayer matching the postId
      */
     JobPostingModel getPost(String postId);
+
+    void addPostChangeListener(Runnable runnable);
 }

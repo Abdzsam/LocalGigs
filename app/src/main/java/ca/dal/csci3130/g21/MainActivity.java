@@ -2,6 +2,7 @@ package ca.dal.csci3130.g21;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.Menu;
@@ -97,8 +98,14 @@ public class MainActivity extends AppCompatActivity {
 
         postingDataLayer = new JobPostingDataLayer(db);
 
-        var posts = getPosts();
-        createPosts(posts);
+        /*Handler handler = new Handler();
+        handler.postDelayed(() -> , 5000);*/
+        postingDataLayer.getAllPostsFromDb();
+
+        postingDataLayer.addPostChangeListener(() -> {
+            var posts = getPosts();
+            createPosts(posts);
+        });
     }
 
     @Override
@@ -171,13 +178,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public JobPostingModel[] getPosts(){
-       var posts = postingDataLayer.getAllPosts();
-       var postsArray = new JobPostingModel[posts.entrySet().toArray().length];
-       int i = 0;
-       for (Object post : posts.entrySet().toArray()){
-           postsArray[i] = (JobPostingModel) post;
-           ++i;
-       }
+        var posts = postingDataLayer.getAllPosts();
+        var postsArray = new JobPostingModel[posts.entrySet().toArray().length];
+        int i = 0;
+
+        for (var post : posts.values()){
+            postsArray[i] = post;
+            ++i;
+        }
+
         return postsArray;
     }
 
