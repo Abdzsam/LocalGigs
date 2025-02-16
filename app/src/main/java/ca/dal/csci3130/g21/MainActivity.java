@@ -26,12 +26,16 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Map;
 import java.util.Objects;
 
 import ca.dal.csci3130.g21.data.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
+import ca.dal.csci3130.g21.ui.main.CustomAdapter;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -42,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
     private FirebaseAuth.AuthStateListener authStateListener;
     private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
     private String userRole;
+    private JobPostingDataLayer postingDataLayer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -87,7 +92,13 @@ public class MainActivity extends AppCompatActivity {
         // Listen for authentication state changes
         authStateListener = firebaseAuth -> invalidateOptionsMenu();
 
+        // Gets current user role
         getUserRole();
+
+        postingDataLayer = new JobPostingDataLayer(db);
+
+        var posts = getPosts();
+        createPosts(posts);
     }
 
     @Override
@@ -157,6 +168,23 @@ public class MainActivity extends AppCompatActivity {
     public void createJobPostingActivity(){
         Intent intent = new Intent(this, JobPostingActivity.class);
         startActivity(intent);
+    }
+
+    public JobPostingModel[] getPosts(){
+       var posts = postingDataLayer.getAllPosts();
+       var postsArray = new JobPostingModel[posts.entrySet().toArray().length];
+       int i = 0;
+       for (Object post : posts.entrySet().toArray()){
+           postsArray[i] = (JobPostingModel) post;
+           ++i;
+       }
+        return postsArray;
+    }
+
+    public void createPosts(JobPostingModel[] posts){
+        RecyclerView recyclerView = findViewById(R.id.recycler_view);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(new CustomAdapter(posts));
     }
 
     public void getUserRole(){

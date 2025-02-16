@@ -7,12 +7,14 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Map;
+
 import ca.dal.csci3130.g21.R;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 
 public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder> {
 
-    private final JobPostingModel post;
+    private final JobPostingModel[] posts;
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         private final TextView textView;
@@ -28,8 +30,8 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder
         }
     }
 
-    public CustomAdapter(JobPostingModel post){
-        this.post = post;
+    public CustomAdapter(JobPostingModel[] posts){
+        this.posts = posts;
     }
 
     @Override
@@ -42,12 +44,12 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder
 
     @Override
     public void onBindViewHolder(ViewHolder viewHolder, final int position){
-        viewHolder.getTextView().setText(post.getJobName());
+        viewHolder.getTextView().setText(posts[position].getJobName());
     }
 
     @Override
     public int getItemCount(){
-        return post.getJobName().length();
+        return posts.length;
     }
 
 }
