@@ -1,0 +1,41 @@
+package ca.dal.csci3130.g21;
+
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+
+import android.content.Intent;
+import android.os.Parcelable;
+
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import ca.dal.csci3130.g21.data.JobPostingRepository;
+
+@RunWith(AndroidJUnit4.class)
+public class JobUITests {
+
+    @Test
+    public void testJobPostingDetailsDisplayed() {
+        ActivityScenario.launch(new Intent(InstrumentationRegistry.getInstrumentation().getTargetContext(), JobViewingActivity.class)
+                .putExtra(JobViewingActivity.TARGET_POST_ID, (Parcelable) JobPostingRepository.getJobPosting()));
+        var jobPosting = JobPostingRepository.getJobPosting();
+
+        onView(withId(R.id.job_name)).check(matches(withText("JOB NAME: " + jobPosting.getJobName())));
+        onView(withId(R.id.employer_name)).check(matches(withText("NAME OF EMPLOYER: " + jobPosting.getNameOfEmployer())));
+        onView(withId(R.id.job_location)).check(matches(withText("LOCATION OF JOB: " + jobPosting.getLocationOfJob())));
+        onView(withId(R.id.job_description)).check(matches(withText("JOB DESCRIPTION: " + jobPosting.getJobDescription())));
+        onView(withId(R.id.type_of_job)).check(matches(withText("TYPE OF JOB: " + jobPosting.getTypeOfJob())));
+        onView(withId(R.id.job_requirements)).check(matches(withText("JOB REQUIREMENTS: " + jobPosting.getJobRequirements())));
+        onView(withId(R.id.pay)).check(matches(withText("PAY : $" + jobPosting.getPay())));
+        onView(withId(R.id.date_of_posting)).check(matches(withText("DATE OF POSTING: " + jobPosting.getDateOfPosting())));
+        onView(withId(R.id.deadline)).check(matches(withText("DEADLINE: " + jobPosting.getDeadline())));
+    }
+}

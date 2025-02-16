@@ -5,9 +5,22 @@
     <string name="nav_header_title">Android Studio</string>
     <string name="nav_header_subtitle">android.studio@android.com</string>
     <string name="nav_header_desc">Navigation header</string>
-    <string name="action_settings">Settings</string>
+    <string name="action_settings">Preferences</string>
+    <string name="post_placeholder">Title of Job Post</string>
+    <string name="post_placeholder_pay">$</string>
+    <string name="post_placeholder_description">This is a description</string>
+    <string name="post_placeholder_location">Sunset Boulevard</string>
+
 
     <string name="menu_home">Home</string>
     <string name="menu_gallery">Gallery</string>
     <string name="menu_slideshow">Slideshow</string>
+
+    <string name="preferences_title">Preferences</string>
+
+    <string name="preferences_max_distance">Maximum Job Distance</string>
+    <string name="preferences_max_distance_number">%d km</string>
+
+    <string name="job_post_success">Post was created successfully.</string>
+    <string name="add_post_button">Add post button</string>
 </resources>
