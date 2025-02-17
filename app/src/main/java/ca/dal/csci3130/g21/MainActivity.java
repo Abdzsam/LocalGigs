@@ -1,14 +1,21 @@
 package ca.dal.csci3130.g21;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.Location;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.Menu;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.Firebase;
@@ -21,6 +28,8 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -49,6 +58,13 @@ public class MainActivity extends AppCompatActivity {
     private String userRole;
     private JobPostingDataLayer postingDataLayer;
 
+    FusedLocationProviderClient mFusedLocationClient;
+    TextView locationTextView;
+    Button locationButton;
+
+    int LOCATION_PERMISSION_REQUEST_CODE=1;
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -73,6 +89,26 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+
+        mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+        locationButton= findViewById(R.id.locationButton);
+
+        locationTextView = findViewById(R.id.locationTextView);
+        locationButton = findViewById(R.id.locationButton);
+
+        locationButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                    ActivityCompat.requestPermissions(MainActivity.this, new String[]{
+                            Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
+                } else {
+                    getLocation();
+                }
+            }
+        });
+
+
         // Setup navigation drawer
         DrawerLayout drawer = binding.drawerLayout;
         NavigationView navigationView = binding.navView;
@@ -107,6 +143,26 @@ public class MainActivity extends AppCompatActivity {
             createPosts(posts);
         });
     }
+
+    public void getLocation(){
+
+        if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        mFusedLocationClient.getLastLocation().addOnSuccessListener(new OnSuccessListener<Location>() {
+            @Override
+            public void onSuccess(Location location) {
+                if (location != null) {
+                    String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
+                    locationButton.setText(locationMess);
+                    Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+    }
+
 
     @Override
     protected void onStart() {
