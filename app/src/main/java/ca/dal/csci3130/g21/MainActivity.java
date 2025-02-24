@@ -5,12 +5,10 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.Menu;
 import android.widget.Button;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -18,7 +16,6 @@ import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
-import com.google.firebase.Firebase;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -39,30 +36,23 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.Map;
-import java.util.Objects;
-
 import ca.dal.csci3130.g21.data.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
 import ca.dal.csci3130.g21.ui.main.CustomAdapter;
 
 public class MainActivity extends AppCompatActivity {
-
     private AppBarConfiguration mAppBarConfiguration;
-    private ActivityMainBinding binding;
     private FirebaseDatabase db;
     private FirebaseAuth mAuth;
     private FirebaseAuth.AuthStateListener authStateListener;
-    private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
     private String userRole;
     private JobPostingDataLayer postingDataLayer;
 
-    FusedLocationProviderClient mFusedLocationClient;
-    TextView locationTextView;
-    Button locationButton;
+    private FusedLocationProviderClient mFusedLocationClient;
+    private Button locationButton;
 
-    int LOCATION_PERMISSION_REQUEST_CODE=1;
+    private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
 
 
     @Override
@@ -70,7 +60,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         // Binding UI components using ViewBinding
-        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        ca.dal.csci3130.g21.databinding.ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         // Set up toolbar for the activity
@@ -93,7 +83,6 @@ public class MainActivity extends AppCompatActivity {
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         locationButton= findViewById(R.id.locationButton);
 
-        locationTextView = findViewById(R.id.locationTextView);
         locationButton = findViewById(R.id.locationButton);
 
         locationButton.setOnClickListener(new View.OnClickListener() {
@@ -123,7 +112,7 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(navigationView, navController);
 
         // Initialize Firebase database connection
-        db = FirebaseDatabase.getInstance(dbURL);
+        db = FirebaseDatabase.getInstance();
         mAuth = FirebaseAuth.getInstance();
 
         // Listen for authentication state changes
@@ -144,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    public void getLocation(){
+    private void getLocation(){
 
         if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
@@ -228,12 +217,12 @@ public class MainActivity extends AppCompatActivity {
                 || super.onSupportNavigateUp();
     }
 
-    public void createJobPostingActivity(){
+    private void createJobPostingActivity() {
         Intent intent = new Intent(this, JobPostingActivity.class);
         startActivity(intent);
     }
 
-    public JobPostingModel[] getPosts(){
+    private JobPostingModel[] getPosts(){
         var posts = postingDataLayer.getAllPosts();
         var postsArray = new JobPostingModel[posts.entrySet().toArray().length];
         int i = 0;
@@ -246,13 +235,13 @@ public class MainActivity extends AppCompatActivity {
         return postsArray;
     }
 
-    public void createPosts(JobPostingModel[] posts){
+    private void createPosts(JobPostingModel[] posts){
         RecyclerView recyclerView = findViewById(R.id.recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(new CustomAdapter(posts));
     }
 
-    public void getUserRole(){
+    private void getUserRole(){
         try{
             FirebaseUser user = mAuth.getCurrentUser();
             String userId = user.getUid();

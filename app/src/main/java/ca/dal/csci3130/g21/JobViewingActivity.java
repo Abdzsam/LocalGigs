@@ -4,17 +4,10 @@ import android.os.Bundle;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.database.FirebaseDatabase;
-
 import ca.dal.csci3130.g21.data.IJobPostingDataLayer;
-import ca.dal.csci3130.g21.data.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.JobPostingModel;
-import ca.dal.csci3130.g21.data.JobPostingRepository;
 
 public class JobViewingActivity extends AppCompatActivity {
-
-
-    private IJobPostingDataLayer dataLayer;
     public static final String TARGET_POST_ID = "post_id";
 
     @Override

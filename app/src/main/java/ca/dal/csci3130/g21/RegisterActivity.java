@@ -2,7 +2,6 @@ package ca.dal.csci3130.g21;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
@@ -24,8 +23,6 @@ public class RegisterActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
     private FirebaseDatabase db;
     private RadioGroup userTypeGroup;
-    private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
-
 
 
     @Override
@@ -42,7 +39,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         // Initialize Firebase authentication
         mAuth = FirebaseAuth.getInstance();
-        db = FirebaseDatabase.getInstance(dbURL);
+        db = FirebaseDatabase.getInstance();
 
         // Handle register button click
         registerBtn.setOnClickListener(v -> registerUser());

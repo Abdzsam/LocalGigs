@@ -4,13 +4,11 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import ca.dal.csci3130.g21.MainActivity;
 import ca.dal.csci3130.g21.databinding.FragmentHomeBinding;
 
 public class HomeFragment extends Fragment {
