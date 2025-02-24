@@ -25,8 +25,6 @@ public class JobPostingActivity extends AppCompatActivity {
     private EditText payEditText;
     private EditText dateOfPostingEditText;
     private EditText deadlineEditText;
-    private FirebaseDatabase db;
-    private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,7 +32,7 @@ public class JobPostingActivity extends AppCompatActivity {
         setContentView(R.layout.job_posting_ui);
 
         // Initializing the Fake Data Layer
-        dataLayer = new JobPostingDataLayer(FirebaseDatabase.getInstance(dbURL));
+        dataLayer = new JobPostingDataLayer(FirebaseDatabase.getInstance());
 
         // Binding UI elements
         jobNameEditText = findViewById(R.id.job_name_posting);

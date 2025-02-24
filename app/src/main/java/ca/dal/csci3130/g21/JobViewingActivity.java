@@ -8,9 +8,6 @@ import ca.dal.csci3130.g21.data.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 
 public class JobViewingActivity extends AppCompatActivity {
-
-
-    private IJobPostingDataLayer dataLayer;
     public static final String TARGET_POST_ID = "post_id";
 
     @Override
