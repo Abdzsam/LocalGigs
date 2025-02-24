@@ -144,7 +144,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    public void getLocation(){
+    private void getLocation(){
 
         if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
@@ -228,12 +228,12 @@ public class MainActivity extends AppCompatActivity {
                 || super.onSupportNavigateUp();
     }
 
-    public void createJobPostingActivity(){
+    private void createJobPostingActivity() {
         Intent intent = new Intent(this, JobPostingActivity.class);
         startActivity(intent);
     }
 
-    public JobPostingModel[] getPosts(){
+    private JobPostingModel[] getPosts(){
         var posts = postingDataLayer.getAllPosts();
         var postsArray = new JobPostingModel[posts.entrySet().toArray().length];
         int i = 0;
@@ -246,13 +246,13 @@ public class MainActivity extends AppCompatActivity {
         return postsArray;
     }
 
-    public void createPosts(JobPostingModel[] posts){
+    private void createPosts(JobPostingModel[] posts){
         RecyclerView recyclerView = findViewById(R.id.recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(new CustomAdapter(posts));
     }
 
-    public void getUserRole(){
+    private void getUserRole(){
         try{
             FirebaseUser user = mAuth.getCurrentUser();
             String userId = user.getUid();
