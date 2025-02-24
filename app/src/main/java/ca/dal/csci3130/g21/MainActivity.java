@@ -58,11 +58,10 @@ public class MainActivity extends AppCompatActivity {
     private String userRole;
     private JobPostingDataLayer postingDataLayer;
 
-    FusedLocationProviderClient mFusedLocationClient;
-    TextView locationTextView;
-    Button locationButton;
+    private FusedLocationProviderClient mFusedLocationClient;
+    private Button locationButton;
 
-    int LOCATION_PERMISSION_REQUEST_CODE=1;
+    private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
 
 
     @Override
@@ -93,7 +92,6 @@ public class MainActivity extends AppCompatActivity {
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         locationButton= findViewById(R.id.locationButton);
 
-        locationTextView = findViewById(R.id.locationTextView);
         locationButton = findViewById(R.id.locationButton);
 
         locationButton.setOnClickListener(new View.OnClickListener() {
