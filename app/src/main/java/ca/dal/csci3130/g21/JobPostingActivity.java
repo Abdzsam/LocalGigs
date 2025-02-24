@@ -7,10 +7,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
-import ca.dal.csci3130.g21.data.FakeJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.JobPostingModel;
 
