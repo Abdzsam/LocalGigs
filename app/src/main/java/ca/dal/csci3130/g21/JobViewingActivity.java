@@ -4,8 +4,7 @@ import android.os.Bundle;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
-import ca.dal.csci3130.g21.data.IJobPostingDataLayer;
-import ca.dal.csci3130.g21.data.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class JobViewingActivity extends AppCompatActivity {
     public static final String TARGET_POST_ID = "post_id";

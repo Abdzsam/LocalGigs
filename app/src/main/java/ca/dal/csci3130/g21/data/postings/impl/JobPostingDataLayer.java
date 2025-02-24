@@ -1,4 +1,4 @@
-package ca.dal.csci3130.g21.data;
+package ca.dal.csci3130.g21.data.postings.impl;
 
 import androidx.annotation.NonNull;
 
@@ -14,6 +14,9 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.GenericTypeIndicator;
 import com.google.firebase.database.ValueEventListener;
+
+import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
 
