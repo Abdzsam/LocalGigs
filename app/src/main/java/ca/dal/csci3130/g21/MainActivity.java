@@ -54,7 +54,6 @@ public class MainActivity extends AppCompatActivity {
     private FirebaseDatabase db;
     private FirebaseAuth mAuth;
     private FirebaseAuth.AuthStateListener authStateListener;
-    private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
     private String userRole;
     private JobPostingDataLayer postingDataLayer;
 
@@ -121,7 +120,7 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(navigationView, navController);
 
         // Initialize Firebase database connection
-        db = FirebaseDatabase.getInstance(dbURL);
+        db = FirebaseDatabase.getInstance();
         mAuth = FirebaseAuth.getInstance();
 
         // Listen for authentication state changes
