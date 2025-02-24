@@ -1,4 +1,4 @@
-package ca.dal.csci3130.g21.data;
+package ca.dal.csci3130.g21.data.postings;
 
 import java.util.Map;
 

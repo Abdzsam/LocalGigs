@@ -15,7 +15,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import ca.dal.csci3130.g21.data.JobPostingRepository;
+import ca.dal.csci3130.g21.util.JobPostingRepository;
 
 @RunWith(AndroidJUnit4.class)
 public class JobUITests {

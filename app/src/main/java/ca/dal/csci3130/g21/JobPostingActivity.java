@@ -9,8 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.database.FirebaseDatabase;
 
-import ca.dal.csci3130.g21.data.JobPostingDataLayer;
-import ca.dal.csci3130.g21.data.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class JobPostingActivity extends AppCompatActivity {
 

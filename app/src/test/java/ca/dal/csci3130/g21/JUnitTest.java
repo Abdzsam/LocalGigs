@@ -9,8 +9,8 @@ import org.junit.Test;
 
 import java.util.HashMap;
 
-import ca.dal.csci3130.g21.data.FakeJobPostingDataLayer;
-import ca.dal.csci3130.g21.data.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.util.FakeJobPostingDataLayer;
 
 public class JUnitTest {
     private FakeJobPostingDataLayer fakeDataLayer;

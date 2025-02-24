@@ -36,8 +36,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import ca.dal.csci3130.g21.data.JobPostingDataLayer;
-import ca.dal.csci3130.g21.data.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
 import ca.dal.csci3130.g21.ui.main.CustomAdapter;
 

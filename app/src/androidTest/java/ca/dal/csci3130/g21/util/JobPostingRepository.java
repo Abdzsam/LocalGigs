@@ -1,4 +1,6 @@
-package ca.dal.csci3130.g21.data;
+package ca.dal.csci3130.g21.util;
+
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class JobPostingRepository {
 //    private static JobPostingModel jobPosting = new JobPostingModel(

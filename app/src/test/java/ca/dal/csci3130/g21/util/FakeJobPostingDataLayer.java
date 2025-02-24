@@ -1,6 +1,9 @@
-package ca.dal.csci3130.g21.data;
+package ca.dal.csci3130.g21.util;
 
 import java.util.HashMap;
+
+import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class FakeJobPostingDataLayer implements IJobPostingDataLayer {
 
