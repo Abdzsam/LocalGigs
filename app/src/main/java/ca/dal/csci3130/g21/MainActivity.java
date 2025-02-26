@@ -87,7 +87,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         try {
-            allJobsFuture.thenAccept(this::createPosts);
+            allJobsFuture.thenAccept(res ->createPosts(getPosts(res)));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -250,14 +250,22 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    public JobPostingModel[] getPosts(Map<String, JobPostingModel> p){
+        var postsArray = new JobPostingModel[p.entrySet().toArray().length];
+        int i = 0;
 
-    private void createPosts(Map<String, JobPostingModel> p){
-        Log.d("CREATE", p.toString());
-        JobPostingModel[] posts = (JobPostingModel[]) p.values().toArray();
+        for (var post : p.values()){
+            postsArray[i] = post;
+            ++i;
+        }
+
+        return postsArray;
+    }
+
+    private void createPosts(JobPostingModel[] posts){
         RecyclerView recyclerView = findViewById(R.id.recycler_view);
-        recyclerView.setAdapter(new CustomAdapter(posts));
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
+        recyclerView.setAdapter(new CustomAdapter(posts));
     }
 
     private boolean getUserRole(){
