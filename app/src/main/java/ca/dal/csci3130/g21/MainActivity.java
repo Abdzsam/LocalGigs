@@ -124,13 +124,13 @@ public class MainActivity extends AppCompatActivity {
         postingDataLayer = new JobPostingDataLayer(db);
 
         /*Handler handler = new Handler();
-        handler.postDelayed(() -> , 5000);*/
+        handler.postDelayed(() -> , 5000);
         postingDataLayer.getAllPostsFromDb();
 
         postingDataLayer.addPostChangeListener(() -> {
             var posts = getPosts();
             createPosts(posts);
-        });
+        });*/
     }
 
     private void getLocation(){

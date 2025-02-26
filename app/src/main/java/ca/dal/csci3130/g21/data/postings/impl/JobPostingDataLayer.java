@@ -8,19 +8,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.GenericTypeIndicator;
 import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
 
-    private FirebaseDatabase db;
+    private FirebaseFirestore db;
     private DatabaseReference ref;
     private HashMap<String, JobPostingModel> postings;
 
@@ -28,8 +31,11 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     private ArrayList<Runnable> runnables = new ArrayList<>();
 
     public JobPostingDataLayer(FirebaseDatabase db){
-            this.db = db;
-            this.ref = db.getReference("posts");
+            /*this.db = db;
+            this.ref = db.getReference("posts");*/
+
+            this.db = FirebaseFirestore.getInstance();
+
             postings = new HashMap<String, JobPostingModel>();
     }
 
@@ -37,7 +43,25 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     public void savePostToDb(JobPostingModel job) {
         String postId = UUID.randomUUID().toString();
 
-        ref.child(postId).setValue(job);
+        Map<String, Object> post = new HashMap<>();
+        post.put("jobTitle", job.getJobName());
+        post.put("jobDescription", job.jobDescription());
+        post.put("locationOfJob", job.locationOfJob());
+        post.put("typeOfJob", job.typeOfJob());
+        post.put("jobRequirements", job.getJobRequirements());
+        post.put("pay", job.getPay());
+        post.put("dateOfPosting", job.getDateOfPosting());
+        post.put("deadline", job.getDeadline());
+
+        db.collection("posts")
+                .add(post)
+                .addOnSuccessListener(new OnSuccessListener<DocumentReference>() {
+            @Override
+            public void onSuccess(DocumentReference documentReference) {
+                System.out.print("check");
+            }
+        });
+        //ref.child(postId).setValue(job);
     }
 
     @Override
