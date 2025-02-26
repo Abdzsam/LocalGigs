@@ -45,7 +45,8 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
         String postId = UUID.randomUUID().toString();
 
         Map<String, Object> post = new HashMap<>();
-        post.put("jobTitle", job.getJobName());
+        post.put("jobName", job.getJobName());
+        post.put("nameOfEmployer", job.getNameOfEmployer());
         post.put("jobDescription", job.jobDescription());
         post.put("locationOfJob", job.locationOfJob());
         post.put("typeOfJob", job.typeOfJob());
