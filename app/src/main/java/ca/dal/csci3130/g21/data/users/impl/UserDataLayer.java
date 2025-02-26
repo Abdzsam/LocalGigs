@@ -1,6 +1,13 @@
 package ca.dal.csci3130.g21.data.users.impl;
 
+import android.service.autofill.UserData;
+
+import androidx.annotation.NonNull;
+
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import org.jetbrains.annotations.NotNull;
@@ -8,7 +15,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
+import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 
@@ -20,9 +29,30 @@ public class UserDataLayer implements IUserDataLayer {
         this.db = FirebaseFirestore.getInstance();
     }
 
-    @Override
-    public @Nullable UserDataModel getUserById(@NotNull String id) {
-        return null;
+    public @Nullable CompletableFuture<UserDataModel> getUserById(@NotNull String id) {
+        CompletableFuture<UserDataModel> future = new CompletableFuture<>();
+
+        db.collection("user").document(id).get()
+                .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>(){
+                    @Override
+                    public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                        if (task.isSuccessful()) {
+                            DocumentSnapshot documentSnapshot = task.getResult();
+                            if (documentSnapshot.exists()){
+                                Map<String, Object> post = documentSnapshot.getData();
+                                UserDataModel p = new UserDataModel(
+                                        post.get("userId").toString(),
+                                        post.get("email").toString(),
+                                        post.get("name").toString(),
+                                        EUserRole.fromString(post.get("role").toString()));
+
+                                future.complete(p);
+                            }
+                        }
+                    }
+                });
+
+        return future;
     }
 
     @Override

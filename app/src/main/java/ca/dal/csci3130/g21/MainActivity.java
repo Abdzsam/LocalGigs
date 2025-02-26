@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Bundle;
+import android.os.Debug;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.Menu;
@@ -36,8 +38,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.UserDataModel;
+import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
 import ca.dal.csci3130.g21.ui.main.CustomAdapter;
 
@@ -48,9 +57,12 @@ public class MainActivity extends AppCompatActivity {
     private FirebaseAuth.AuthStateListener authStateListener;
     private String userRole;
     private JobPostingDataLayer postingDataLayer;
+    private UserDataLayer userDataLayer;
 
     private FusedLocationProviderClient mFusedLocationClient;
     private Button locationButton;
+    private CompletableFuture<UserDataModel> userFuture;
+    private CompletableFuture<Map<String, JobPostingModel>> allJobsFuture;
 
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
 
@@ -58,6 +70,27 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        mAuth = FirebaseAuth.getInstance();
+
+        userDataLayer = new UserDataLayer();
+        postingDataLayer = new JobPostingDataLayer();
+        allJobsFuture = postingDataLayer.getAllPosts();
+
+
+        if(getUserRole()){
+            try {
+                userFuture.thenAccept(this::saveRole);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            };
+        }
+
+        try {
+            allJobsFuture.thenAccept(this::createPosts);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
         // Binding UI components using ViewBinding
         ca.dal.csci3130.g21.databinding.ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
@@ -113,20 +146,12 @@ public class MainActivity extends AppCompatActivity {
 
         // Initialize Firebase database connection
         db = FirebaseDatabase.getInstance();
-        mAuth = FirebaseAuth.getInstance();
+
 
         // Listen for authentication state changes
         authStateListener = firebaseAuth -> invalidateOptionsMenu();
 
-        // Gets current user role
-        getUserRole();
 
-        postingDataLayer = new JobPostingDataLayer();
-        postingDataLayer.getAllPostsFromDb();
-        postingDataLayer.addPostChangeListener(() -> {
-            var posts = getPosts();
-            createPosts(posts);
-        });
     }
 
     private void getLocation(){
@@ -166,12 +191,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onRestart(){
         super.onRestart();
-        postingDataLayer = new JobPostingDataLayer();
-        postingDataLayer.getAllPostsFromDb();
-        postingDataLayer.addPostChangeListener(() -> {
-            var posts = getPosts();
-            createPosts(posts);
-        });
+        /*var posts = getPosts();
+        createPosts(posts);*/
     }
 
     @Override
@@ -229,46 +250,28 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private JobPostingModel[] getPosts(){
-        var posts = postingDataLayer.getAllPosts();
-        var postsArray = new JobPostingModel[posts.entrySet().toArray().length];
-        int i = 0;
 
-        for (var post : posts.values()){
-            postsArray[i] = post;
-            ++i;
-        }
-
-        return postsArray;
-    }
-
-    private void createPosts(JobPostingModel[] posts){
+    private void createPosts(Map<String, JobPostingModel> p){
+        Log.d("CREATE", p.toString());
+        JobPostingModel[] posts = (JobPostingModel[]) p.values().toArray();
         RecyclerView recyclerView = findViewById(R.id.recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(new CustomAdapter(posts));
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
     }
 
-    private void getUserRole(){
-        try{
-            FirebaseUser user = mAuth.getCurrentUser();
-            String userId = user.getUid();
-
-            DatabaseReference ref = db.getReference("users").child(userId).child("role");
-
-            ref.addValueEventListener(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    userRole = snapshot.getValue(String.class);
-                }
-
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-
-                }
-            });
+    private boolean getUserRole(){
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null){
+            return false;
         }
-        catch (Exception e) {
+        String userId = user.getUid();
 
-        }
+        userFuture = userDataLayer.getUserById(userId);
+        return true;
+    }
+
+    private void saveRole(UserDataModel user){
+        userRole = user.role().toString();
     }
 }
