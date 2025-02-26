@@ -164,6 +164,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onRestart(){
+        super.onRestart();
+        postingDataLayer = new JobPostingDataLayer();
+        postingDataLayer.getAllPostsFromDb();
+        postingDataLayer.addPostChangeListener(() -> {
+            var posts = getPosts();
+            createPosts(posts);
+        });
+    }
+
+    @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu (adds login/logout option in the toolbar)
         getMenuInflater().inflate(R.menu.main, menu);
