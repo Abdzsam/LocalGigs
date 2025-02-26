@@ -31,7 +31,6 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     private DatabaseReference ref;
     private HashMap<String, JobPostingModel> postings;
 
-    private HashMap<String, HashMap<String, JobPostingModel>> tester;
     private ArrayList<Runnable> runnables = new ArrayList<>();
 
     public JobPostingDataLayer(){
@@ -91,39 +90,11 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                     }
                 });
 
-        /*ref.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                List<JobPostingModel> list = new ArrayList<>();
-                
-                for (DataSnapshot ds : snapshot.getChildren()){
-                    //Gets post from db in form of HashMap
-                    GenericTypeIndicator<HashMap<String, Object>> t = new GenericTypeIndicator<HashMap<String, Object>>() {};
-                    HashMap<String, Object> b = (HashMap<String, java.lang.Object>) ds.getValue(t);
-                   
-                    //Converts HashMap post into JobPostingModel
-                    String postId = ds.getKey();
-                    JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(b);
-                    
-                    //Puts post into postings HashMap for retrieval
-                    postings.put(postId, p);
-                }
-
-                for (Runnable runnable : runnables){
-                    runnable.run();
-                }
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-
-            }
-        });*/
     }
     
     @Override
     public void getAPostFromDb(String postId){
-        ref.addValueEventListener(new ValueEventListener() {
+        /*ref.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 GenericTypeIndicator<HashMap<String, Object>> t = new GenericTypeIndicator<HashMap<String, Object>>() {};
@@ -138,7 +109,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
             public void onCancelled(@NonNull DatabaseError error) {
 
             }
-        });
+        });*/
     }
 
     @Override
