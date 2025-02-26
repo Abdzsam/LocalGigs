@@ -6,6 +6,7 @@ import android.os.Parcelable;
 import androidx.annotation.NonNull;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public record JobPostingModel(String jobName,
                              String nameOfEmployer,
@@ -40,7 +41,7 @@ public record JobPostingModel(String jobName,
         }
     };
 
-    public static JobPostingModel createJobPostingModelFromHash(HashMap<String, Object> post){
+    public static JobPostingModel createJobPostingModelFromHash(Map<String, Object> post){
         return new JobPostingModel((String) post.get("jobName"),
                 (String) post.get("nameOfEmployer"),
                 (String) post.get("jobDescription"),

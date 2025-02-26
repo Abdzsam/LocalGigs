@@ -32,7 +32,7 @@ public class JobPostingActivity extends AppCompatActivity {
         setContentView(R.layout.job_posting_ui);
 
         // Initializing the Fake Data Layer
-        dataLayer = new JobPostingDataLayer(FirebaseDatabase.getInstance());
+        dataLayer = new JobPostingDataLayer();
 
         // Binding UI elements
         jobNameEditText = findViewById(R.id.job_name_posting);

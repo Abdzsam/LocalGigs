@@ -121,16 +121,12 @@ public class MainActivity extends AppCompatActivity {
         // Gets current user role
         getUserRole();
 
-        postingDataLayer = new JobPostingDataLayer(db);
-
-        /*Handler handler = new Handler();
-        handler.postDelayed(() -> , 5000);
+        postingDataLayer = new JobPostingDataLayer();
         postingDataLayer.getAllPostsFromDb();
-
         postingDataLayer.addPostChangeListener(() -> {
             var posts = getPosts();
             createPosts(posts);
-        });*/
+        });
     }
 
     private void getLocation(){
