@@ -38,6 +38,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Arrays;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
@@ -52,7 +53,6 @@ import ca.dal.csci3130.g21.ui.main.CustomAdapter;
 
 public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration mAppBarConfiguration;
-    private FirebaseDatabase db;
     private FirebaseAuth mAuth;
     private FirebaseAuth.AuthStateListener authStateListener;
     private String userRole;
@@ -79,17 +79,7 @@ public class MainActivity extends AppCompatActivity {
 
 
         if(getUserRole()){
-            try {
-                userFuture.thenAccept(this::saveRole);
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            };
-        }
-
-        try {
-            allJobsFuture.thenAccept(res ->createPosts(getPosts(res)));
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+            userFuture.thenAccept(this::saveRole);
         }
 
         // Binding UI components using ViewBinding
@@ -144,14 +134,8 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
 
-        // Initialize Firebase database connection
-        db = FirebaseDatabase.getInstance();
-
-
         // Listen for authentication state changes
         authStateListener = firebaseAuth -> invalidateOptionsMenu();
-
-
     }
 
     private void getLocation(){
@@ -248,24 +232,6 @@ public class MainActivity extends AppCompatActivity {
     private void createJobPostingActivity() {
         Intent intent = new Intent(this, JobPostingActivity.class);
         startActivity(intent);
-    }
-
-    public JobPostingModel[] getPosts(Map<String, JobPostingModel> p){
-        var postsArray = new JobPostingModel[p.entrySet().toArray().length];
-        int i = 0;
-
-        for (var post : p.values()){
-            postsArray[i] = post;
-            ++i;
-        }
-
-        return postsArray;
-    }
-
-    private void createPosts(JobPostingModel[] posts){
-        RecyclerView recyclerView = findViewById(R.id.recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new CustomAdapter(posts));
     }
 
     private boolean getUserRole(){
