@@ -67,7 +67,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
 
                         future.complete(postings);
                     } else {
-                        System.out.print("failed");
+                        future.completeExceptionally(task.getException());
                     }
                 });
 
@@ -88,6 +88,8 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
 
                         future.complete(p);
                     }
+                } else {
+                    future.completeExceptionally(task.getException());
                 }
             });
 
