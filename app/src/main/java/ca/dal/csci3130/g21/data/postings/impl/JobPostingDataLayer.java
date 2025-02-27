@@ -1,12 +1,10 @@
 package ca.dal.csci3130.g21.data.postings.impl;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
@@ -15,37 +13,27 @@ import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
-
     private final FirebaseFirestore db;
-    private DatabaseReference ref;
-    private final HashMap<String, JobPostingModel> postings;
-
-    private final ArrayList<Runnable> runnables = new ArrayList<>();
 
     public JobPostingDataLayer(){
             this.db = FirebaseFirestore.getInstance();
-
-            postings = new HashMap<String, JobPostingModel>();
     }
 
     @Override
-    public void savePostToDb(JobPostingModel job) {
-        String postId = UUID.randomUUID().toString();
-
-        Map<String, Object> post = new HashMap<>();
-        post.put("jobName", job.getJobName());
-        post.put("nameOfEmployer", job.getNameOfEmployer());
-        post.put("jobDescription", job.jobDescription());
-        post.put("locationOfJob", job.locationOfJob());
-        post.put("typeOfJob", job.typeOfJob());
-        post.put("jobRequirements", job.getJobRequirements());
-        post.put("pay", job.getPay());
-        post.put("dateOfPosting", job.getDateOfPosting());
-        post.put("deadline", job.getDeadline());
+    public CompletableFuture<String> savePostToDb(JobPostingModel job) {
+        var future = new CompletableFuture<String>();
 
         db.collection("posts")
-                .add(post)
-                .addOnSuccessListener(documentReference -> System.out.print("check"));
+                .add(job)
+                .addOnCompleteListener(result -> {
+                    if (result.isSuccessful()) {
+                        future.complete(result.getResult().getId());
+                    } else {
+                        future.completeExceptionally(result.getException());
+                    }
+                });
+
+        return future;
     }
 
     @Override

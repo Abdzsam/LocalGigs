@@ -6,9 +6,10 @@ import java.util.concurrent.CompletableFuture;
 public interface IJobPostingDataLayer {
     /**
      * Takes a JobPostingModel and stores on the firebase database.
-     * @param job
+     * @param job the job to be saved
+     * @return future that will be completed with the new ID for that post
      */
-    void savePostToDb(JobPostingModel job);
+    CompletableFuture<String> savePostToDb(JobPostingModel job);
 
     /**
      * Gets all posts currently stored in JobPostingDataLayer.

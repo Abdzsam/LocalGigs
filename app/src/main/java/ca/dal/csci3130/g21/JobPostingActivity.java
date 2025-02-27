@@ -1,6 +1,7 @@
 package ca.dal.csci3130.g21;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -71,11 +72,18 @@ public class JobPostingActivity extends AppCompatActivity {
         );
 
         // Save the new job posting to the fake data layer
-        dataLayer.savePostToDb(newJobPosting);
+        dataLayer.savePostToDb(newJobPosting)
+                .thenAccept(result -> {
+                    Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
 
-        Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
+                    //Redirect back to JobPostingDisplayActivity or other activity
+                    finish();
+                })
+                .exceptionally(err -> {
+                    Log.e("POSTING_CREATE", "Couldn't create job posting", err);
+                    Toast.makeText(this, "Couldn't create job posting", Toast.LENGTH_SHORT).show();
 
-        //Redirect back to JobPostingDisplayActivity or other activity
-        finish();
+                    return null;
+                });
     }
 }
