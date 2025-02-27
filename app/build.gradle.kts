@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "ca.dal.csci3130.g21"
-        minSdk = 28
+        minSdk = 33
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
