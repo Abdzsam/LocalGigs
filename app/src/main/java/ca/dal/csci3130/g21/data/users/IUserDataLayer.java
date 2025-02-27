@@ -1,7 +1,6 @@
 package ca.dal.csci3130.g21.data.users;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 /**
  * Represents some access to the storage of user objects in Firebase

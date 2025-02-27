@@ -1,7 +1,5 @@
 package ca.dal.csci3130.g21.data.users.impl;
 
-import android.service.autofill.UserData;
-
 import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnCompleteListener;
