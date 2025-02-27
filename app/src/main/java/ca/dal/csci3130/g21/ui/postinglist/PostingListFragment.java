@@ -1,4 +1,4 @@
-package ca.dal.csci3130.g21.ui.home;
+package ca.dal.csci3130.g21.ui.postinglist;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -16,9 +16,8 @@ import ca.dal.csci3130.g21.R;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.databinding.FragmentHomeBinding;
-import ca.dal.csci3130.g21.ui.main.CustomAdapter;
 
-public class HomeFragment extends Fragment {
+public class PostingListFragment extends Fragment {
 
     private FragmentHomeBinding binding;
 
@@ -36,7 +35,7 @@ public class HomeFragment extends Fragment {
                     var formatted = getPostsAsArray(result);
                     RecyclerView recyclerView = root.findViewById(R.id.recycler_view);
                     recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
-                    recyclerView.setAdapter(new CustomAdapter(formatted));
+                    recyclerView.setAdapter(new PostingAdapter(formatted));
                 });
 
         return root;
