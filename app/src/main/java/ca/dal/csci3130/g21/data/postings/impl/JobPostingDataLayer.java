@@ -32,11 +32,11 @@ import kotlinx.coroutines.Job;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
 
-    private FirebaseFirestore db;
+    private final FirebaseFirestore db;
     private DatabaseReference ref;
-    private HashMap<String, JobPostingModel> postings;
+    private final HashMap<String, JobPostingModel> postings;
 
-    private ArrayList<Runnable> runnables = new ArrayList<>();
+    private final ArrayList<Runnable> runnables = new ArrayList<>();
 
     public JobPostingDataLayer(){
             this.db = FirebaseFirestore.getInstance();

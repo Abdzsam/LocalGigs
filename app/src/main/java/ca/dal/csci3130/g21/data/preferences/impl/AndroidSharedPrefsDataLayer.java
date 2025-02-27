@@ -13,7 +13,7 @@ public class AndroidSharedPrefsDataLayer implements IPreferenceDatalayer {
     public static final String MAX_DISTANCE_KM = "maxDistanceKm";
     public static final int MAX_DISTANCE_KM_DEFAULT = 50;
     private static UserPreferences _instance;
-    private Context context;
+    private final Context context;
 
     public AndroidSharedPrefsDataLayer(Context ctx) {
         context = ctx;

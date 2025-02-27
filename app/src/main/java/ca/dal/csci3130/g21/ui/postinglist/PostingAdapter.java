@@ -25,25 +25,25 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         public ViewHolder(View view) {
             super (view);
 
-            title = (TextView) view.findViewById(R.id.post_text);
-            pay = (TextView) view.findViewById(R.id.post_pay);
-            description = (TextView) view.findViewById(R.id.post_description);
-            location = (TextView) view.findViewById(R.id.post_location);
+            title = view.findViewById(R.id.post_text);
+            pay = view.findViewById(R.id.post_pay);
+            description = view.findViewById(R.id.post_description);
+            location = view.findViewById(R.id.post_location);
         }
 
-        public TextView getTitle(){
+        protected TextView getTitle(){
             return title;
         }
 
-        public TextView getPay(){
+        protected TextView getPay(){
             return pay;
         }
 
-        public TextView getDescription(){
+        protected TextView getDescription(){
             return description;
         }
 
-        public TextView getLocation(){
+        protected TextView getLocation(){
             return location;
         }
     }
