@@ -1,7 +1,6 @@
 package ca.dal.csci3130.g21;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -43,12 +42,7 @@ public class JobPostingActivity extends AppCompatActivity {
         dateOfPostingEditText = findViewById(R.id.date_of_posting_posting);
         deadlineEditText = findViewById(R.id.deadline_posting);
 
-        findViewById(R.id.job_post_button).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                createJobPosting();
-            }
-        });
+        findViewById(R.id.job_post_button).setOnClickListener(v -> createJobPosting());
     }
 
     private void createJobPosting() {

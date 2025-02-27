@@ -1,22 +1,15 @@
 package ca.dal.csci3130.g21.data.postings.impl;
 
-import androidx.annotation.NonNull;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
-import com.google.firebase.firestore.QuerySnapshot;
 
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
@@ -52,12 +45,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
 
         db.collection("posts")
                 .add(post)
-                .addOnSuccessListener(new OnSuccessListener<DocumentReference>() {
-            @Override
-            public void onSuccess(DocumentReference documentReference) {
-                System.out.print("check");
-            }
-        });
+                .addOnSuccessListener(documentReference -> System.out.print("check"));
     }
 
     @Override
@@ -65,24 +53,21 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
         CompletableFuture<Map<String, JobPostingModel>> future = new CompletableFuture<>();
         db.collection("posts")
                 .get()
-                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
-                    @Override
-                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
-                        if (task.isSuccessful()) {
-                            Map<String, JobPostingModel> postings = new HashMap<>();
-                            for (QueryDocumentSnapshot document: task.getResult()){
-                                Map<String, Object> map = document.getData();
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        Map<String, JobPostingModel> postings = new HashMap<>();
+                        for (QueryDocumentSnapshot document: task.getResult()){
+                            Map<String, Object> map = document.getData();
 
-                                String postId = document.getId();
-                                JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(map);
+                            String postId = document.getId();
+                            JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(map);
 
-                                postings.put(postId, p);
-                            }
-
-                            future.complete(postings);
-                        } else {
-                            System.out.print("failed");
+                            postings.put(postId, p);
                         }
+
+                        future.complete(postings);
+                    } else {
+                        System.out.print("failed");
                     }
                 });
 
@@ -94,9 +79,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
         CompletableFuture<JobPostingModel> future = new CompletableFuture<>();
         db.collection("posts").document(postId)
             .get()
-            .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
-            @Override
-            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+            .addOnCompleteListener(task -> {
                 if (task.isSuccessful()) {
                     DocumentSnapshot document = task.getResult();
                     if (document.exists()) {
@@ -106,8 +89,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                         future.complete(p);
                     }
                 }
-            }
-        });
+            });
 
         return future;
     }

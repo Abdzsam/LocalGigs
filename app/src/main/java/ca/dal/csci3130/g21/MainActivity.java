@@ -3,17 +3,14 @@ package ca.dal.csci3130.g21;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.location.Location;
 import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
 import android.view.Menu;
 import android.widget.Button;
 import android.widget.Toast;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -76,16 +73,13 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(binding.appBarMain.toolbar);
 
         // Floating Action Button click listener (currently a placeholder)
-        binding.appBarMain.addPost.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (userRole != null && userRole.equals("Employer")){
-                    createJobPostingActivity();
-                }
-                else {
-                    Snackbar.make(view, "You are not an employer and cannot create job postings.", Snackbar.LENGTH_LONG)
-                            .show();
-                }
+        binding.appBarMain.addPost.setOnClickListener(view -> {
+            if (userRole != null && userRole.equals("Employer")){
+                createJobPostingActivity();
+            }
+            else {
+                Snackbar.make(view, "You are not an employer and cannot create job postings.", Snackbar.LENGTH_LONG)
+                        .show();
             }
         });
 
@@ -94,15 +88,12 @@ public class MainActivity extends AppCompatActivity {
 
         locationButton = findViewById(R.id.locationButton);
 
-        locationButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(MainActivity.this, new String[]{
-                            Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
-                } else {
-                    getLocation();
-                }
+        locationButton.setOnClickListener(v -> {
+            if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(MainActivity.this, new String[]{
+                        Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
+            } else {
+                getLocation();
             }
         });
 
@@ -129,16 +120,13 @@ public class MainActivity extends AppCompatActivity {
         if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
-        mFusedLocationClient.getLastLocation().addOnSuccessListener(new OnSuccessListener<Location>() {
-            @Override
-            public void onSuccess(Location location) {
-                if (location != null) {
-                    String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
-                    locationButton.setText(locationMess);
-                    Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
-                } else {
-                    Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
-                }
+        mFusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
+            if (location != null) {
+                String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
+                locationButton.setText(locationMess);
+                Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
             }
         });
     }

@@ -1,10 +1,5 @@
 package ca.dal.csci3130.g21.data.users.impl;
 
-import androidx.annotation.NonNull;
-
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -31,21 +26,18 @@ public class UserDataLayer implements IUserDataLayer {
         CompletableFuture<UserDataModel> future = new CompletableFuture<>();
 
         db.collection("user").document(id).get()
-                .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>(){
-                    @Override
-                    public void onComplete(@NonNull Task<DocumentSnapshot> task) {
-                        if (task.isSuccessful()) {
-                            DocumentSnapshot documentSnapshot = task.getResult();
-                            if (documentSnapshot.exists()){
-                                Map<String, Object> post = documentSnapshot.getData();
-                                UserDataModel p = new UserDataModel(
-                                        post.get("userId").toString(),
-                                        post.get("email").toString(),
-                                        post.get("name").toString(),
-                                        EUserRole.fromString(post.get("role").toString()));
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        DocumentSnapshot documentSnapshot = task.getResult();
+                        if (documentSnapshot.exists()){
+                            Map<String, Object> post = documentSnapshot.getData();
+                            UserDataModel p = new UserDataModel(
+                                    post.get("userId").toString(),
+                                    post.get("email").toString(),
+                                    post.get("name").toString(),
+                                    EUserRole.fromString(post.get("role").toString()));
 
-                                future.complete(p);
-                            }
+                            future.complete(p);
                         }
                     }
                 });
@@ -64,11 +56,6 @@ public class UserDataLayer implements IUserDataLayer {
         db.collection("user")
                 .document(data.userId())
                 .set(user)
-                .addOnSuccessListener(new OnSuccessListener<Void>() {
-                    @Override
-                    public void onSuccess(Void unused) {
-                        System.out.print("check");
-                    }
-                });
+                .addOnSuccessListener(unused -> System.out.print("check"));
     }
 }
