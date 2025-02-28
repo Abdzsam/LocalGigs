@@ -1,4 +1,4 @@
-package ca.dal.csci3130.g21.ui.main;
+package ca.dal.csci3130.g21.ui.postinglist;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import ca.dal.csci3130.g21.R;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
-public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder> {
+public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHolder> {
 
     private final JobPostingModel[] posts;
 
@@ -25,30 +25,30 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder
         public ViewHolder(View view) {
             super (view);
 
-            title = (TextView) view.findViewById(R.id.post_text);
-            pay = (TextView) view.findViewById(R.id.post_pay);
-            description = (TextView) view.findViewById(R.id.post_description);
-            location = (TextView) view.findViewById(R.id.post_location);
+            title = view.findViewById(R.id.post_text);
+            pay = view.findViewById(R.id.post_pay);
+            description = view.findViewById(R.id.post_description);
+            location = view.findViewById(R.id.post_location);
         }
 
-        public TextView getTitle(){
+        protected TextView getTitle(){
             return title;
         }
 
-        public TextView getPay(){
+        protected TextView getPay(){
             return pay;
         }
 
-        public TextView getDescription(){
+        protected TextView getDescription(){
             return description;
         }
 
-        public TextView getLocation(){
+        protected TextView getLocation(){
             return location;
         }
     }
 
-    public CustomAdapter(JobPostingModel[] posts){
+    public PostingAdapter(JobPostingModel[] posts){
         this.posts = posts;
     }
 

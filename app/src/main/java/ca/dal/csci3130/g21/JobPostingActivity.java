@@ -1,13 +1,11 @@
 package ca.dal.csci3130.g21;
 
 import android.os.Bundle;
-import android.view.View;
+import android.util.Log;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import com.google.firebase.database.FirebaseDatabase;
 
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
@@ -32,7 +30,7 @@ public class JobPostingActivity extends AppCompatActivity {
         setContentView(R.layout.job_posting_ui);
 
         // Initializing the Fake Data Layer
-        dataLayer = new JobPostingDataLayer(FirebaseDatabase.getInstance());
+        dataLayer = new JobPostingDataLayer();
 
         // Binding UI elements
         jobNameEditText = findViewById(R.id.job_name_posting);
@@ -45,12 +43,7 @@ public class JobPostingActivity extends AppCompatActivity {
         dateOfPostingEditText = findViewById(R.id.date_of_posting_posting);
         deadlineEditText = findViewById(R.id.deadline_posting);
 
-        findViewById(R.id.job_post_button).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                createJobPosting();
-            }
-        });
+        findViewById(R.id.job_post_button).setOnClickListener(v -> createJobPosting());
     }
 
     private void createJobPosting() {
@@ -79,11 +72,18 @@ public class JobPostingActivity extends AppCompatActivity {
         );
 
         // Save the new job posting to the fake data layer
-        dataLayer.savePostToDb(newJobPosting);
+        dataLayer.savePostToDb(newJobPosting)
+                .thenAccept(result -> {
+                    Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
 
-        Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
+                    //Redirect back to JobPostingDisplayActivity or other activity
+                    finish();
+                })
+                .exceptionally(err -> {
+                    Log.e("POSTING_CREATE", "Couldn't create job posting", err);
+                    Toast.makeText(this, "Couldn't create job posting", Toast.LENGTH_SHORT).show();
 
-        //Redirect back to JobPostingDisplayActivity or other activity
-        finish();
+                    return null;
+                });
     }
 }

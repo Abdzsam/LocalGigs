@@ -3,28 +3,19 @@ package ca.dal.csci3130.g21;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.location.Location;
 import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
 import android.view.Menu;
 import android.widget.Button;
 import android.widget.Toast;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 
-import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.navigation.NavController;
@@ -33,24 +24,28 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.users.UserDataModel;
+import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
-import ca.dal.csci3130.g21.ui.main.CustomAdapter;
 
 public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration mAppBarConfiguration;
-    private FirebaseDatabase db;
     private FirebaseAuth mAuth;
     private FirebaseAuth.AuthStateListener authStateListener;
     private String userRole;
     private JobPostingDataLayer postingDataLayer;
+    private UserDataLayer userDataLayer;
 
     private FusedLocationProviderClient mFusedLocationClient;
     private Button locationButton;
+    private CompletableFuture<UserDataModel> userFuture;
+    private CompletableFuture<Map<String, JobPostingModel>> allJobsFuture;
 
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
 
@@ -58,6 +53,17 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        mAuth = FirebaseAuth.getInstance();
+
+        userDataLayer = new UserDataLayer();
+        postingDataLayer = new JobPostingDataLayer();
+        allJobsFuture = postingDataLayer.getAllPosts();
+
+
+        if(getUserRole()){
+            userFuture.thenAccept(this::saveRole);
+        }
 
         // Binding UI components using ViewBinding
         ca.dal.csci3130.g21.databinding.ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
@@ -67,16 +73,13 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(binding.appBarMain.toolbar);
 
         // Floating Action Button click listener (currently a placeholder)
-        binding.appBarMain.addPost.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (userRole != null && userRole.equals("Employer")){
-                    createJobPostingActivity();
-                }
-                else {
-                    Snackbar.make(view, "You are not an employer and cannot create job postings.", Snackbar.LENGTH_LONG)
-                            .show();
-                }
+        binding.appBarMain.addPost.setOnClickListener(view -> {
+            if (userRole != null && userRole.equals("Employer")){
+                createJobPostingActivity();
+            }
+            else {
+                Snackbar.make(view, "You are not an employer and cannot create job postings.", Snackbar.LENGTH_LONG)
+                        .show();
             }
         });
 
@@ -85,15 +88,12 @@ public class MainActivity extends AppCompatActivity {
 
         locationButton = findViewById(R.id.locationButton);
 
-        locationButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(MainActivity.this, new String[]{
-                            Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
-                } else {
-                    getLocation();
-                }
+        locationButton.setOnClickListener(v -> {
+            if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(MainActivity.this, new String[]{
+                        Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
+            } else {
+                getLocation();
             }
         });
 
@@ -111,26 +111,8 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
 
-        // Initialize Firebase database connection
-        db = FirebaseDatabase.getInstance();
-        mAuth = FirebaseAuth.getInstance();
-
         // Listen for authentication state changes
         authStateListener = firebaseAuth -> invalidateOptionsMenu();
-
-        // Gets current user role
-        getUserRole();
-
-        postingDataLayer = new JobPostingDataLayer(db);
-
-        /*Handler handler = new Handler();
-        handler.postDelayed(() -> , 5000);*/
-        postingDataLayer.getAllPostsFromDb();
-
-        postingDataLayer.addPostChangeListener(() -> {
-            var posts = getPosts();
-            createPosts(posts);
-        });
     }
 
     private void getLocation(){
@@ -138,16 +120,13 @@ public class MainActivity extends AppCompatActivity {
         if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
-        mFusedLocationClient.getLastLocation().addOnSuccessListener(new OnSuccessListener<Location>() {
-            @Override
-            public void onSuccess(Location location) {
-                if (location != null) {
-                    String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
-                    locationButton.setText(locationMess);
-                    Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
-                } else {
-                    Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
-                }
+        mFusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
+            if (location != null) {
+                String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
+                locationButton.setText(locationMess);
+                Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -165,6 +144,13 @@ public class MainActivity extends AppCompatActivity {
         super.onStop();
         // Remove auth state listener to prevent memory leaks
         mAuth.removeAuthStateListener(authStateListener);
+    }
+
+    @Override
+    protected void onRestart(){
+        super.onRestart();
+        /*var posts = getPosts();
+        createPosts(posts);*/
     }
 
     @Override
@@ -222,46 +208,18 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private JobPostingModel[] getPosts(){
-        var posts = postingDataLayer.getAllPosts();
-        var postsArray = new JobPostingModel[posts.entrySet().toArray().length];
-        int i = 0;
-
-        for (var post : posts.values()){
-            postsArray[i] = post;
-            ++i;
+    private boolean getUserRole(){
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null){
+            return false;
         }
+        String userId = user.getUid();
 
-        return postsArray;
+        userFuture = userDataLayer.getUserById(userId);
+        return true;
     }
 
-    private void createPosts(JobPostingModel[] posts){
-        RecyclerView recyclerView = findViewById(R.id.recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new CustomAdapter(posts));
-    }
-
-    private void getUserRole(){
-        try{
-            FirebaseUser user = mAuth.getCurrentUser();
-            String userId = user.getUid();
-
-            DatabaseReference ref = db.getReference("users").child(userId).child("role");
-
-            ref.addValueEventListener(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    userRole = snapshot.getValue(String.class);
-                }
-
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-
-                }
-            });
-        }
-        catch (Exception e) {
-
-        }
+    private void saveRole(UserDataModel user){
+        userRole = user.role().toString();
     }
 }

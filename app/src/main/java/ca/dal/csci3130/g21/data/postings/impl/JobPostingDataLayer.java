@@ -1,112 +1,86 @@
 package ca.dal.csci3130.g21.data.postings.impl;
 
-import androidx.annotation.NonNull;
-
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.GenericTypeIndicator;
-import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
+    private final FirebaseFirestore db;
 
-    private FirebaseDatabase db;
-    private DatabaseReference ref;
-    private HashMap<String, JobPostingModel> postings;
-
-    private HashMap<String, HashMap<String, JobPostingModel>> tester;
-    private ArrayList<Runnable> runnables = new ArrayList<>();
-
-    public JobPostingDataLayer(FirebaseDatabase db){
-            this.db = db;
-            this.ref = db.getReference("posts");
-            postings = new HashMap<String, JobPostingModel>();
+    public JobPostingDataLayer(){
+            this.db = FirebaseFirestore.getInstance();
     }
 
     @Override
-    public void savePostToDb(JobPostingModel job) {
-        String postId = UUID.randomUUID().toString();
+    public CompletableFuture<String> savePostToDb(JobPostingModel job) {
+        var future = new CompletableFuture<String>();
 
-        ref.child(postId).setValue(job);
+        db.collection("posts")
+                .add(job)
+                .addOnCompleteListener(result -> {
+                    if (result.isSuccessful()) {
+                        future.complete(result.getResult().getId());
+                    } else {
+                        future.completeExceptionally(result.getException());
+                    }
+                });
+
+        return future;
     }
 
     @Override
-    public void getAllPostsFromDb(){
-        ref.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                List<JobPostingModel> list = new ArrayList<>();
-                
-                for (DataSnapshot ds : snapshot.getChildren()){
-                    //Gets post from db in form of HashMap
-                    GenericTypeIndicator<HashMap<String, Object>> t = new GenericTypeIndicator<HashMap<String, Object>>() {};
-                    HashMap<String, Object> b = (HashMap<String, java.lang.Object>) ds.getValue(t);
-                   
-                    //Converts HashMap post into JobPostingModel
-                    String postId = ds.getKey();
-                    JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(b);
-                    
-                    //Puts post into postings HashMap for retrieval
-                    postings.put(postId, p);
-                }
+    public CompletableFuture<Map<String, JobPostingModel>> getAllPosts(){
+        CompletableFuture<Map<String, JobPostingModel>> future = new CompletableFuture<>();
+        db.collection("posts")
+                .get()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        Map<String, JobPostingModel> postings = new HashMap<>();
+                        for (QueryDocumentSnapshot document: task.getResult()){
+                            Map<String, Object> map = document.getData();
 
-                for (Runnable runnable : runnables){
-                    runnable.run();
-                }
-            }
+                            String postId = document.getId();
+                            JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(map);
 
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
+                            postings.put(postId, p);
+                        }
 
-            }
-        });
+                        future.complete(postings);
+                    } else {
+                        future.completeExceptionally(task.getException());
+                    }
+                });
+
+        return future;
     }
     
     @Override
-    public void getAPostFromDb(String postId){
-        ref.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                GenericTypeIndicator<HashMap<String, Object>> t = new GenericTypeIndicator<HashMap<String, Object>>() {};
-                HashMap<String, Object> b = snapshot.child(postId).getValue(t);
-                
-                JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(b);
-                
-                postings.put(postId, p);
-            }
+    public CompletableFuture<JobPostingModel> getPost(String postId) {
+        CompletableFuture<JobPostingModel> future = new CompletableFuture<>();
+        db.collection("posts").document(postId)
+            .get()
+            .addOnCompleteListener(task -> {
+                if (task.isSuccessful()) {
+                    DocumentSnapshot document = task.getResult();
+                    if (document.exists()) {
+                        Map<String, Object> post = document.getData();
+                        JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(post);
 
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
+                        future.complete(p);
+                    }
+                } else {
+                    future.completeExceptionally(task.getException());
+                }
+            });
 
-            }
-        });
-    }
-
-    @Override
-    public Map<String, JobPostingModel> getAllPosts(){
-        return Map.copyOf(postings);
-    }
-    
-    @Override
-    public JobPostingModel getPost(String postId) {
-        if (postings.get(postId) == null) {
-            return null;
-        }
-        
-        return postings.get(postId); 
-    }
-
-    public void addPostChangeListener(Runnable runnable){
-        runnables.add(runnable);
+        return future;
     }
 }

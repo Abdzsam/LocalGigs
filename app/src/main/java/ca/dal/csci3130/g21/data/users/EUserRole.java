@@ -19,9 +19,9 @@ public enum EUserRole {
      * @throws IllegalArgumentException if the input is not "Employer" or "Employee"
      */
     public static EUserRole fromString(String value) {
-        if (value.equals("Employer")) {
+        if (value.equalsIgnoreCase("Employer")) {
             return EMPLOYER;
-        } else if (value.equals("Employee")) {
+        } else if (value.equalsIgnoreCase("Employee")) {
             return EMPLOYEE;
         } else {
             throw new IllegalArgumentException("Malformed user role enum: " + value);

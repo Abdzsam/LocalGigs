@@ -1,0 +1,58 @@
+package ca.dal.csci3130.g21.ui.postinglist;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.Map;
+
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
+import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
+
+public class PostingListFragment extends Fragment {
+
+    private FragmentPostingsBinding binding;
+
+    private JobPostingDataLayer _layer;
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater,
+                             ViewGroup container, Bundle savedInstanceState) {
+        _layer = new JobPostingDataLayer();
+
+        binding = FragmentPostingsBinding.inflate(inflater, container, false);
+        View root = binding.getRoot();
+
+        _layer.getAllPosts()
+                .thenAccept(result -> {
+                    var formatted = getPostsAsArray(result);
+                    RecyclerView recyclerView = binding.recyclerView;
+                    recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
+                    recyclerView.setAdapter(new PostingAdapter(formatted));
+                })
+                .exceptionally(ex -> {
+                    Log.e("POSTING_FRAGMENT", "Couldn't load posts", ex);
+                    return null;
+                });
+
+        return root;
+    }
+
+    private static JobPostingModel[] getPostsAsArray(Map<String, JobPostingModel> p){
+        return p.values().toArray(JobPostingModel[]::new);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+}
