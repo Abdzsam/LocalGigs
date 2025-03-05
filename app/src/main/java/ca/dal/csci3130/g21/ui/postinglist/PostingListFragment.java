@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
@@ -36,7 +37,12 @@ public class PostingListFragment extends Fragment {
                     var formatted = getPostsAsArray(result);
                     RecyclerView recyclerView = binding.recyclerView;
                     recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
-                    recyclerView.setAdapter(new PostingAdapter(formatted));
+                    recyclerView.setAdapter(new PostingAdapter(formatted, new PostingAdapter.OnItemClickListener() {
+                        @Override
+                        public void onItemClick(JobPostingModel models) {
+                            Log.v("CLICK", "You have clicked the job: "+models.getJobName());
+                        }
+                    }));
                 })
                 .exceptionally(ex -> {
                     Log.e("POSTING_FRAGMENT", "Couldn't load posts", ex);
