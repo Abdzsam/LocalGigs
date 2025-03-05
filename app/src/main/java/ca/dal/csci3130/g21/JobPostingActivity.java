@@ -57,6 +57,7 @@ public class JobPostingActivity extends AppCompatActivity {
         double pay = Double.parseDouble(payEditText.getText().toString());
         String dateOfPosting = dateOfPostingEditText.getText().toString();
         String deadline = deadlineEditText.getText().toString();
+        String id = null;
 
         // Creating a new JobPostingModel instance
         JobPostingModel newJobPosting = new JobPostingModel(
@@ -68,10 +69,10 @@ public class JobPostingActivity extends AppCompatActivity {
                 jobRequirements,
                 pay,
                 dateOfPosting,
-                deadline
+                deadline,
+                id
         );
 
-        // Save the new job posting to the fake data layer
         dataLayer.savePostToDb(newJobPosting)
                 .thenAccept(result -> {
                     Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
