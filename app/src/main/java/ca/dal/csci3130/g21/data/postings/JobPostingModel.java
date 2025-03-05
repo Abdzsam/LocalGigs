@@ -8,31 +8,33 @@ import androidx.annotation.NonNull;
 import java.util.Map;
 
 public record JobPostingModel(String jobName,
-                             String nameOfEmployer,
+                             String employerId,
                              String jobDescription,
-                             String locationOfJob,
-                             String typeOfJob,
-                             String jobRequirements,
+                             double longitude,
+                             double latitude,
+                             String[] tags,
                              double pay,
-                             String dateOfPosting,
-                             String deadline)
+                             long dateOfPosting,
+                             long deadline)
         implements Parcelable {
 
     public static final Creator<JobPostingModel> CREATOR = new Creator<JobPostingModel>() {
         @Override
         public JobPostingModel createFromParcel(Parcel in) {
             var name = in.readString();
-            var employerName = in.readString();
+            var employerId = in.readString();
             var jobDescription = in.readString();
-            var jobLocation = in.readString();
-            var jobType = in.readString();
-            var jobRequirements = in.readString();
+            var longitude = in.readDouble();
+            var latitude = in.readDouble();
+            var tagsLen = in.readInt();
+            String[] tags = new String[tagsLen];
+            in.readStringArray(tags);
+
             var pay = in.readDouble();
-            var dateOfPosting = in.readString();
-            var deadline = in.readString();
-            var id = in.readString();
-            return new JobPostingModel(name, employerName, jobDescription, jobLocation, jobType,
-                    jobRequirements, pay, dateOfPosting, deadline);
+            var dateOfPosting = in.readLong();
+            var deadline = in.readLong();
+            return new JobPostingModel(name, employerId, jobDescription, latitude, longitude,
+                    tags, pay, dateOfPosting, deadline);
         }
 
         @Override
@@ -41,51 +43,16 @@ public record JobPostingModel(String jobName,
         }
     };
 
-    public static JobPostingModel createJobPostingModelFromHash(Map<String, Object> post){
+    public static JobPostingModel createJobPostingModelFromHash(Map<String, Object> post) {
         return new JobPostingModel((String) post.get("jobName"),
-                (String) post.get("nameOfEmployer"),
+                (String) post.get("employerId"),
                 (String) post.get("jobDescription"),
-                (String)  post.get("locationOfJob"),
-                (String) post.get("typeOfJob"),
-                (String) post.get("jobRequirements"),
-                new Double(post.get("pay").toString()),
-                (String) post.get("dateOfPosting"),
-                (String) post.get("deadline"));
-    }
-     public String getJobName() {
-        return jobName;
-    }
-
-     public String getNameOfEmployer() {
-        return nameOfEmployer;
-    }
-
-     public String getJobDescription() {
-        return jobDescription;
-    }
-
-     public String getLocationOfJob() {
-        return locationOfJob;
-    }
-
-     public String getTypeOfJob() {
-        return typeOfJob;
-    }
-
-     public String getJobRequirements() {
-        return jobRequirements;
-    }
-
-     public double getPay() {
-        return pay;
-    }
-
-     public String getDateOfPosting() {
-        return dateOfPosting;
-    }
-
-     public String getDeadline() {
-        return deadline;
+                (double) post.get("latitude"),
+                (double) post.get("longitude"),
+                (String[]) post.get("tags"),
+                Double.valueOf(post.get("pay").toString()),
+                Long.valueOf(post.get("dateOfPosting").toString()),
+                Long.valueOf(post.get("deadline").toString()));
     }
 
     @Override
@@ -96,13 +63,14 @@ public record JobPostingModel(String jobName,
     @Override
     public void writeToParcel(@NonNull Parcel dest, int flags) {
         dest.writeString(jobName);
-        dest.writeString(nameOfEmployer);
+        dest.writeString(employerId);
         dest.writeString(jobDescription);
-        dest.writeString(locationOfJob);
-        dest.writeString(typeOfJob);
-        dest.writeString(jobRequirements);
+        dest.writeDouble(latitude);
+        dest.writeDouble(longitude);
+        dest.writeInt(tags.length);
+        dest.writeStringArray(tags);
         dest.writeDouble(pay);
-        dest.writeString(dateOfPosting);
-        dest.writeString(deadline);
+        dest.writeLong(dateOfPosting);
+        dest.writeLong(deadline);
     }
 }
