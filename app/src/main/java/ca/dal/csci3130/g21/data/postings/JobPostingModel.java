@@ -15,8 +15,7 @@ public record JobPostingModel(String jobName,
                              String jobRequirements,
                              double pay,
                              String dateOfPosting,
-                             String deadline,
-                             String id)
+                             String deadline)
         implements Parcelable {
 
     public static final Creator<JobPostingModel> CREATOR = new Creator<JobPostingModel>() {
@@ -33,7 +32,7 @@ public record JobPostingModel(String jobName,
             var deadline = in.readString();
             var id = in.readString();
             return new JobPostingModel(name, employerName, jobDescription, jobLocation, jobType,
-                    jobRequirements, pay, dateOfPosting, deadline, id);
+                    jobRequirements, pay, dateOfPosting, deadline);
         }
 
         @Override
@@ -51,8 +50,7 @@ public record JobPostingModel(String jobName,
                 (String) post.get("jobRequirements"),
                 new Double(post.get("pay").toString()),
                 (String) post.get("dateOfPosting"),
-                (String) post.get("deadline"),
-                (String) post.get("id"));
+                (String) post.get("deadline"));
     }
      public String getJobName() {
         return jobName;
@@ -89,8 +87,6 @@ public record JobPostingModel(String jobName,
      public String getDeadline() {
         return deadline;
     }
-
-     public String getId() { return id; }
 
     @Override
     public int describeContents() {

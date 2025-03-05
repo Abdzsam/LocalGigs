@@ -14,9 +14,9 @@ import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHolder> {
 
     public interface OnItemClickListener {
-        void onItemClick(JobPostingModel models);
+        void onItemClick(JobPostingRecord post);
     }
-    private final JobPostingModel[] posts;
+    private final JobPostingRecord[] posts;
     private final OnItemClickListener listener;
 
     public static class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
@@ -39,7 +39,7 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
             view.setOnClickListener(this);
         }
 
-        public void bind(final JobPostingModel post, final OnItemClickListener listener){
+        public void bind(final JobPostingRecord post, final OnItemClickListener listener){
             itemView.setOnClickListener(v -> listener.onItemClick(post));
         }
 
@@ -69,7 +69,7 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         }
     }
 
-    public PostingAdapter(JobPostingModel[] posts, OnItemClickListener listener){
+    public PostingAdapter(JobPostingRecord[] posts, OnItemClickListener listener){
         this.posts = posts;
         this.listener = listener;
     }
@@ -85,11 +85,12 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
 
     @Override
     public void onBindViewHolder(ViewHolder viewHolder, final int position){
-        var pay = "$" + posts[position].getPay();
-        viewHolder.getTitle().setText(posts[position].getJobName());
+        JobPostingModel post = posts[position].post();
+        var pay = "$" + post.getPay();
+        viewHolder.getTitle().setText(post.getJobName());
         viewHolder.getPay().setText(pay);
-        viewHolder.getDescription().setText(posts[position].getJobDescription());
-        viewHolder.getLocation().setText(posts[position].getLocationOfJob());
+        viewHolder.getDescription().setText(post.getJobDescription());
+        viewHolder.getLocation().setText(post.getLocationOfJob());
         viewHolder.bind(posts[position], listener);
     }
 

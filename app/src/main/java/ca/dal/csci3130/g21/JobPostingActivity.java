@@ -57,7 +57,6 @@ public class JobPostingActivity extends AppCompatActivity {
         double pay = Double.parseDouble(payEditText.getText().toString());
         String dateOfPosting = dateOfPostingEditText.getText().toString();
         String deadline = deadlineEditText.getText().toString();
-        String id = null;
 
         // Creating a new JobPostingModel instance
         JobPostingModel newJobPosting = new JobPostingModel(
@@ -69,8 +68,7 @@ public class JobPostingActivity extends AppCompatActivity {
                 jobRequirements,
                 pay,
                 dateOfPosting,
-                deadline,
-                id
+                deadline
         );
 
         dataLayer.savePostToDb(newJobPosting)

@@ -5,16 +5,22 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 public class JobViewingActivity extends AppCompatActivity {
     public static final String TARGET_POST_ID = "post_id";
+
+    private String postId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.job_viewing_ui);
 
-        JobPostingModel post = getIntent().getParcelableExtra(TARGET_POST_ID);
+        JobPostingRecord record = getIntent().getParcelableExtra("post");
+        JobPostingModel post = record.post();
+        postId = record.id();
+
         TextView jobNameTextView = findViewById(R.id.job_name);
         TextView employerNameTextView = findViewById(R.id.employer_name);
         TextView jobLocationTextView = findViewById(R.id.job_location);
