@@ -14,11 +14,13 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import java.util.Map;
 
 import ca.dal.csci3130.g21.JobViewingActivity;
 import ca.dal.csci3130.g21.MainActivity;
+import ca.dal.csci3130.g21.R;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
@@ -28,6 +30,7 @@ public class PostingListFragment extends Fragment {
     private FragmentPostingsBinding binding;
 
     private JobPostingDataLayer _layer;
+    private PostingAdapter adapter;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -37,12 +40,18 @@ public class PostingListFragment extends Fragment {
         binding = FragmentPostingsBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
+        binding.refreshView.setOnRefreshListener(() -> _layer.getAllPosts()
+                .thenAccept(result -> {
+                    adapter.setPosts(getPostsAsArray(result));
+                    binding.refreshView.setRefreshing(false);
+                }));
+
         _layer.getAllPosts()
                 .thenAccept(result -> {
                     var formatted = getPostsAsArray(result);
                     RecyclerView recyclerView = binding.recyclerView;
                     recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
-                    recyclerView.setAdapter(new PostingAdapter(formatted, new PostingAdapter.OnItemClickListener() {
+                    adapter = new PostingAdapter(formatted, new PostingAdapter.OnItemClickListener() {
                         @Override
                         public void onItemClick(JobPostingRecord model) {
                             Log.v("CLICK", "You have clicked the job: " + model.id());
@@ -52,7 +61,8 @@ public class PostingListFragment extends Fragment {
                             intent.putExtra("post", model);
                             startActivity(intent);
                         }
-                    }));
+                    });
+                    recyclerView.setAdapter(adapter);
                 })
                 .exceptionally(ex -> {
                     Log.e("POSTING_FRAGMENT", "Couldn't load posts", ex);

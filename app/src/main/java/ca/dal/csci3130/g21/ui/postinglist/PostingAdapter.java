@@ -8,15 +8,18 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Map;
+
 import ca.dal.csci3130.g21.R;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 
 public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHolder> {
 
     public interface OnItemClickListener {
         void onItemClick(JobPostingRecord post);
     }
-    private final JobPostingRecord[] posts;
+    private JobPostingRecord[] posts;
     private final OnItemClickListener listener;
 
     public static class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
@@ -72,6 +75,7 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
     public PostingAdapter(JobPostingRecord[] posts, OnItemClickListener listener){
         this.posts = posts;
         this.listener = listener;
+        jobPostingDataLayer = new JobPostingDataLayer();
     }
 
     @Override
@@ -99,4 +103,8 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         return posts.length;
     }
 
+    public void setPosts(JobPostingRecord[] posts){
+        this.posts = posts;
+        notifyDataSetChanged();
+    }
 }
