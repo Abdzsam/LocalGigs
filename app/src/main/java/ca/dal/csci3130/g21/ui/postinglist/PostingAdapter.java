@@ -75,7 +75,6 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
     public PostingAdapter(JobPostingRecord[] posts, OnItemClickListener listener){
         this.posts = posts;
         this.listener = listener;
-        jobPostingDataLayer = new JobPostingDataLayer();
     }
 
     @Override
