@@ -30,6 +30,7 @@ public record JobPostingModel(String jobName,
             var pay = in.readDouble();
             var dateOfPosting = in.readString();
             var deadline = in.readString();
+            var id = in.readString();
             return new JobPostingModel(name, employerName, jobDescription, jobLocation, jobType,
                     jobRequirements, pay, dateOfPosting, deadline);
         }

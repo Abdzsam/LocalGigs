@@ -48,6 +48,8 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                             Map<String, Object> map = document.getData();
 
                             String postId = document.getId();
+
+                            map.put("id", postId);
                             JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(map);
 
                             postings.put(postId, p);

@@ -25,7 +25,8 @@ public class JobPostingRepository {
                 "Bachelor's in CS, 2 years experience",
                 100000.0,
                 "2025-02-12",
-                "2025-03-01"
+                "2025-03-01",
+                "fakeid"
         );
     }
 }

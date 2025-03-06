@@ -71,7 +71,6 @@ public class JobPostingActivity extends AppCompatActivity {
                 deadline
         );
 
-        // Save the new job posting to the fake data layer
         dataLayer.savePostToDb(newJobPosting)
                 .thenAccept(result -> {
                     Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();

@@ -1,26 +1,35 @@
 package ca.dal.csci3130.g21.ui.postinglist;
 
+import android.annotation.SuppressLint;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.Map;
 
 import ca.dal.csci3130.g21.R;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 
 public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHolder> {
 
-    private final JobPostingModel[] posts;
+    public interface OnItemClickListener {
+        void onItemClick(JobPostingRecord post);
+    }
+    private JobPostingRecord[] posts;
+    private final OnItemClickListener listener;
 
-    public static class ViewHolder extends RecyclerView.ViewHolder {
+    public static class ViewHolder extends RecyclerView.ViewHolder  {
         private final TextView title;
         private final TextView pay;
         private final TextView description;
 
         private final TextView location;
-
 
         public ViewHolder(View view) {
             super (view);
@@ -29,6 +38,10 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
             pay = view.findViewById(R.id.post_pay);
             description = view.findViewById(R.id.post_description);
             location = view.findViewById(R.id.post_location);
+        }
+
+        public void bind(final JobPostingRecord post, final OnItemClickListener listener){
+            itemView.setOnClickListener(v -> listener.onItemClick(post));
         }
 
         protected TextView getTitle(){
@@ -48,8 +61,9 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         }
     }
 
-    public PostingAdapter(JobPostingModel[] posts){
+    public PostingAdapter(JobPostingRecord[] posts, OnItemClickListener listener){
         this.posts = posts;
+        this.listener = listener;
     }
 
     @Override
@@ -57,16 +71,19 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         View view = LayoutInflater.from(viewGroup.getContext())
                 .inflate(R.layout.row_item, viewGroup, false);
 
+
         return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(ViewHolder viewHolder, final int position){
-        var pay = "$" + posts[position].getPay();
-        viewHolder.getTitle().setText(posts[position].getJobName());
+        JobPostingModel post = posts[position].post();
+        var pay = "$" + post.getPay();
+        viewHolder.getTitle().setText(post.getJobName());
         viewHolder.getPay().setText(pay);
-        viewHolder.getDescription().setText(posts[position].getJobDescription());
-        viewHolder.getLocation().setText(posts[position].getLocationOfJob());
+        viewHolder.getDescription().setText(post.getJobDescription());
+        viewHolder.getLocation().setText(post.getLocationOfJob());
+        viewHolder.bind(posts[position], listener);
     }
 
     @Override
@@ -74,4 +91,8 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         return posts.length;
     }
 
+    public void setPosts(JobPostingRecord[] posts){
+        this.posts = posts;
+        notifyDataSetChanged();
+    }
 }

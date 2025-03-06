@@ -72,7 +72,6 @@ public class MainActivity extends AppCompatActivity {
         // Set up toolbar for the activity
         setSupportActionBar(binding.appBarMain.toolbar);
 
-        // Floating Action Button click listener (currently a placeholder)
         binding.appBarMain.addPost.setOnClickListener(view -> {
             if (userRole != null && userRole.equals("Employer")){
                 createJobPostingActivity();
@@ -82,6 +81,8 @@ public class MainActivity extends AppCompatActivity {
                         .show();
             }
         });
+
+
 
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         locationButton= findViewById(R.id.locationButton);
