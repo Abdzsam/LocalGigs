@@ -1,0 +1,21 @@
+<com.google.android.flexbox.FlexboxLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="center_vertical"
+    app:flexWrap="wrap"
+    app:flexDirection="row"
+    app:alignItems="stretch"
+    app:showDivider="beginning|middle|end"> <!-- Temporary background to debug layout -->
+
+    <EditText
+        android:id="@+id/tag_input_text"
+        android:layout_width="wrap_content"
+        android:minWidth="60dp"
+        android:layout_height="48dp"
+        app:layout_flexGrow="1.0"
+        android:imeOptions="actionDone"
+        android:inputType="text"
+        android:hint="Tags"
+        android:padding="8dp" />
+</com.google.android.flexbox.FlexboxLayout>
