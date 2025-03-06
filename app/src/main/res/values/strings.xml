@@ -23,4 +23,5 @@
 
     <string name="job_post_success">Post was created successfully.</string>
     <string name="add_post_button">Add post button</string>
+    <string name="title_activity_maps">MapsActivity</string>
 </resources>
