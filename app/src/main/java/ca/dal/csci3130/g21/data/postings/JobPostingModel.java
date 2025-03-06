@@ -43,6 +43,16 @@ public record JobPostingModel(String jobName,
         }
     };
 
+    /**
+     * Shim to support outdated code
+     * This was added to prevent merge conflicts while people are updating various parts of the codebase during the refactor
+     * @deprecated Use actual constructor!
+     */
+    @Deprecated
+    public JobPostingModel(String jobName, String employerName, String jobDescription, String jobLocation, String typeOfJob, String jobRequirements, double pay, String dateOfPosting, String deadline) {
+        this(jobName, employerName, jobDescription, 0, 0, new String[]{}, pay, System.currentTimeMillis(), System.currentTimeMillis());
+    }
+
     public static JobPostingModel createJobPostingModelFromHash(Map<String, Object> post) {
         return new JobPostingModel((String) post.get("jobName"),
                 (String) post.get("employerId"),
