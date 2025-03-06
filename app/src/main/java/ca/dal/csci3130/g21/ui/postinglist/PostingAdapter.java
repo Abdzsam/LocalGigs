@@ -1,11 +1,13 @@
 package ca.dal.csci3130.g21.ui.postinglist;
 
+import android.annotation.SuppressLint;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.Map;
@@ -22,37 +24,24 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
     private JobPostingRecord[] posts;
     private final OnItemClickListener listener;
 
-    public static class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+    public static class ViewHolder extends RecyclerView.ViewHolder  {
         private final TextView title;
         private final TextView pay;
         private final TextView description;
 
         private final TextView location;
 
-        private final String name;
-
         public ViewHolder(View view) {
             super (view);
 
-            name = view.findViewById(R.id.post_text).toString();//To See if ID
             title = view.findViewById(R.id.post_text);
             pay = view.findViewById(R.id.post_pay);
             description = view.findViewById(R.id.post_description);
             location = view.findViewById(R.id.post_location);
-            view.setOnClickListener(this);
         }
 
         public void bind(final JobPostingRecord post, final OnItemClickListener listener){
             itemView.setOnClickListener(v -> listener.onItemClick(post));
-        }
-
-        @Override
-        public void onClick(View v)
-        {
-            var list = (ViewGroup) v;
-            var a = ( list.getChildAt(1));
-
-            Log.v("CLICK", v.toString());
         }
 
         protected TextView getTitle(){

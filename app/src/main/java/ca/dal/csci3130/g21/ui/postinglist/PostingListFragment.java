@@ -51,16 +51,13 @@ public class PostingListFragment extends Fragment {
                     var formatted = getPostsAsArray(result);
                     RecyclerView recyclerView = binding.recyclerView;
                     recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
-                    adapter = new PostingAdapter(formatted, new PostingAdapter.OnItemClickListener() {
-                        @Override
-                        public void onItemClick(JobPostingRecord model) {
-                            Log.v("CLICK", "You have clicked the job: " + model.id());
+                    adapter = new PostingAdapter(formatted, model -> {
+                        Log.v("CLICK", "You have clicked the job: " + model.id());
 
-                            var context = getContext();
-                            Intent intent = new Intent(context, JobViewingActivity.class);
-                            intent.putExtra("post", model);
-                            startActivity(intent);
-                        }
+                        var context = getContext();
+                        Intent intent = new Intent(context, JobViewingActivity.class);
+                        intent.putExtra("post", model);
+                        startActivity(intent);
                     });
                     recyclerView.setAdapter(adapter);
                 })
