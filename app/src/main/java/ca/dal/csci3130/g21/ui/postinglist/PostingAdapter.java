@@ -62,11 +62,10 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
 
     @Override
     public void onBindViewHolder(ViewHolder viewHolder, final int position){
-        var pay = "$" + posts[position].getPay();
-        viewHolder.getTitle().setText(posts[position].getJobName());
+        var pay = "$" + posts[position].pay();
+        viewHolder.getTitle().setText(posts[position].jobName());
         viewHolder.getPay().setText(pay);
-        viewHolder.getDescription().setText(posts[position].getJobDescription());
-        viewHolder.getLocation().setText(posts[position].getLocationOfJob());
+        viewHolder.getDescription().setText(posts[position].jobDescription());
     }
 
     @Override
