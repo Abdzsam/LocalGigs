@@ -72,6 +72,7 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-auth:23.2.0")
 
+    //maps
     implementation ("com.google.android.gms:play-services-maps:19.0.0");
     implementation ("com.google.android.gms:play-services-location:21.1.0");
     implementation ("com.google.maps.android:android-maps-utils:0.4");
