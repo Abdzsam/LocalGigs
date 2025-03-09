@@ -5,12 +5,25 @@ import android.util.Log;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
-import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.Marker;
+import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.firebase.database.FirebaseDatabase;
 
-public class JobPostingActivity extends AppCompatActivity {
+import java.util.Locale;
+
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
+
+
+public class JobPostingActivity extends AppCompatActivity implements OnMapReadyCallback, GoogleMap.OnCameraIdleListener {
 
     private JobPostingDataLayer dataLayer;
 
@@ -23,6 +36,11 @@ public class JobPostingActivity extends AppCompatActivity {
     private EditText payEditText;
     private EditText dateOfPostingEditText;
     private EditText deadlineEditText;
+    private FirebaseDatabase db;
+    private GoogleMap mMap;
+    private Marker centerMarker;
+    private LatLng selectedLocation;
+    private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +49,7 @@ public class JobPostingActivity extends AppCompatActivity {
 
         // Initializing the Fake Data Layer
         dataLayer = new JobPostingDataLayer();
-
+        initMap();
         // Binding UI elements
         jobNameEditText = findViewById(R.id.job_name_posting);
         employerNameEditText = findViewById(R.id.employer_name_posting);
@@ -44,6 +62,13 @@ public class JobPostingActivity extends AppCompatActivity {
         deadlineEditText = findViewById(R.id.deadline_posting);
 
         findViewById(R.id.job_post_button).setOnClickListener(v -> createJobPosting());
+    }
+
+    private void initMap() {
+        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapFragment);
+        if(mapFragment!=null){
+            mapFragment.getMapAsync(this);
+        }
     }
 
     private void createJobPosting() {
@@ -85,5 +110,37 @@ public class JobPostingActivity extends AppCompatActivity {
 
                     return null;
                 });
+    }
+
+    @Override
+    public void onCameraIdle() {
+    selectedLocation =mMap.getCameraPosition().target;
+    centerMarker.setPosition(selectedLocation);
+    updateLocationText();
+    }
+
+    private void updateLocationText() {
+        if(selectedLocation !=null){
+            String locationText = String.format(Locale.getDefault(),
+                    "Lat: %.6f, Lng: %.6f",
+                    selectedLocation.latitude,
+                    selectedLocation.longitude);
+            jobLocationEditText.setText(locationText);
+        }
+    }
+
+    @Override
+    public void onMapReady(@NonNull GoogleMap googleMap) {
+        mMap = googleMap;
+        setupMapDefaults();
+        mMap.setOnCameraIdleListener(this);
+    }
+
+    private void setupMapDefaults() {
+        LatLng defaultLocation =new LatLng(LocationData.getLat(),LocationData.getLon());
+        mMap.moveCamera(CameraUpdateFactory.newLatLng(defaultLocation));
+        centerMarker = mMap.addMarker(new MarkerOptions().position(defaultLocation).title("Selected Location"));
+        selectedLocation =defaultLocation;
+      updateLocationText();
     }
 }
