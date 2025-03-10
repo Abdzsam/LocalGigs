@@ -16,15 +16,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.QuickCash"
         tools:targetApi="31">
-
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyBq_a62RYh6E7-Cmzr8VNstUpLITuY-4Po" />
-
-        <activity
-            android:name=".MapsActivity"
-            android:exported="false"
-            android:label="@string/title_activity_maps" />
+            android:value="AIzaSyBq_a62RYh6E7-Cmzr8VNstUpLITuY-4Po"
+            />
         <activity
             android:name=".PreferencesActivity"
             android:exported="false" />
@@ -46,7 +41,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".JobViewingActivity" />
-        <activity android:name=".JobPostingActivity" />
+        <activity android:name=".JobPostingActivity"/>
     </application>
 
 </manifest>
