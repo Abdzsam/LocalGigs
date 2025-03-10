@@ -13,4 +13,6 @@ public interface IUserDataLayer {
      * @throws IllegalArgumentException if there is a user already in the database with the same ID
      */
     void createUser(@NotNull UserDataModel data);
+
+    void addReview(String userID, double review);
 }
