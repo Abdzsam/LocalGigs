@@ -35,7 +35,9 @@ public class UserDataLayer implements IUserDataLayer {
                                     post.get("userId").toString(),
                                     post.get("email").toString(),
                                     post.get("name").toString(),
-                                    EUserRole.fromString(post.get("role").toString()));
+                                    EUserRole.fromString(post.get("role").toString()),
+                                    (int) post.get("ratingTotal"),
+                                    (int) post.get("ratingCount"));
 
                             future.complete(p);
                         }
