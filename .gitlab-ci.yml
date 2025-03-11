@@ -38,6 +38,7 @@ compile:
 unit_tests:
   stage: test
   script:
+    - touch local.properties
     - ./gradlew testDebugUnitTest
     - ./gradlew createDebugCoverageReport
   artifacts:
