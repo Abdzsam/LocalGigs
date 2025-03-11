@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
+    alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
 }
 
 android {
@@ -53,6 +54,7 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.preference)
     implementation(libs.uiautomator)
+    implementation(libs.play.services.maps)
     testImplementation(libs.junit)
     testImplementation(libs.core)
     testImplementation(libs.rules)
@@ -65,9 +67,16 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-intents:3.5.1")
     androidTestImplementation ("org.mockito:mockito-android:4.11.0")
 
+    implementation("com.google.android.flexbox:flexbox:3.0.0")
+
     implementation(platform("com.google.firebase:firebase-bom:33.9.0"))
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-auth:23.2.0")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+
+    //maps
+    implementation ("com.google.android.gms:play-services-maps:19.0.0");
+    implementation ("com.google.android.gms:play-services-location:21.1.0");
+    implementation ("com.google.maps.android:android-maps-utils:0.4");
 
 }

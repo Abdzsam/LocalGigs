@@ -2,12 +2,13 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <TextView
         android:id="@+id/job_name"
         android:layout_width="0dp"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
         android:text="Job Name"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -17,10 +18,10 @@
         android:layout_margin="16dp" />
 
     <TextView
-        android:id="@+id/employer_name"
+        android:id="@+id/employer_id"
         android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:text="Employer Name"
+        android:layout_height="wrap_content"
+        android:text="Employer ID"
         android:textSize="16sp"
         app:layout_constraintTop_toBottomOf="@id/job_name"
         app:layout_constraintStart_toStartOf="parent"
@@ -28,32 +29,32 @@
         android:layout_margin="16dp" />
 
     <TextView
-        android:id="@+id/job_location"
-        android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:text="Job Location"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/employer_name"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
-
-    <TextView
         android:id="@+id/job_description"
         android:layout_width="0dp"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
         android:text="Job Description"
         android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/job_location"
+        app:layout_constraintTop_toBottomOf="@id/employer_id"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
 
+<!--    <TextView-->
+<!--        android:id="@+id/job_location"-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Job Location"-->
+<!--        android:textSize="16sp"-->
+<!--        app:layout_constraintTop_toBottomOf="@id/job_description"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        android:layout_margin="16dp" />-->
+
     <TextView
-        android:id="@+id/type_of_job"
+        android:id="@+id/tags"
         android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:text="Job Type"
+        android:layout_height="wrap_content"
+        android:text="Tags"
         android:textSize="16sp"
         app:layout_constraintTop_toBottomOf="@id/job_description"
         app:layout_constraintStart_toStartOf="parent"
@@ -61,23 +62,12 @@
         android:layout_margin="16dp" />
 
     <TextView
-        android:id="@+id/job_requirements"
-        android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:text="Job Requirements"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/type_of_job"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
-
-    <TextView
         android:id="@+id/pay"
         android:layout_width="0dp"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
         android:text="Pay"
         android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/job_requirements"
+        app:layout_constraintTop_toBottomOf="@id/tags"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
@@ -85,7 +75,7 @@
     <TextView
         android:id="@+id/date_of_posting"
         android:layout_width="0dp"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
         android:text="Date of Posting"
         android:textSize="16sp"
         app:layout_constraintTop_toBottomOf="@id/pay"
@@ -96,12 +86,22 @@
     <TextView
         android:id="@+id/deadline"
         android:layout_width="0dp"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
         android:text="Deadline"
         android:textSize="16sp"
         app:layout_constraintTop_toBottomOf="@id/date_of_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
+    <fragment
+        android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/deadline"
+        tools:context=".MapsActivity" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

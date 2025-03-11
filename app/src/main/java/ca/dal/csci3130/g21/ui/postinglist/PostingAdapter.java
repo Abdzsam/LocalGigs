@@ -1,20 +1,13 @@
 package ca.dal.csci3130.g21.ui.postinglist;
 
-import android.annotation.SuppressLint;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.Map;
-
 import ca.dal.csci3130.g21.R;
-import ca.dal.csci3130.g21.data.postings.JobPostingModel;
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 
 public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHolder> {
 
@@ -77,13 +70,10 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
 
     @Override
     public void onBindViewHolder(ViewHolder viewHolder, final int position){
-        JobPostingModel post = posts[position].post();
-        var pay = "$" + post.getPay();
-        viewHolder.getTitle().setText(post.getJobName());
+        var pay = "$" + posts[position].post().pay();
+        viewHolder.getTitle().setText(posts[position].post().jobName());
         viewHolder.getPay().setText(pay);
-        viewHolder.getDescription().setText(post.getJobDescription());
-        viewHolder.getLocation().setText(post.getLocationOfJob());
-        viewHolder.bind(posts[position], listener);
+        viewHolder.getDescription().setText(posts[position].post().jobDescription());
     }
 
     @Override
