@@ -28,6 +28,7 @@ stages:
 compile:
   stage: build
   script:
+    - touch local.properties
     - ./gradlew assembleDebug
   artifacts:
     paths:
