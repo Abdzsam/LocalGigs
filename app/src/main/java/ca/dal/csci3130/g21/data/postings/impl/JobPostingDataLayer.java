@@ -1,5 +1,7 @@
 package ca.dal.csci3130.g21.data.postings.impl;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -22,9 +24,20 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     @Override
     public CompletableFuture<String> savePostToDb(JobPostingModel job) {
         var future = new CompletableFuture<String>();
+        Map<String, Object> map = new HashMap<>();
+        map.put("jobName", job.jobName());
+        map.put("employerID", job.employerId());
+        map.put("jobDescription", job.jobDescription());
+        map.put("longitude", job.longitude());
+        map.put("latitude", job.latitude());
+        ArrayList<String> list = new ArrayList<>(Arrays.asList(job.tags()));
+        map.put("tags", list);
+        map.put("pay", job.pay());
+        map.put("dateOfPosting", job.dateOfPosting());
+        map.put("deadline", job.deadline());
 
         db.collection("posts")
-                .add(job)
+                .add(map)
                 .addOnCompleteListener(result -> {
                     if (result.isSuccessful()) {
                         future.complete(result.getResult().getId());
