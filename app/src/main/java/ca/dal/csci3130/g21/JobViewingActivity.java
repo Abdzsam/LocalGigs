@@ -24,7 +24,7 @@ import java.util.Date;
 import java.util.Locale;
 
 public class JobViewingActivity extends AppCompatActivity implements OnMapReadyCallback{
-    public static final String TARGET_POST_ID = "post_id";
+    public static final String TARGET_POST_ID = "post";
     private GoogleMap mMap;
     private ActivityMapsBinding binding;
     private double latitude, longitude;
@@ -44,7 +44,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
                 .findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
 
-        JobPostingRecord record = getIntent().getParcelableExtra("TARGET_POST_ID");
+        JobPostingRecord record = getIntent().getParcelableExtra(TARGET_POST_ID);
         JobPostingModel post = record.post();
 
 //        JobPostingModel post = new JobPostingModel(

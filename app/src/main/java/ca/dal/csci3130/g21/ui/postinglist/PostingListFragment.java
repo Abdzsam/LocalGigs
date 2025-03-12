@@ -58,7 +58,7 @@ public class PostingListFragment extends Fragment {
 
                         var context = getContext();
                         Intent intent = new Intent(context, JobViewingActivity.class);
-                        intent.putExtra("TARGET_POST_ID", model);
+                        intent.putExtra(TARGET_POST_ID, model);
                         startActivity(intent);
                     });
                     recyclerView.setAdapter(adapter);
