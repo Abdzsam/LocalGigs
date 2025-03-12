@@ -88,13 +88,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
                 jobName,
                 employerName,
                 jobDescription,
-                jobLocation,
-                typeOfJob,
-                jobRequirements,
-                pay,
-                dateOfPosting,
-                deadline
-        );
+                pay);
 
         dataLayer.savePostToDb(newJobPosting)
                 .thenAccept(result -> {
