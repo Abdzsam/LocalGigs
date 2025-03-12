@@ -74,6 +74,7 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         viewHolder.getTitle().setText(posts[position].post().jobName());
         viewHolder.getPay().setText(pay);
         viewHolder.getDescription().setText(posts[position].post().jobDescription());
+        viewHolder.bind(posts[position], listener);
     }
 
     @Override

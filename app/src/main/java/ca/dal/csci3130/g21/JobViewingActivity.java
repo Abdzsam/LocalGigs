@@ -17,6 +17,7 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import java.util.Arrays;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.databinding.ActivityMapsBinding;
+import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -43,7 +44,9 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
                 .findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
 
-        JobPostingModel post = getIntent().getParcelableExtra(TARGET_POST_ID);
+        JobPostingRecord record = getIntent().getParcelableExtra("TARGET_POST_ID");
+        JobPostingModel post = record.post();
+
 //        JobPostingModel post = new JobPostingModel(
 //                "Software Developer Intern",  // Job Name
 //                "EMP12345",                    // Employer ID
