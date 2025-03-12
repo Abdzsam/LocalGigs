@@ -85,18 +85,13 @@ public class MainActivity extends AppCompatActivity {
 
 
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
-        locationButton= findViewById(R.id.locationButton);
 
-        locationButton = findViewById(R.id.locationButton);
-
-        locationButton.setOnClickListener(v -> {
             if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(MainActivity.this, new String[]{
                         Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
             } else {
                 getLocation();
             }
-        });
 
 
         // Setup navigation drawer
