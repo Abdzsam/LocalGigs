@@ -63,6 +63,8 @@ public class UserDataLayer implements IUserDataLayer {
         user.put("email", data.email());
         user.put("name", data.email());
         user.put("role", data.role());
+        user.put("ratingTotal", data.ratingTotal());
+        user.put("ratingCount", data.ratingCount());
 
         db.collection("user")
                 .document(data.userId())
