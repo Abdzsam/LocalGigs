@@ -1,12 +1,16 @@
 package ca.dal.csci3130.g21;
 
 import android.Manifest;
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.Menu;
+import android.view.View;
 import android.widget.Button;
+import android.widget.DatePicker;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -25,6 +29,7 @@ import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Calendar;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -46,7 +51,6 @@ public class MainActivity extends AppCompatActivity {
     private Button locationButton;
     private CompletableFuture<UserDataModel> userFuture;
     private CompletableFuture<Map<String, JobPostingModel>> allJobsFuture;
-
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
 
 

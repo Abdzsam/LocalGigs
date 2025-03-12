@@ -105,23 +105,13 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
 
-    <EditText
-        android:id="@+id/deadline_posting"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="Deadline"
-        android:inputType="date"
-        app:layout_constraintTop_toBottomOf="@id/date_of_posting_posting"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
 
     <Button
         android:id="@+id/job_post_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Post Job"
-        app:layout_constraintTop_toBottomOf="@id/deadline_posting"
+        app:layout_constraintTop_toBottomOf="@id/date_of_posting_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
