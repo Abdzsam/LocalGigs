@@ -9,6 +9,8 @@ public record UserDataModel(
         String userId,
         String email,
         String name,
-        EUserRole role
+        EUserRole role,
+        double ratingTotal,
+        long ratingCount
 ) {
 }

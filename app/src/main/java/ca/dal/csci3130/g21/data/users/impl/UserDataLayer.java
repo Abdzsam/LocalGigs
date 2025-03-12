@@ -1,7 +1,16 @@
 package ca.dal.csci3130.g21.data.users.impl;
 
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
+import com.google.firebase.firestore.Transaction;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -35,7 +44,9 @@ public class UserDataLayer implements IUserDataLayer {
                                     post.get("userId").toString(),
                                     post.get("email").toString(),
                                     post.get("name").toString(),
-                                    EUserRole.fromString(post.get("role").toString()));
+                                    EUserRole.fromString(post.get("role").toString()),
+                                    (double) post.get("ratingTotal"),
+                                    (long) post.get("ratingCount"));
 
                             future.complete(p);
                         }
@@ -52,10 +63,30 @@ public class UserDataLayer implements IUserDataLayer {
         user.put("email", data.email());
         user.put("name", data.email());
         user.put("role", data.role());
+        user.put("ratingTotal", data.ratingTotal());
+        user.put("ratingCount", data.ratingCount());
 
         db.collection("user")
                 .document(data.userId())
                 .set(user)
                 .addOnSuccessListener(unused -> System.out.print("check"));
+    }
+
+    @Override
+    public void addReview(String userID, double rating) {
+        db.runTransaction((Transaction.Function<Void>) transaction -> {
+            DocumentReference ref = db.collection("users").document(userID);
+            DocumentSnapshot snapshot = transaction.get(ref);
+
+            double newRatingTotal = snapshot.getDouble("ratingTotal") + rating;
+            long newRatingCount = snapshot.getLong("ratingCount") + 1;
+
+
+            transaction.update(ref, "ratingTotal", newRatingTotal);
+            transaction.update(ref, "ratingCount", newRatingCount);
+
+            return null;
+        }).addOnSuccessListener(unused -> Log.v("RATE", "Transaction Complete"))
+                .addOnFailureListener(unused -> Log.v("RATE", "Transaction Failed"));
     }
 }
