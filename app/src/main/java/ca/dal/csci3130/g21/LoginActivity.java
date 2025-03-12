@@ -1,6 +1,7 @@
 package ca.dal.csci3130.g21;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -10,7 +11,10 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import com.google.firebase.auth.FirebaseAuth;
+
+import ca.dal.csci3130.g21.ui.profileCard.ProfileCardView;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText loginEmail, loginPassword;
