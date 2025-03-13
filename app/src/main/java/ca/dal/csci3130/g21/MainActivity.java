@@ -119,7 +119,6 @@ public class MainActivity extends AppCompatActivity {
         mFusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
             if (location != null) {
                 String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
-                locationButton.setText(locationMess);
                 Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
             } else {
                 Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
