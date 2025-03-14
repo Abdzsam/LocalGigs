@@ -55,6 +55,7 @@ dependencies {
     implementation(libs.preference)
     implementation(libs.uiautomator)
     implementation(libs.play.services.maps)
+    implementation(libs.fragment.testing)
     testImplementation(libs.junit)
     testImplementation(libs.core)
     testImplementation(libs.rules)
