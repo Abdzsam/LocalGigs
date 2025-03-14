@@ -3,14 +3,17 @@ package ca.dal.csci3130.g21.data.postings.impl;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Future;
 
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
+import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
@@ -97,5 +100,10 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
             });
 
         return future;
+    }
+
+    @Override
+    public Future<List<JobPostingModel>> filterPosts(FilterParameters params) {
+        return null;
     }
 }
