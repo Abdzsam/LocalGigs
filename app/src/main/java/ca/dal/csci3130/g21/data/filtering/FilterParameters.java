@@ -23,4 +23,6 @@ public record FilterParameters(
         double minimumPay,
         @Nullable String keywords,
         EFilterSorting sorting
-) { }
+) {
+    public static final FilterParameters DEFAULT = new FilterParameters(Set.of(), null, Double.MAX_VALUE, 0d, null, EFilterSorting.UNSPECIFIED);
+}
