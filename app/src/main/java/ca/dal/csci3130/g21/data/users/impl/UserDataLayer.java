@@ -1,5 +1,6 @@
 package ca.dal.csci3130.g21.data.users.impl;
 
+import android.service.autofill.UserData;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -40,13 +41,29 @@ public class UserDataLayer implements IUserDataLayer {
                         DocumentSnapshot documentSnapshot = task.getResult();
                         if (documentSnapshot.exists()){
                             Map<String, Object> post = documentSnapshot.getData();
-                            UserDataModel p = new UserDataModel(
-                                    post.get("userId").toString(),
-                                    post.get("email").toString(),
-                                    post.get("name").toString(),
-                                    EUserRole.fromString(post.get("role").toString()),
-                                    (long) post.get("ratingTotal"),
-                                    (long) post.get("ratingCount"));
+
+                            UserDataModel p;
+
+                            if (post.get("ratingTotal") instanceof Long) {
+                                double rating = (long) post.get("ratingTotal");
+
+                                p = new UserDataModel(
+                                        post.get("userId").toString(),
+                                        post.get("email").toString(),
+                                        post.get("name").toString(),
+                                        EUserRole.fromString(post.get("role").toString()),
+                                        rating,
+                                        (long) post.get("ratingCount"));
+                            }
+                            else {
+                                p = new UserDataModel(
+                                        post.get("userId").toString(),
+                                        post.get("email").toString(),
+                                        post.get("name").toString(),
+                                        EUserRole.fromString(post.get("role").toString()),
+                                        (double) post.get("ratingTotal"),
+                                        (long) post.get("ratingCount"));
+                            }
 
                             future.complete(p);
                         }
