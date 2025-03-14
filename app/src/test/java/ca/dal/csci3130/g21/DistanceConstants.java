@@ -14,4 +14,8 @@ public final class DistanceConstants {
 
     // Whitehorse, Yukon
     public static final LatLng WHITEHORSE = new LatLng(60.721188, -135.056839);
+
+    public static final LatLng ROBIE_STREET = new LatLng(44.632631, -63.583240);
+
+    public static final LatLng DARTMOUTH = new LatLng(44.677370, -63.571695);
 }
