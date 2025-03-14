@@ -20,6 +20,8 @@ public enum EFilterSorting {
      * Sort by newest posting first
      */
     AGE,
+    PAY_DESC,
+    RELEVANCE,
     /**
      * Whatever the database returns
      */

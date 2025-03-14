@@ -4,6 +4,7 @@ import android.location.Location;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.io.Serializable;
 import java.util.Set;
 
 /**
@@ -23,4 +24,4 @@ public record FilterParameters(
         double minimumPay,
         @Nullable String keywords,
         EFilterSorting sorting
-) { }
+) implements Serializable { }
