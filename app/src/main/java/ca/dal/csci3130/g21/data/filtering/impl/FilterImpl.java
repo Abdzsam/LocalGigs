@@ -36,7 +36,7 @@ public class FilterImpl {
 
         if (parameters.sorting() != EFilterSorting.UNSPECIFIED) {
             if (parameters.sorting() == EFilterSorting.AGE) {
-                stream = stream.sorted((a, b) -> Math.toIntExact(a.dateOfPosting() - b.dateOfPosting()));
+                stream = stream.sorted((a, b) -> Math.toIntExact(b.dateOfPosting() - a.dateOfPosting()));
             } else if (parameters.sorting() == EFilterSorting.DISTANCE && parameters.location() != null) {
                 stream = stream.sorted((a, b) -> {
                     var aPos = new LatLng(a.latitude(), a.longitude());
@@ -47,7 +47,7 @@ public class FilterImpl {
                     return Math.toIntExact(Math.round(aDist) - Math.round(bDist));
                 });
             } else if (parameters.sorting() == EFilterSorting.SALARY) {
-                stream = stream.sorted((a, b) -> Math.toIntExact(Math.round(a.pay()) - Math.round(b.pay())));
+                stream = stream.sorted((a, b) -> Math.toIntExact(Math.round(b.pay()) - Math.round(a.pay())));
             }
         }
 
