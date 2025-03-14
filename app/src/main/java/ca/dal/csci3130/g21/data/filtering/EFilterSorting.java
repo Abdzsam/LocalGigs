@@ -9,10 +9,6 @@ public enum EFilterSorting {
      */
     SALARY,
     /**
-     * Sort by highest rating first
-     */
-    RATING,
-    /**
      * Sort by lowest distance first
      */
     DISTANCE,
