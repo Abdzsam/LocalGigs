@@ -4,7 +4,6 @@ import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.EditText;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -43,7 +42,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     private GoogleMap mMap;
     private Marker centerMarker;
     private LatLng selectedLocation;
-    private TextView textSelectDate;
+    private EditText textSelectDate;
     private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
 
     @Override
@@ -100,7 +99,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         String typeOfJob = typeOfJobEditText.getText().toString();
         String jobRequirements = jobRequirementsEditText.getText().toString();
         double pay = Double.parseDouble(payEditText.getText().toString());
-        String dateOfPosting = dateOfPostingEditText.getText().toString();
+        long dateOfPosting = Long.parseLong(dateOfPostingEditText.getText().toString());
         String deadline = deadlineEditText.getText().toString();
 
         // Creating a new JobPostingModel instance
