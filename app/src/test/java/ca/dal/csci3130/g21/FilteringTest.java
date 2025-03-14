@@ -32,7 +32,7 @@ public class FilteringTest {
             "Do more things somewhere else",
             DistanceConstants.DARTMOUTH.latitude,
             DistanceConstants.DARTMOUTH.longitude,
-            new String[] {"pear", "passionfruit", "bananna"},
+            new String[] {"pear", "passionfruit", "banana"},
             20.25,
             1741727110000L, // Tue Mar 11 2025
             1742072710000L // Sat Mar 15 2025
@@ -75,7 +75,7 @@ public class FilteringTest {
 
     @Test
     public void filterTest_filteringPay_filtersCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 18.0, null, EFilterSorting.DISTANCE);
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 18.0, null, EFilterSorting.UNSPECIFIED);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
