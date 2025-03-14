@@ -51,8 +51,8 @@ public record JobPostingModel(String jobName,
      * @deprecated Use actual constructor!
      */
     @Deprecated
-    public JobPostingModel(String jobName, String employerName, String jobDescription, String jobLocation, String typeOfJob, String jobRequirements, double pay, long dateOfPosting, String deadline) {
-        this(jobName, employerName, jobDescription, 0, 0, new String[]{}, pay, System.currentTimeMillis(), System.currentTimeMillis());
+    public JobPostingModel(String jobName, String employerName, String jobDescription, double pay) {
+        this(jobName, employerName, jobDescription, 0, 0, new String[]{"job"}, pay, System.currentTimeMillis(), System.currentTimeMillis());
     }
 
     public static JobPostingModel createJobPostingModelFromHash(Map<String, Object> post) {

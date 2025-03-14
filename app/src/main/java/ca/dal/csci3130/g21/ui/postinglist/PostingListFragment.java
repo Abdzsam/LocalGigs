@@ -1,5 +1,7 @@
 package ca.dal.csci3130.g21.ui.postinglist;
 
+import static ca.dal.csci3130.g21.JobViewingActivity.TARGET_POST_ID;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Parcel;
@@ -56,7 +58,7 @@ public class PostingListFragment extends Fragment {
 
                         var context = getContext();
                         Intent intent = new Intent(context, JobViewingActivity.class);
-                        intent.putExtra("post", model);
+                        intent.putExtra(TARGET_POST_ID, model);
                         startActivity(intent);
                     });
                     recyclerView.setAdapter(adapter);
