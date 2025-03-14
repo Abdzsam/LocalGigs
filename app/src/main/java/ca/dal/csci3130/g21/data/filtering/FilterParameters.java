@@ -1,6 +1,6 @@
 package ca.dal.csci3130.g21.data.filtering;
 
-import android.location.Location;
+import com.google.android.gms.maps.model.LatLng;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -17,10 +17,12 @@ import java.util.Set;
  * @param sorting how the results should be sorted
  */
 public record FilterParameters(
-        Set<String> tags,
-        @Nullable Location location,
+        @Nullable Set<String> tags,
+        @Nullable LatLng location,
         double maximumDistance,
         double minimumPay,
         @Nullable String keywords,
         EFilterSorting sorting
-) { }
+) {
+    public static final FilterParameters DEFAULT = new FilterParameters(null, null, Double.MAX_VALUE, 0d, null, EFilterSorting.UNSPECIFIED);
+}

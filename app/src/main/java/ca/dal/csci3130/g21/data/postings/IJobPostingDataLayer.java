@@ -1,7 +1,10 @@
 package ca.dal.csci3130.g21.data.postings;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Future;
+
+import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 
 public interface IJobPostingDataLayer {
     /**
@@ -23,4 +26,11 @@ public interface IJobPostingDataLayer {
      * @return Returns job stored in JobPostingDataLayer matching the postId
      */
     Future<JobPostingModel> getPost(String postId);
+
+    /**
+     * Filters all the posts in the database
+     * @param params
+     * @return
+     */
+    Future<List<JobPostingModel>> filterPosts(FilterParameters params);
 }
