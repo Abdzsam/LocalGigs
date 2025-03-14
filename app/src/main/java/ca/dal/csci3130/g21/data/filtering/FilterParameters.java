@@ -17,7 +17,7 @@ import java.util.Set;
  * @param sorting how the results should be sorted
  */
 public record FilterParameters(
-        Set<String> tags,
+        @Nullable Set<String> tags,
         @Nullable LatLng location,
         double maximumDistance,
         double minimumPay,
