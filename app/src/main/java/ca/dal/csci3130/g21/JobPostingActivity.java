@@ -99,7 +99,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         String typeOfJob = typeOfJobEditText.getText().toString();
         String jobRequirements = jobRequirementsEditText.getText().toString();
         double pay = Double.parseDouble(payEditText.getText().toString());
-        long dateOfPosting = Long.parseLong(dateOfPostingEditText.getText().toString());
+        long dateOfPosting = System.currentTimeMillis();
         String deadline = deadlineEditText.getText().toString();
 
         // Creating a new JobPostingModel instance
