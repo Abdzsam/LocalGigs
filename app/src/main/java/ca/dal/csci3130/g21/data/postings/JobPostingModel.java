@@ -5,6 +5,7 @@ import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +33,7 @@ public record JobPostingModel(String jobName,
             in.readStringArray(tags);
 
             var pay = in.readDouble();
-            var dateOfPosting = in.readLong();
+            var dateOfPosting = (in.readLong());
             var deadline = in.readLong();
             return new JobPostingModel(name, employerId, jobDescription, latitude, longitude,
                     tags, pay, dateOfPosting, deadline);

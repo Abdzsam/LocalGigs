@@ -1,5 +1,6 @@
 package ca.dal.csci3130.g21;
 
+import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.EditText;
@@ -17,6 +18,7 @@ import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.firebase.database.FirebaseDatabase;
 
+import java.util.Calendar;
 import java.util.Locale;
 
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
@@ -40,6 +42,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     private GoogleMap mMap;
     private Marker centerMarker;
     private LatLng selectedLocation;
+    private EditText textSelectDate;
     private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
 
     @Override
@@ -59,11 +62,27 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         jobRequirementsEditText = findViewById(R.id.job_requirements_posting);
         payEditText = findViewById(R.id.pay_posting);
         dateOfPostingEditText = findViewById(R.id.date_of_posting_posting);
-        deadlineEditText = findViewById(R.id.deadline_posting);
+        textSelectDate = findViewById(R.id.date_of_posting_posting);
+        textSelectDate.setOnClickListener(v -> showDatePicker());
 
         findViewById(R.id.job_post_button).setOnClickListener(v -> createJobPosting());
     }
 
+    private void showDatePicker(){
+        Calendar calendar = Calendar.getInstance();
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+        DatePickerDialog datePickerDialog = new DatePickerDialog(this,
+                (view, selectedYear, selectedMonth, selectedDay) -> {
+                    String formattedDate = selectedDay + "/" + (selectedMonth + 1) + "/" + selectedYear;
+                    textSelectDate.setText(formattedDate);
+                },
+                year, month, day
+        );
+        datePickerDialog.show();
+    }
     private void initMap() {
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapFragment);
         if(mapFragment!=null){
@@ -80,7 +99,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         String typeOfJob = typeOfJobEditText.getText().toString();
         String jobRequirements = jobRequirementsEditText.getText().toString();
         double pay = Double.parseDouble(payEditText.getText().toString());
-        String dateOfPosting = dateOfPostingEditText.getText().toString();
+        long dateOfPosting = System.currentTimeMillis();
         String deadline = deadlineEditText.getText().toString();
 
         // Creating a new JobPostingModel instance
