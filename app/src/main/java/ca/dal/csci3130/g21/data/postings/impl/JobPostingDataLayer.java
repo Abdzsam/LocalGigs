@@ -14,6 +14,8 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
+import ca.dal.csci3130.g21.data.filtering.impl.FilterUtil;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
@@ -104,6 +106,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
 
     @Override
     public Future<List<JobPostingModel>> filterPosts(FilterParameters params) {
-        return null;
+        return getAllPosts()
+                .thenApply(result -> FilterImpl.filterIterable(result.values(), params));
     }
 }
