@@ -154,9 +154,17 @@ public class MainActivity extends AppCompatActivity {
         MenuItem loginItem = menu.findItem(R.id.action_login);
 
         MenuItem prefsItem = menu.findItem(R.id.action_settings);
+        MenuItem rating = menu.findItem(R.id.rating);
+
         prefsItem.setOnMenuItemClickListener((i) -> {
             var intent = new Intent(this, PreferencesActivity.class);
             startActivity(intent);
+            return true;
+        });
+
+        rating.setOnMenuItemClickListener((i) -> {
+            RatingDialogFragment dialog = RatingDialogFragment.newInstance(user.userId(), user.name());
+            dialog.show(getSupportFragmentManager(), "RatingDialog");
             return true;
         });
 
