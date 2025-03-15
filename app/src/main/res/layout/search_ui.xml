@@ -12,6 +12,7 @@
         android:id="@+id/search_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
         android:hint="Search for jobs or employers..."
         android:padding="12dp"
         android:background="@android:drawable/edit_text"

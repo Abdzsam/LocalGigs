@@ -48,7 +48,7 @@ public class MainActivity extends AppCompatActivity {
     private UserDataLayer userDataLayer;
 
     private FusedLocationProviderClient mFusedLocationClient;
-    private Button locationButton;
+    private Button jobSearchButton;
     private CompletableFuture<UserDataModel> userFuture;
     private CompletableFuture<Map<String, JobPostingModel>> allJobsFuture;
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
@@ -85,7 +85,7 @@ public class MainActivity extends AppCompatActivity {
                         .show();
             }
         });
-
+        binding.appBarMain.searchButton.setOnClickListener(view -> SearchActivity());
 
 
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
@@ -115,6 +115,10 @@ public class MainActivity extends AppCompatActivity {
         authStateListener = firebaseAuth -> invalidateOptionsMenu();
     }
 
+    public void SearchActivity(){
+        Intent intent = new Intent(this,SearchActivity.class);
+        startActivity(intent);
+    }
     private void getLocation(){
 
         if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
