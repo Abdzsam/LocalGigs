@@ -30,7 +30,7 @@
             android:name=".RegisterActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".SearchActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.QuickCash.NoActionBar">
@@ -42,6 +42,7 @@
         </activity>
         <activity android:name=".JobViewingActivity" />
         <activity android:name=".JobPostingActivity"/>
+        <activity android:name=".MainActivity"/>
     </application>
 
 </manifest>

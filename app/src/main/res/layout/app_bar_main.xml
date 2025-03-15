@@ -31,7 +31,13 @@
         android:layout_marginBottom="16dp"
         android:contentDescription="@string/add_post_button"
         app:srcCompat="@android:drawable/ic_input_add" />
-
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/search_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|left"
+        android:contentDescription="@string/search_button"
+        app:srcCompat="@android:drawable/ic_search_category_default" />
     <TextView
         android:id="@+id/locationTextView"
         android:layout_width="wrap_content"
