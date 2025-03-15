@@ -5,12 +5,10 @@ import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.view.MenuItem;
 import android.view.Menu;
-import android.view.View;
-import android.widget.Button;
-import android.widget.DatePicker;
-import android.widget.TextView;
+import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -29,7 +27,6 @@ import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.Calendar;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -38,17 +35,17 @@ import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
+import ca.dal.csci3130.g21.ui.profileCard.ProfileCardView;
 
 public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration mAppBarConfiguration;
     private FirebaseAuth mAuth;
     private FirebaseAuth.AuthStateListener authStateListener;
-    private String userRole;
+    private UserDataModel user;
     private JobPostingDataLayer postingDataLayer;
     private UserDataLayer userDataLayer;
 
     private FusedLocationProviderClient mFusedLocationClient;
-    private Button locationButton;
     private CompletableFuture<UserDataModel> userFuture;
     private CompletableFuture<Map<String, JobPostingModel>> allJobsFuture;
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
@@ -65,9 +62,10 @@ public class MainActivity extends AppCompatActivity {
         allJobsFuture = postingDataLayer.getAllPosts();
 
 
-        if(getUserRole()){
+        if(getUser()){
             userFuture.thenAccept(this::saveRole);
         }
+
 
         // Binding UI components using ViewBinding
         ca.dal.csci3130.g21.databinding.ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
@@ -77,7 +75,7 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(binding.appBarMain.toolbar);
 
         binding.appBarMain.addPost.setOnClickListener(view -> {
-            if (userRole != null && userRole.equals("Employer")){
+            if (user != null && user.equals("Employer")){
                 createJobPostingActivity();
             }
             else {
@@ -85,7 +83,6 @@ public class MainActivity extends AppCompatActivity {
                         .show();
             }
         });
-
 
 
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
@@ -96,7 +93,6 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 getLocation();
             }
-
 
         // Setup navigation drawer
         DrawerLayout drawer = binding.drawerLayout;
@@ -130,7 +126,6 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-
     @Override
     protected void onStart() {
         super.onStart();
@@ -159,9 +154,17 @@ public class MainActivity extends AppCompatActivity {
         MenuItem loginItem = menu.findItem(R.id.action_login);
 
         MenuItem prefsItem = menu.findItem(R.id.action_settings);
+        MenuItem rating = menu.findItem(R.id.rating);
+
         prefsItem.setOnMenuItemClickListener((i) -> {
             var intent = new Intent(this, PreferencesActivity.class);
             startActivity(intent);
+            return true;
+        });
+
+        rating.setOnMenuItemClickListener((i) -> {
+            RatingDialogFragment dialog = RatingDialogFragment.newInstance(user.userId(), user.name());
+            dialog.show(getSupportFragmentManager(), "RatingDialog");
             return true;
         });
 
@@ -207,7 +210,7 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private boolean getUserRole(){
+    private boolean getUser(){
         FirebaseUser user = mAuth.getCurrentUser();
         if (user == null){
             return false;
@@ -219,6 +222,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void saveRole(UserDataModel user){
-        userRole = user.role().toString();
+        this.user = user;
+        NavigationView a = (NavigationView) this.findViewById(R.id.nav_view);
+        ProfileCardView profile =  (ProfileCardView) ((ViewGroup) a.getHeaderView(0)).getChildAt(0);
+        profile.setUserName(user.name());
+        profile.setRating(1);
     }
 }

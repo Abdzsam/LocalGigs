@@ -22,10 +22,12 @@ import java.util.concurrent.CompletableFuture;
 
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
+import ca.dal.csci3130.g21.data.users.UserConstants;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 
 public class UserDataLayer implements IUserDataLayer {
 
+    public static final String USER = "user";
     FirebaseFirestore db;
 
     public UserDataLayer(){
@@ -35,7 +37,7 @@ public class UserDataLayer implements IUserDataLayer {
     public @Nullable CompletableFuture<UserDataModel> getUserById(@NotNull String id) {
         CompletableFuture<UserDataModel> future = new CompletableFuture<>();
 
-        db.collection("user").document(id).get()
+        db.collection(USER).document(id).get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         DocumentSnapshot documentSnapshot = task.getResult();
@@ -44,8 +46,8 @@ public class UserDataLayer implements IUserDataLayer {
 
                             UserDataModel p;
 
-                            if (post.get("ratingTotal") instanceof Long) {
-                                double rating = (long) post.get("ratingTotal");
+                            if (post.get(UserConstants.RATING_TOTAL) instanceof Long) {
+                                double rating = (long) post.get(UserConstants.RATING_TOTAL);
 
                                 p = new UserDataModel(
                                         post.get("userId").toString(),
@@ -53,7 +55,7 @@ public class UserDataLayer implements IUserDataLayer {
                                         post.get("name").toString(),
                                         EUserRole.fromString(post.get("role").toString()),
                                         rating,
-                                        (long) post.get("ratingCount"));
+                                        (long) post.get(UserConstants.RATING_COUNT));
                             }
                             else {
                                 p = new UserDataModel(
@@ -61,8 +63,8 @@ public class UserDataLayer implements IUserDataLayer {
                                         post.get("email").toString(),
                                         post.get("name").toString(),
                                         EUserRole.fromString(post.get("role").toString()),
-                                        (double) post.get("ratingTotal"),
-                                        (long) post.get("ratingCount"));
+                                        (double) post.get(UserConstants.RATING_TOTAL),
+                                        (long) post.get(UserConstants.RATING_COUNT));
                             }
 
                             future.complete(p);
@@ -80,10 +82,10 @@ public class UserDataLayer implements IUserDataLayer {
         user.put("email", data.email());
         user.put("name", data.email());
         user.put("role", data.role());
-        user.put("ratingTotal", data.ratingTotal());
-        user.put("ratingCount", data.ratingCount());
+        user.put(UserConstants.RATING_TOTAL, data.ratingTotal());
+        user.put(UserConstants.RATING_COUNT, data.ratingCount());
 
-        db.collection("user")
+        db.collection(USER)
                 .document(data.userId())
                 .set(user)
                 .addOnSuccessListener(unused -> System.out.print("check"));
@@ -92,18 +94,18 @@ public class UserDataLayer implements IUserDataLayer {
     @Override
     public void addReview(String userID, double rating) {
         db.runTransaction((Transaction.Function<Void>) transaction -> {
-            DocumentReference ref = db.collection("users").document(userID);
+            DocumentReference ref = db.collection(USER).document(userID);
             DocumentSnapshot snapshot = transaction.get(ref);
 
-            double newRatingTotal = snapshot.getDouble("ratingTotal") + rating;
-            long newRatingCount = snapshot.getLong("ratingCount") + 1;
+            double newRatingTotal = snapshot.getDouble(UserConstants.RATING_TOTAL) + rating;
+            long newRatingCount = snapshot.getLong(UserConstants.RATING_COUNT) + 1;
 
 
-            transaction.update(ref, "ratingTotal", newRatingTotal);
-            transaction.update(ref, "ratingCount", newRatingCount);
+            transaction.update(ref, UserConstants.RATING_TOTAL, newRatingTotal);
+            transaction.update(ref, UserConstants.RATING_COUNT, newRatingCount);
 
             return null;
         }).addOnSuccessListener(unused -> Log.v("RATE", "Transaction Complete"))
-                .addOnFailureListener(unused -> Log.v("RATE", "Transaction Failed"));
+                .addOnFailureListener(unused -> Log.e("RATE", "Transaction Failed", unused));
     }
 }

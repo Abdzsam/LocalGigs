@@ -3,8 +3,10 @@ package ca.dal.csci3130.g21.ui.profileCard;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RatingBar;
 import android.widget.TextView;
 
@@ -18,7 +20,7 @@ import ca.dal.csci3130.g21.R;
  * Date: March 13 2025
  */
 
-public class ProfileCardView extends CardView {
+public class ProfileCardView extends LinearLayout {
 
     // UI components
     private ImageView imageProfile;
@@ -58,7 +60,8 @@ public class ProfileCardView extends CardView {
 
     //Sets the user name on the card.
     public void setUserName(String name) {
-        textName.setText(name);
+        this.textName.setText(name);
+        Log.v("TEXT", textName.getText().toString());
     }
 
     //Sets the rating on the rating bar.
