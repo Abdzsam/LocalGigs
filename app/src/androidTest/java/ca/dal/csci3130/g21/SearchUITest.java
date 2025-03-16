@@ -24,7 +24,7 @@ public class SearchUITest {
     @Test
     public void defaultSortingIsAny() {
         onView(withId(R.id.search_sorting_input))
-                .check(matches(withSpinnerText("Any")));
+                .check(matches(withSpinnerText("UNSPECIFIED")));
     }
 
     @Test

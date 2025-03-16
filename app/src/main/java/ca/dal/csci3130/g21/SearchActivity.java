@@ -1,6 +1,7 @@
 package ca.dal.csci3130.g21;
 
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.SeekBar;
 import android.widget.Spinner;
@@ -13,6 +14,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
@@ -72,6 +74,11 @@ public class SearchActivity extends AppCompatActivity {
         });
 
         updatePayText(getMinPay());
+
+        var adapter = new ArrayAdapter<EFilterSorting>(this, R.layout.spinner_item, R.id.itemTextView, EFilterSorting.values());
+        sortingSpinner.setAdapter(adapter);
+
+        sortingSpinner.setSelection(adapter.getPosition(EFilterSorting.UNSPECIFIED));
     }
 
 
