@@ -42,7 +42,8 @@ public class FilteringTest {
 
     @Test
     public void filterTest_empty_doesNotThrow() {
-        FilterImpl.filterIterable(List.of(), FilterParameters.DEFAULT);
+        var result = FilterImpl.filterIterable(List.of(), FilterParameters.DEFAULT);
+        Assert.assertEquals("Empty input results in empty output", 0, result.size());
     }
 
     @Test
