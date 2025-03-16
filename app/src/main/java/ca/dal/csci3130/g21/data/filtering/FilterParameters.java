@@ -1,9 +1,17 @@
 package ca.dal.csci3130.g21.data.filtering;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import androidx.annotation.NonNull;
+
 import com.google.android.gms.maps.model.LatLng;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -23,6 +31,54 @@ public record FilterParameters(
         double minimumPay,
         @Nullable String keywords,
         EFilterSorting sorting
-) {
+) implements Parcelable {
     public static final FilterParameters DEFAULT = new FilterParameters(null, null, Double.MAX_VALUE, 0d, null, EFilterSorting.UNSPECIFIED);
+
+    public static final Creator<FilterParameters> CREATOR = new Creator<FilterParameters>() {
+        @Override
+        public FilterParameters createFromParcel(Parcel in) {
+            var location = in.readParcelable(LatLng.class.getClassLoader(), LatLng.class);
+            var maximumDistance = in.readDouble();
+            var minimumPay = in.readDouble();
+            var keywords = in.readString();
+            var sorting = EFilterSorting.valueOf(EFilterSorting.class, in.readString());
+            Set<String> tags = null;
+            var len = in.readInt();
+            if (len != 0) {
+                tags = new HashSet<>();
+                for (int i = 0; i < len; i++) {
+                    tags.add(in.readString());
+                }
+            }
+            return new FilterParameters(tags, location, maximumDistance, minimumPay, keywords, sorting);
+        }
+
+        @Override
+        public FilterParameters[] newArray(int size) {
+            return new FilterParameters[size];
+        }
+    };
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(@NonNull Parcel dest, int flags) {
+        dest.writeParcelable(location, flags);
+        dest.writeDouble(maximumDistance);
+        dest.writeDouble(minimumPay);
+        dest.writeString(keywords);
+        dest.writeString(sorting.name());
+        if (tags() == null) {
+            dest.writeInt(0);
+        } else {
+            var tags = tags().toArray(String[]::new);
+            dest.writeInt(tags.length);
+            for (var tag : tags) {
+                dest.writeString(tag);
+            }
+        }
+    }
 }
