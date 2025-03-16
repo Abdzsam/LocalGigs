@@ -105,10 +105,9 @@ public class MainActivityTest {
 
     @Test
     public void checkIfMoved2Search() throws UiObjectNotFoundException {
-        openActionBarOverflowOrOptionsMenu(getInstrumentation().getTargetContext());
-        UiObject preferences = device.findObject(new UiSelector().text("Search"));
+        UiObject preferences = device.findObject(new UiSelector().description("Search"));
         preferences.click();
-        UiObject title = device.findObject(new UiSelector().text("Sort By"));
+        UiObject title = device.findObject(new UiSelector().text("Sorting"));
         assertTrue(title.exists());
     }
 }
