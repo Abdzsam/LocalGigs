@@ -16,9 +16,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.model.LatLng;
+
+import java.util.Set;
 
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
@@ -31,11 +32,13 @@ public class SearchActivity extends AppCompatActivity {
     private TextView payDisplay;
     private SeekBar paySeeker;
 
-    private TagInputView tags;
+    private TagInputView tagsInput;
 
     private Spinner sortingSpinner;
 
     private LatLng location;
+
+    ArrayAdapter<EFilterSorting> adapter;
 
     private static final double MAX_MIN_PAY = 50.0;
 
@@ -60,7 +63,7 @@ public class SearchActivity extends AppCompatActivity {
         payDisplay = findViewById(R.id.minimum_pay_display);
         paySeeker = findViewById(R.id.minimum_pay_input);
 
-        tags = findViewById(R.id.search_tags_input);
+        tagsInput = findViewById(R.id.search_tags_input);
 
         sortingSpinner = findViewById(R.id.search_sorting_input);
 
@@ -83,7 +86,7 @@ public class SearchActivity extends AppCompatActivity {
 
         updatePayText(getMinPay());
 
-        var adapter = new ArrayAdapter<EFilterSorting>(this, R.layout.spinner_item, R.id.itemTextView, EFilterSorting.values());
+        adapter = new ArrayAdapter<EFilterSorting>(this, R.layout.spinner_item, R.id.itemTextView, EFilterSorting.values());
         sortingSpinner.setAdapter(adapter);
 
         sortingSpinner.setSelection(adapter.getPosition(EFilterSorting.UNSPECIFIED));
@@ -114,6 +117,18 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     public FilterParameters getFilterParams() {
-        return FilterParameters.DEFAULT;
+        var keywords = keywordsInput.getText().toString();
+        var tags = Set.of(this.tagsInput.getTags());
+        var sorting = adapter.getItem(sortingSpinner.getSelectedItemPosition());
+
+        return new FilterParameters(
+                tags,
+                location,
+                100.0,
+                getMinPay(),
+                keywords,
+                sorting
+        );
+
     }
 }
