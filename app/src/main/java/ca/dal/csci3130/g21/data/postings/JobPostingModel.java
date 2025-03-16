@@ -4,9 +4,12 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public record JobPostingModel(String jobName,
                              String employerId,
@@ -84,5 +87,17 @@ public record JobPostingModel(String jobName,
         dest.writeDouble(pay);
         dest.writeLong(dateOfPosting);
         dest.writeLong(deadline);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof JobPostingModel that)) return false;
+        return Double.compare(pay, that.pay) == 0 && deadline == that.deadline && Double.compare(latitude, that.latitude) == 0 && Double.compare(longitude, that.longitude) == 0 && dateOfPosting == that.dateOfPosting && Objects.deepEquals(tags, that.tags) && Objects.equals(jobName, that.jobName) && Objects.equals(employerId, that.employerId) && Objects.equals(jobDescription, that.jobDescription);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(jobName, employerId, jobDescription, longitude, latitude, Arrays.hashCode(tags), pay, dateOfPosting, deadline);
     }
 }
