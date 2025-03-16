@@ -97,6 +97,9 @@ public class SearchActivity extends AppCompatActivity {
 
         if (!(ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)) {
             client.getLastLocation().addOnSuccessListener(l -> {
+                if (l == null) {
+                    return;
+                }
                 location = new LatLng(l.getLatitude(), l.getLongitude());
             });
         }

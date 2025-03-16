@@ -5,6 +5,8 @@ import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.assertion.ViewAssertions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 
+import static org.hamcrest.CoreMatchers.is;
+
 import android.app.Activity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,6 +21,8 @@ import org.junit.Assert;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+
+import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 
 @RunWith(AndroidJUnit4.class)
 public class SearchUITest {
@@ -52,10 +56,16 @@ public class SearchUITest {
 
         onView(withId(R.id.search_sorting_input))
                 .perform(click());
-        onView(withText("AGE"))
+        onData(is(EFilterSorting.AGE))
                 .perform(click());
 
         SearchActivity act = (SearchActivity) getCurrentActivity();
+
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
         var params = act.getFilterParams();
 
@@ -63,6 +73,7 @@ public class SearchUITest {
         Assert.assertEquals(25.0, params.minimumPay(), 0.001);
         Assert.assertEquals(1, params.tags().size());
         Assert.assertEquals("tag1",  params.tags().iterator().next());
+        Assert.assertEquals(EFilterSorting.AGE, params.sorting());
 
 
 
