@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 public class FilterImpl {
 
@@ -17,41 +18,41 @@ public class FilterImpl {
 
     }
 
-    public static List<JobPostingModel> filterIterable(Collection<JobPostingModel> data, FilterParameters parameters) {
+    public static List<JobPostingRecord> filterIterable(Collection<JobPostingRecord> data, FilterParameters parameters) {
         var stream = data.stream()
-                .filter(item -> item.pay() >= parameters.minimumPay());
+                .filter(item -> item.post().pay() >= parameters.minimumPay());
         if (parameters.location() != null) {
             stream = stream
                     .filter(job -> {
-                        var jobPos = new LatLng(job.latitude(), job.longitude());
+                        var jobPos = new LatLng(job.post().latitude(), job.post().longitude());
                         var distance = FilterUtil.distanceKm(jobPos, parameters.location());
                         return distance <= parameters.maximumDistance();
                     });
         }
 
         if (parameters.keywords() != null) {
-            stream = stream.filter(job -> job.jobDescription().contains(parameters.keywords())
-                                                            || job.jobName().contains(parameters.keywords()));
+            stream = stream.filter(job -> job.post().jobDescription().contains(parameters.keywords())
+                                                            || job.post().jobName().contains(parameters.keywords()));
         }
 
         if (parameters.tags() != null) {
-            stream = stream.filter(job -> Arrays.stream(job.tags()).anyMatch(tag -> parameters.tags().contains(tag)));
+            stream = stream.filter(job -> Arrays.stream(job.post().tags()).anyMatch(tag -> parameters.tags().contains(tag)));
         }
 
         if (parameters.sorting() != EFilterSorting.UNSPECIFIED) {
             if (parameters.sorting() == EFilterSorting.AGE) {
-                stream = stream.sorted((a, b) -> Math.toIntExact(b.dateOfPosting() - a.dateOfPosting()));
+                stream = stream.sorted((a, b) -> Math.toIntExact(b.post().dateOfPosting() - a.post().dateOfPosting()));
             } else if (parameters.sorting() == EFilterSorting.DISTANCE && parameters.location() != null) {
                 stream = stream.sorted((a, b) -> {
-                    var aPos = new LatLng(a.latitude(), a.longitude());
-                    var bPos = new LatLng(b.latitude(), b.longitude());
+                    var aPos = new LatLng(a.post().latitude(), a.post().longitude());
+                    var bPos = new LatLng(b.post().latitude(), b.post().longitude());
 
                     var aDist = FilterUtil.distanceKm(aPos, parameters.location());
                     var bDist = FilterUtil.distanceKm(bPos, parameters.location());
                     return Math.toIntExact(Math.round(aDist) - Math.round(bDist));
                 });
             } else if (parameters.sorting() == EFilterSorting.SALARY) {
-                stream = stream.sorted((a, b) -> Math.toIntExact(Math.round(b.pay()) - Math.round(a.pay())));
+                stream = stream.sorted((a, b) -> Math.toIntExact(Math.round(b.post().pay()) - Math.round(a.post().pay())));
             }
         }
 

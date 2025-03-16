@@ -11,6 +11,7 @@ import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 @RunWith(JUnit4.class)
 public class FilteringTest {
@@ -38,7 +39,7 @@ public class FilteringTest {
             1742072710000L // Sat Mar 15 2025
     );
 
-    private static final List<JobPostingModel> TEST_A = List.of(MODEL_A, MODEL_B);
+    private static final List<JobPostingRecord> TEST_A = List.of(new JobPostingRecord(MODEL_A, "A"), new JobPostingRecord(MODEL_B, "B"));
 
     @Test
     public void filterTest_empty_doesNotThrow() {

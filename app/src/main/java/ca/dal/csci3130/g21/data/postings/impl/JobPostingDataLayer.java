@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
 
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -15,6 +16,7 @@ import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
     public static final String POSTS_COLLECTION = "posts";
@@ -103,8 +105,14 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     }
 
     @Override
-    public CompletableFuture<List<JobPostingModel>> filterPosts(FilterParameters params) {
+    public CompletableFuture<List<JobPostingRecord>> filterPosts(FilterParameters params) {
         return getAllPosts()
-                .thenApply(result -> FilterImpl.filterIterable(result.values(), params));
+                .thenApply(result -> FilterImpl.filterIterable(map2records(result), params));
+    }
+
+    private static List<JobPostingRecord> map2records(Map<String, JobPostingModel> input) {
+        return input.entrySet().stream()
+                .map(kv -> new JobPostingRecord(kv.getValue(), kv.getKey()))
+                .collect(Collectors.toUnmodifiableList());
     }
 }

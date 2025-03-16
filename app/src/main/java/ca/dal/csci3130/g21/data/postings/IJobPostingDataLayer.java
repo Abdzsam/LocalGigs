@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 public interface IJobPostingDataLayer {
     /**
@@ -29,8 +30,9 @@ public interface IJobPostingDataLayer {
 
     /**
      * Filters all the posts in the database
+     *
      * @param params
      * @return
      */
-    CompletableFuture<List<JobPostingModel>> filterPosts(FilterParameters params);
+    CompletableFuture<List<JobPostingRecord>> filterPosts(FilterParameters params);
 }
