@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.Map;
 
 import ca.dal.csci3130.g21.JobViewingActivity;
+import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
@@ -35,15 +36,21 @@ public class PostingListFragment extends Fragment {
         binding = FragmentPostingsBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        binding.refreshView.setOnRefreshListener(() -> layer.getAllPosts()
+        FilterParameters params2 = FilterParameters.DEFAULT;
+        if (getArguments().containsKey("FILTER")) {
+            params2 = getArguments().getParcelable("FILTER", FilterParameters.class);
+        }
+
+        final FilterParameters params = params2;
+
+        binding.refreshView.setOnRefreshListener(() -> layer.filterPosts(params)
                 .thenAccept(result -> {
-                    adapter.setPosts(getPostsAsArray(result));
+                    adapter.setPosts(result.toArray(JobPostingRecord[]::new));
                     binding.refreshView.setRefreshing(false);
                 }));
-
-        layer.getAllPosts()
+        layer.filterPosts(params)
                 .thenAccept(result -> {
-                    var formatted = getPostsAsArray(result);
+                    var formatted = result.toArray(JobPostingRecord[]::new);
                     RecyclerView recyclerView = binding.recyclerView;
                     recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
                     adapter = new PostingAdapter(formatted, model -> {
@@ -62,12 +69,6 @@ public class PostingListFragment extends Fragment {
                 });
 
         return root;
-    }
-
-    private static JobPostingRecord[] getPostsAsArray(Map<String, JobPostingModel> p){
-        return p.entrySet().stream()
-                .map(e -> new JobPostingRecord(e.getValue(), e.getKey()))
-                .toArray(JobPostingRecord[]::new);
     }
 
     @Override
