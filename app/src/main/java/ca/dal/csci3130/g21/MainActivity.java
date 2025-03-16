@@ -31,6 +31,7 @@ import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
+import ca.dal.csci3130.g21.ui.SearchActivity;
 import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 
 public class MainActivity extends AppCompatActivity {
@@ -140,9 +141,16 @@ public class MainActivity extends AppCompatActivity {
 
         MenuItem prefsItem = menu.findItem(R.id.action_settings);
         MenuItem rating = menu.findItem(R.id.rating);
+        MenuItem search = menu.findItem(R.id.action_search);
 
         prefsItem.setOnMenuItemClickListener(i -> {
             var intent = new Intent(this, PreferencesActivity.class);
+            startActivity(intent);
+            return true;
+        });
+
+        search.setOnMenuItemClickListener(i -> {
+            var intent = new Intent(this, SearchActivity.class);
             startActivity(intent);
             return true;
         });
