@@ -38,7 +38,7 @@ public class PreferencesActivity extends AppCompatActivity {
 
             @Override
             public void onStartTrackingTouch(SeekBar seekBar) {
-
+                // unneeded
             }
 
             @Override

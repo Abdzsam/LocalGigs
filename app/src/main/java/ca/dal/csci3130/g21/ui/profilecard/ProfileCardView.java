@@ -1,4 +1,4 @@
-package ca.dal.csci3130.g21.ui.profileCard;
+package ca.dal.csci3130.g21.ui.profilecard;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
@@ -9,8 +9,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RatingBar;
 import android.widget.TextView;
-
-import androidx.cardview.widget.CardView;
 
 import ca.dal.csci3130.g21.R;
 

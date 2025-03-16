@@ -4,7 +4,6 @@ import com.google.android.gms.maps.model.LatLng;
 
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,6 +12,11 @@ import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class FilterImpl {
+
+    private FilterImpl() {
+
+    }
+
     public static List<JobPostingModel> filterIterable(Collection<JobPostingModel> data, FilterParameters parameters) {
         var stream = data.stream()
                 .filter(item -> item.pay() >= parameters.minimumPay());

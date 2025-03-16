@@ -14,5 +14,10 @@ public interface IUserDataLayer {
      */
     void createUser(@NotNull UserDataModel data);
 
+    /**
+     * Add a review to a given user
+     * @param userID target user id
+     * @param review number of stars, valid values range between 1-5 (inclusive)
+     */
     void addReview(String userID, double review);
 }

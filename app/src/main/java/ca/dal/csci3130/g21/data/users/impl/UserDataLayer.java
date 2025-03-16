@@ -1,16 +1,10 @@
 package ca.dal.csci3130.g21.data.users.impl;
 
-import android.service.autofill.UserData;
 import android.util.Log;
 
-import androidx.annotation.NonNull;
-
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.Transaction;
 
 import org.jetbrains.annotations.NotNull;
@@ -28,6 +22,10 @@ import ca.dal.csci3130.g21.data.users.UserDataModel;
 public class UserDataLayer implements IUserDataLayer {
 
     public static final String USER = "user";
+    public static final String USER_ID_FIELD = "userId";
+    public static final String EMAIL_FIELD = "email";
+    public static final String NAME_FIELD = "name";
+    public static final String ROLE_FIELD = "role";
     FirebaseFirestore db;
 
     public UserDataLayer(){
@@ -50,19 +48,19 @@ public class UserDataLayer implements IUserDataLayer {
                                 double rating = (long) post.get(UserConstants.RATING_TOTAL);
 
                                 p = new UserDataModel(
-                                        post.get("userId").toString(),
-                                        post.get("email").toString(),
-                                        post.get("name").toString(),
-                                        EUserRole.fromString(post.get("role").toString()),
+                                        post.get(USER_ID_FIELD).toString(),
+                                        post.get(EMAIL_FIELD).toString(),
+                                        post.get(NAME_FIELD).toString(),
+                                        EUserRole.fromString(post.get(ROLE_FIELD).toString()),
                                         rating,
                                         (long) post.get(UserConstants.RATING_COUNT));
                             }
                             else {
                                 p = new UserDataModel(
-                                        post.get("userId").toString(),
-                                        post.get("email").toString(),
-                                        post.get("name").toString(),
-                                        EUserRole.fromString(post.get("role").toString()),
+                                        post.get(USER_ID_FIELD).toString(),
+                                        post.get(EMAIL_FIELD).toString(),
+                                        post.get(NAME_FIELD).toString(),
+                                        EUserRole.fromString(post.get(ROLE_FIELD).toString()),
                                         (double) post.get(UserConstants.RATING_TOTAL),
                                         (long) post.get(UserConstants.RATING_COUNT));
                             }
@@ -78,17 +76,16 @@ public class UserDataLayer implements IUserDataLayer {
     @Override
     public void createUser(@NotNull UserDataModel data) {
         Map<String, Object> user = new HashMap<>();
-        user.put("userId", data.userId());
-        user.put("email", data.email());
-        user.put("name", data.email());
-        user.put("role", data.role());
+        user.put(USER_ID_FIELD, data.userId());
+        user.put(EMAIL_FIELD, data.email());
+        user.put(NAME_FIELD, data.email());
+        user.put(ROLE_FIELD, data.role());
         user.put(UserConstants.RATING_TOTAL, data.ratingTotal());
         user.put(UserConstants.RATING_COUNT, data.ratingCount());
 
         db.collection(USER)
                 .document(data.userId())
-                .set(user)
-                .addOnSuccessListener(unused -> System.out.print("check"));
+                .set(user);
     }
 
     @Override

@@ -12,7 +12,7 @@ public class AndroidSharedPrefsDataLayer implements IPreferenceDatalayer {
     public static final String USER_PREFS_LOCATION = "ca.dal.csci3130.g21.userPrefs";
     public static final String MAX_DISTANCE_KM = "maxDistanceKm";
     public static final int MAX_DISTANCE_KM_DEFAULT = 50;
-    private static UserPreferences _instance;
+    private static UserPreferences instance;
     private final Context context;
 
     public AndroidSharedPrefsDataLayer(Context ctx) {
@@ -22,18 +22,16 @@ public class AndroidSharedPrefsDataLayer implements IPreferenceDatalayer {
     }
 
     private static UserPreferences createPrefsFromFile(SharedPreferences prefs) {
-        var result = new UserPreferences(
+        return new UserPreferences(
                 prefs.getInt(MAX_DISTANCE_KM, MAX_DISTANCE_KM_DEFAULT)
         );
-
-        return result;
     }
 
     private void ensureLoaded() {
         var prefs = context.getSharedPreferences(USER_PREFS_LOCATION, Context.MODE_PRIVATE);
 
-        if (_instance == null) {
-            _instance = createPrefsFromFile(prefs);
+        if (instance == null) {
+            instance = createPrefsFromFile(prefs);
         }
     }
 
@@ -41,20 +39,20 @@ public class AndroidSharedPrefsDataLayer implements IPreferenceDatalayer {
         var prefs = context.getSharedPreferences(USER_PREFS_LOCATION, Context.MODE_PRIVATE);
 
         var editor = prefs.edit();
-        editor.putInt(MAX_DISTANCE_KM, _instance.maxJobDistanceKm());
+        editor.putInt(MAX_DISTANCE_KM, instance.maxJobDistanceKm());
         editor.apply();
     }
 
     @Override
     public UserPreferences get() {
-        return _instance;
+        return instance;
     }
 
     @Override
     public void update(UserPreferences newPrefs) {
         Objects.requireNonNull(newPrefs);
 
-        _instance = newPrefs;
+        instance = newPrefs;
 
         save();
     }

@@ -1,11 +1,9 @@
 package ca.dal.csci3130.g21;
 
 import android.Manifest;
-import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.provider.ContactsContract;
 import android.view.MenuItem;
 import android.view.Menu;
 import android.view.ViewGroup;
@@ -27,27 +25,23 @@ import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
-import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
-import ca.dal.csci3130.g21.ui.profileCard.ProfileCardView;
+import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 
 public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration mAppBarConfiguration;
     private FirebaseAuth mAuth;
     private FirebaseAuth.AuthStateListener authStateListener;
     private UserDataModel user;
-    private JobPostingDataLayer postingDataLayer;
     private UserDataLayer userDataLayer;
 
     private FusedLocationProviderClient mFusedLocationClient;
     private CompletableFuture<UserDataModel> userFuture;
-    private CompletableFuture<Map<String, JobPostingModel>> allJobsFuture;
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
 
 
@@ -58,8 +52,6 @@ public class MainActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
 
         userDataLayer = new UserDataLayer();
-        postingDataLayer = new JobPostingDataLayer();
-        allJobsFuture = postingDataLayer.getAllPosts();
 
 
         if(getUser()){
@@ -75,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(binding.appBarMain.toolbar);
 
         binding.appBarMain.addPost.setOnClickListener(view -> {
-            if (user != null && user.equals("Employer")){
+            if (user != null && user.role() == EUserRole.EMPLOYER){
                 createJobPostingActivity();
             }
             else {
@@ -113,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void getLocation(){
 
-        if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
         mFusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
@@ -141,13 +133,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onRestart(){
-        super.onRestart();
-        /*var posts = getPosts();
-        createPosts(posts);*/
-    }
-
-    @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu (adds login/logout option in the toolbar)
         getMenuInflater().inflate(R.menu.main, menu);
@@ -156,13 +141,13 @@ public class MainActivity extends AppCompatActivity {
         MenuItem prefsItem = menu.findItem(R.id.action_settings);
         MenuItem rating = menu.findItem(R.id.rating);
 
-        prefsItem.setOnMenuItemClickListener((i) -> {
+        prefsItem.setOnMenuItemClickListener(i -> {
             var intent = new Intent(this, PreferencesActivity.class);
             startActivity(intent);
             return true;
         });
 
-        rating.setOnMenuItemClickListener((i) -> {
+        rating.setOnMenuItemClickListener(i -> {
             RatingDialogFragment dialog = RatingDialogFragment.newInstance(user.userId(), user.name());
             dialog.show(getSupportFragmentManager(), "RatingDialog");
             return true;
@@ -211,11 +196,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private boolean getUser(){
-        FirebaseUser user = mAuth.getCurrentUser();
-        if (user == null){
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser == null){
             return false;
         }
-        String userId = user.getUid();
+        String userId = currentUser.getUid();
 
         userFuture = userDataLayer.getUserById(userId);
         return true;
