@@ -1,5 +1,6 @@
 package ca.dal.csci3130.g21;
 
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -10,9 +11,14 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.maps.model.LatLng;
 
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
@@ -28,6 +34,8 @@ public class SearchActivity extends AppCompatActivity {
     private TagInputView tags;
 
     private Spinner sortingSpinner;
+
+    private LatLng location;
 
     private static final double MAX_MIN_PAY = 50.0;
 
@@ -79,6 +87,18 @@ public class SearchActivity extends AppCompatActivity {
         sortingSpinner.setAdapter(adapter);
 
         sortingSpinner.setSelection(adapter.getPosition(EFilterSorting.UNSPECIFIED));
+
+        var client = LocationServices.getFusedLocationProviderClient(this);
+
+        location = new LatLng(0, 0);
+
+        if (!(ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)) {
+            client.getLastLocation().addOnSuccessListener(l -> {
+                location = new LatLng(l.getLatitude(), l.getLongitude());
+            });
+        }
+
+
     }
 
 
