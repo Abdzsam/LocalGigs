@@ -16,34 +16,28 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
-import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.Calendar;
 import java.util.Locale;
 
+import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 
 
 public class JobPostingActivity extends AppCompatActivity implements OnMapReadyCallback, GoogleMap.OnCameraIdleListener {
 
-    private JobPostingDataLayer dataLayer;
+    private IJobPostingDataLayer dataLayer;
 
     private EditText jobNameEditText;
     private EditText employerNameEditText;
     private EditText jobLocationEditText;
     private EditText jobDescriptionEditText;
-    private EditText typeOfJobEditText;
-    private EditText jobRequirementsEditText;
     private EditText payEditText;
-    private EditText dateOfPostingEditText;
-    private EditText deadlineEditText;
-    private FirebaseDatabase db;
     private GoogleMap mMap;
     private Marker centerMarker;
     private LatLng selectedLocation;
     private EditText textSelectDate;
-    private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,10 +52,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         employerNameEditText = findViewById(R.id.employer_name_posting);
         jobLocationEditText = findViewById(R.id.job_location_posting);
         jobDescriptionEditText = findViewById(R.id.job_description_posting);
-        typeOfJobEditText = findViewById(R.id.type_of_job_posting);
-        jobRequirementsEditText = findViewById(R.id.job_requirements_posting);
         payEditText = findViewById(R.id.pay_posting);
-        dateOfPostingEditText = findViewById(R.id.date_of_posting_posting);
         textSelectDate = findViewById(R.id.date_of_posting_posting);
         textSelectDate.setOnClickListener(v -> showDatePicker());
 
@@ -94,13 +85,8 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         // Getting data
         String jobName = jobNameEditText.getText().toString();
         String employerName = employerNameEditText.getText().toString();
-        String jobLocation = jobLocationEditText.getText().toString();
         String jobDescription = jobDescriptionEditText.getText().toString();
-        String typeOfJob = typeOfJobEditText.getText().toString();
-        String jobRequirements = jobRequirementsEditText.getText().toString();
         double pay = Double.parseDouble(payEditText.getText().toString());
-        long dateOfPosting = System.currentTimeMillis();
-        String deadline = deadlineEditText.getText().toString();
 
         // Creating a new JobPostingModel instance
         JobPostingModel newJobPosting = new JobPostingModel(
@@ -149,7 +135,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     }
 
     private void setupMapDefaults() {
-        LatLng defaultLocation =new LatLng(LocationData.getLat(),LocationData.getLon());
+        LatLng defaultLocation =new LatLng(0, 0);
         mMap.moveCamera(CameraUpdateFactory.newLatLng(defaultLocation));
         centerMarker = mMap.addMarker(new MarkerOptions().position(defaultLocation).title("Selected Location"));
         selectedLocation =defaultLocation;

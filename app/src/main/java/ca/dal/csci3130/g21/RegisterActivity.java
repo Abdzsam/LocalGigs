@@ -11,20 +11,19 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.FirebaseDatabase;
 
 import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 
 public class RegisterActivity extends AppCompatActivity {
-    private EditText email, password;
-    private Button registerBtn;
-    private TextView loginLink;
+    private EditText email;
+    private EditText password;
+
     private FirebaseAuth mAuth;
-    private FirebaseDatabase db;
     private RadioGroup userTypeGroup;
-    private UserDataLayer userDataLayer;
+    private IUserDataLayer userDataLayer;
 
 
     @Override
@@ -35,19 +34,16 @@ public class RegisterActivity extends AppCompatActivity {
         // Initialize UI components
         email = findViewById(R.id.email);
         password = findViewById(R.id.password);
-        registerBtn = findViewById(R.id.registerBtn);
-        loginLink = findViewById(R.id.loginLink);
+        Button registerBtn = findViewById(R.id.registerBtn);
+        TextView loginLink = findViewById(R.id.loginLink);
         userTypeGroup = findViewById(R.id.userTypeGroup);
         userDataLayer = new UserDataLayer();
 
         // Initialize Firebase authentication
         mAuth = FirebaseAuth.getInstance();
-        db = FirebaseDatabase.getInstance();
 
         // Handle register button click
-        registerBtn.setOnClickListener(v -> {
-            registerUser();
-        });
+        registerBtn.setOnClickListener(v -> registerUser());
 
         // Redirect to login activity when login link is clicked
         loginLink.setOnClickListener(v -> {

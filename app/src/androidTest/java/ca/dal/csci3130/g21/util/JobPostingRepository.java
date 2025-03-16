@@ -20,13 +20,11 @@ public class JobPostingRepository {
                 "Software Engineer",
                 "Tech Company",
                 "San Francisco, CA",
-                "Develop awesome apps.",
-                "Full-time",
-                "Bachelor's in CS, 2 years experience",
-                100000.0,
-                "2025-02-12",
-                "2025-03-01",
-                "fakeid"
+                0, 0,
+                new String[] {"thing", "thing2"},
+                10.0,
+                System.currentTimeMillis(),
+                System.currentTimeMillis()
         );
     }
 }

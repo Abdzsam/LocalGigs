@@ -55,28 +55,31 @@ dependencies {
     implementation(libs.preference)
     implementation(libs.uiautomator)
     implementation(libs.play.services.maps)
+    implementation(libs.flexbox)
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.auth.v2320)
+    implementation(libs.androidx.swiperefreshlayout)
+
+    //maps
+    implementation (libs.play.services.maps.v1900);
+    implementation (libs.play.services.location.v2110);
+    implementation (libs.android.maps.utils);
+
+
     testImplementation(libs.junit)
     testImplementation(libs.core)
     testImplementation(libs.rules)
-    testImplementation ("org.mockito:mockito-core:4.11.0")
+    testImplementation (libs.mockito.core)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-    androidTestImplementation("androidx.test.ext:junit:1.1.5")
-    androidTestImplementation("androidx.test:rules:1.5.0")
-    androidTestImplementation("androidx.test.espresso:espresso-intents:3.5.1")
-    androidTestImplementation ("org.mockito:mockito-android:4.11.0")
+    androidTestImplementation(libs.espresso.core)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.rules)
+    androidTestImplementation(libs.espresso.intents)
+    androidTestImplementation (libs.mockito.android)
 
-    implementation("com.google.android.flexbox:flexbox:3.0.0")
 
-    implementation(platform("com.google.firebase:firebase-bom:33.9.0"))
-    implementation("com.google.firebase:firebase-firestore")
-    implementation("com.google.firebase:firebase-auth:23.2.0")
-    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
-
-    //maps
-    implementation ("com.google.android.gms:play-services-maps:19.0.0");
-    implementation ("com.google.android.gms:play-services-location:21.1.0");
-    implementation ("com.google.maps.android:android-maps-utils:0.4");
 
 }

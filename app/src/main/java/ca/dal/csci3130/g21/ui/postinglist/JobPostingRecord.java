@@ -15,7 +15,7 @@ public record JobPostingRecord(
     public static final Creator<JobPostingRecord> CREATOR = new Creator<JobPostingRecord>() {
         @Override
         public JobPostingRecord createFromParcel(Parcel in) {
-            JobPostingModel post = in.readParcelable(JobPostingModel.class.getClassLoader());
+            JobPostingModel post = in.readParcelable(JobPostingModel.class.getClassLoader(), JobPostingModel.class);
             String id = in.readString();
             return new JobPostingRecord(post, id);
         }

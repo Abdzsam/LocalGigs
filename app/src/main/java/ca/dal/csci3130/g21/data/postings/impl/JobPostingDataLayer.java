@@ -5,9 +5,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Future;
 
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -15,11 +13,11 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
-import ca.dal.csci3130.g21.data.filtering.impl.FilterUtil;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
+    public static final String POSTS_COLLECTION = "posts";
     private final FirebaseFirestore db;
 
     public JobPostingDataLayer(){
@@ -41,7 +39,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
         map.put("dateOfPosting", job.dateOfPosting());
         map.put("deadline", job.deadline());
 
-        db.collection("posts")
+        db.collection(POSTS_COLLECTION)
                 .add(map)
                 .addOnCompleteListener(result -> {
                     if (result.isSuccessful()) {
@@ -57,7 +55,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     @Override
     public CompletableFuture<Map<String, JobPostingModel>> getAllPosts(){
         CompletableFuture<Map<String, JobPostingModel>> future = new CompletableFuture<>();
-        db.collection("posts")
+        db.collection(POSTS_COLLECTION)
                 .get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
@@ -85,7 +83,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     @Override
     public CompletableFuture<JobPostingModel> getPost(String postId) {
         CompletableFuture<JobPostingModel> future = new CompletableFuture<>();
-        db.collection("posts").document(postId)
+        db.collection(POSTS_COLLECTION).document(postId)
             .get()
             .addOnCompleteListener(task -> {
                 if (task.isSuccessful()) {
@@ -105,7 +103,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     }
 
     @Override
-    public Future<List<JobPostingModel>> filterPosts(FilterParameters params) {
+    public CompletableFuture<List<JobPostingModel>> filterPosts(FilterParameters params) {
         return getAllPosts()
                 .thenApply(result -> FilterImpl.filterIterable(result.values(), params));
     }
