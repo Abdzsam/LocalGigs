@@ -37,7 +37,7 @@ public class PostingListFragment extends Fragment {
         View root = binding.getRoot();
 
         FilterParameters params2 = FilterParameters.DEFAULT;
-        if (getArguments().containsKey("FILTER")) {
+        if (getArguments() != null && getArguments().containsKey("FILTER")) {
             params2 = getArguments().getParcelable("FILTER", FilterParameters.class);
         }
 
