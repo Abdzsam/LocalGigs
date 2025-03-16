@@ -41,19 +41,6 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         JobPostingRecord postInfo = getIntent().getParcelableExtra(TARGET_POST_ID, JobPostingRecord.class);
         JobPostingModel post = postInfo.post();
 
-//        JobPostingModel post = new JobPostingModel(
-//                "Software Developer Intern",  // Job Name
-//                "EMP12345",                    // Employer ID
-//                "Develop and maintain web applications using React and Node.js.", // Job Description
-//                151,                      // Longitude
-//                -34,                      // Lat
-//                tags,  // Tags
-//                2000.00,                      // Pay (monthly in USD)
-//                1677686400000L,                 // Date of Posting
-//                1709222400000L             // Deadline
-//        );
-
-
         TextView jobNameTextView = findViewById(R.id.job_name);
         TextView employerIdTextView = findViewById(R.id.employer_id);
         TextView jobDescriptionTextView = findViewById(R.id.job_description);
