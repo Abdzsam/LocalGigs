@@ -31,7 +31,6 @@ import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
-import ca.dal.csci3130.g21.ui.SearchActivity;
 import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 
 public class MainActivity extends AppCompatActivity {

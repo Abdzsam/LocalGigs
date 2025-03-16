@@ -1,0 +1,92 @@
+package ca.dal.csci3130.g21;
+
+import android.os.Bundle;
+import android.widget.EditText;
+import android.widget.SeekBar;
+import android.widget.Spinner;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.ui.taginput.TagInputView;
+
+public class SearchActivity extends AppCompatActivity {
+
+    private EditText keywordsInput;
+
+    private TextView payDisplay;
+    private SeekBar paySeeker;
+
+    private TagInputView tags;
+
+    private Spinner sortingSpinner;
+
+    private static final double MAX_MIN_PAY = 50.0;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_search);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayHomeAsUpEnabled(true);
+        }
+
+        keywordsInput = findViewById(R.id.input_keywords);
+
+        payDisplay = findViewById(R.id.minimum_pay_display);
+        paySeeker = findViewById(R.id.minimum_pay_input);
+
+        tags = findViewById(R.id.search_tags_input);
+
+        sortingSpinner = findViewById(R.id.search_sorting_input);
+
+        paySeeker.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                updatePayText(getMinPay());
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+                updatePayText(getMinPay());
+            }
+        });
+
+        updatePayText(getMinPay());
+    }
+
+
+    private double getMinPay() {
+        var value = paySeeker.getProgress();
+
+        return ((float) value / 100.0) * MAX_MIN_PAY;
+    }
+
+    private void updatePayText(double pay) {
+        payDisplay.setText(String.format("$%.2f", pay));
+
+    }
+
+    public FilterParameters getFilterParams() {
+        return FilterParameters.DEFAULT;
+    }
+}

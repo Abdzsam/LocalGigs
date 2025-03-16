@@ -38,7 +38,7 @@ public class SearchUITest {
 
 
 
-    public static Activity getCurrentActivity() {
+    private static Activity getCurrentActivity() {
         final Activity[] activity = new Activity[1];
 
         onView(isRoot()).check((view, noViewFoundException) -> {

@@ -17,7 +17,7 @@
         android:theme="@style/Theme.QuickCash"
         tools:targetApi="31">
         <activity
-            android:name=".ui.SearchActivity"
+            android:name=".SearchActivity"
             android:exported="false" />
 
         <meta-data
