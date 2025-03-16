@@ -54,7 +54,7 @@ public class PreferenceUITests {
                 .check(matches(new CheckSliderValue(EXPECTED)));
     }
 
-    private static class SetSliderValue implements ViewAction {
+    public static class SetSliderValue implements ViewAction {
         private final int value;
 
         public SetSliderValue(int value) {
@@ -91,7 +91,7 @@ public class PreferenceUITests {
         }
     }
 
-    private static class CheckSliderValue extends BaseMatcher<View> {
+    public static class CheckSliderValue extends BaseMatcher<View> {
         final int expected;
 
         public CheckSliderValue(int expected) {
