@@ -27,6 +27,17 @@ public class PostingListFragment extends Fragment {
     private FragmentPostingsBinding binding;
     private PostingAdapter adapter;
 
+    /**
+     * Creates a PostingListFragment with the given filtering parameters
+     */
+    public static PostingListFragment withFiltering(FilterParameters parameters) {
+        var frag = new PostingListFragment();
+        var bundle = new Bundle();
+        bundle.putParcelable("FILTER", parameters);
+        frag.setArguments(bundle);
+        return frag;
+    }
+
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
