@@ -1,8 +1,10 @@
 package ca.dal.csci3130.g21;
 
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.SeekBar;
 import android.widget.Spinner;
@@ -66,6 +68,13 @@ public class SearchActivity extends AppCompatActivity {
         tagsInput = findViewById(R.id.search_tags_input);
 
         sortingSpinner = findViewById(R.id.search_sorting_input);
+
+        Button searchButton = findViewById(R.id.search_commit_button);
+        searchButton.setOnClickListener(l -> {
+            var intent = new Intent(SearchActivity.this, SearchResultsActivity.class);
+            intent.putExtra("FILTER", getFilterParams());
+            startActivity(intent);
+        });
 
         paySeeker.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
