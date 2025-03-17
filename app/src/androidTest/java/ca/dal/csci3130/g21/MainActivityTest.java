@@ -102,4 +102,12 @@ public class MainActivityTest {
         UiObject postButton = device.findObject(new UiSelector().text("POST JOB"));
         assertTrue(postButton.exists());
     }
+
+    @Test
+    public void checkIfMoved2Search() throws UiObjectNotFoundException {
+        UiObject preferences = device.findObject(new UiSelector().description("Search"));
+        preferences.click();
+        UiObject title = device.findObject(new UiSelector().text("Sorting"));
+        assertTrue(title.exists());
+    }
 }

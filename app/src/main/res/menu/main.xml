@@ -15,4 +15,11 @@
         android:id="@+id/action_login"
         android:title="Login"
         app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_search"
+        android:contentDescription="Search"
+        android:icon="@drawable/ic_action_search"
+        android:title="Search"
+        app:showAsAction="always" />
 </menu>

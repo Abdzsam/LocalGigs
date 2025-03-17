@@ -140,9 +140,16 @@ public class MainActivity extends AppCompatActivity {
 
         MenuItem prefsItem = menu.findItem(R.id.action_settings);
         MenuItem rating = menu.findItem(R.id.rating);
+        MenuItem search = menu.findItem(R.id.action_search);
 
         prefsItem.setOnMenuItemClickListener(i -> {
             var intent = new Intent(this, PreferencesActivity.class);
+            startActivity(intent);
+            return true;
+        });
+
+        search.setOnMenuItemClickListener(i -> {
+            var intent = new Intent(this, SearchActivity.class);
             startActivity(intent);
             return true;
         });
