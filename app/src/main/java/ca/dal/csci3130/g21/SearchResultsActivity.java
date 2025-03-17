@@ -28,6 +28,7 @@ public class SearchResultsActivity extends AppCompatActivity {
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(true);
+            actionBar.setTitle("Search Results");
         }
 
         var params = getIntent().getParcelableExtra("FILTER", FilterParameters.class);

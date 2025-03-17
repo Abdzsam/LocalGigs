@@ -58,6 +58,7 @@ public class SearchActivity extends AppCompatActivity {
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(true);
+            actionBar.setTitle("Search for Posts");
         }
 
         keywordsInput = findViewById(R.id.input_keywords);
