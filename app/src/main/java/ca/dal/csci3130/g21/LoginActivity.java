@@ -13,12 +13,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class LoginActivity extends AppCompatActivity {
-    private EditText loginEmail, loginPassword;
-    private Button loginBtn;
-    private TextView registerLink;
+    private EditText loginEmail;
+    private EditText loginPassword;
     private FirebaseAuth mAuth;
     private ProgressBar progressBar;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,8 +26,8 @@ public class LoginActivity extends AppCompatActivity {
         // Initializing UI elements
         loginEmail = findViewById(R.id.loginEmail);
         loginPassword = findViewById(R.id.loginPassword);
-        loginBtn = findViewById(R.id.loginBtn);
-        registerLink = findViewById(R.id.registerLink);
+        Button loginBtn = findViewById(R.id.loginBtn);
+        TextView registerLink = findViewById(R.id.registerLink);
         progressBar = findViewById(R.id.progressBar);
 
         // Initializing Firebase authentication

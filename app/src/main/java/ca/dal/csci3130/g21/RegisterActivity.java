@@ -2,7 +2,6 @@ package ca.dal.csci3130.g21;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
@@ -12,20 +11,19 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.FirebaseDatabase;
 
-import java.util.HashMap;
-import java.util.Map;
+import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.IUserDataLayer;
+import ca.dal.csci3130.g21.data.users.UserDataModel;
+import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 
 public class RegisterActivity extends AppCompatActivity {
-    private EditText email, password;
-    private Button registerBtn;
-    private TextView loginLink;
-    private FirebaseAuth mAuth;
-    private FirebaseDatabase db;
-    private RadioGroup userTypeGroup;
-    private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
+    private EditText email;
+    private EditText password;
 
+    private FirebaseAuth mAuth;
+    private RadioGroup userTypeGroup;
+    private IUserDataLayer userDataLayer;
 
 
     @Override
@@ -36,13 +34,13 @@ public class RegisterActivity extends AppCompatActivity {
         // Initialize UI components
         email = findViewById(R.id.email);
         password = findViewById(R.id.password);
-        registerBtn = findViewById(R.id.registerBtn);
-        loginLink = findViewById(R.id.loginLink);
+        Button registerBtn = findViewById(R.id.registerBtn);
+        TextView loginLink = findViewById(R.id.loginLink);
         userTypeGroup = findViewById(R.id.userTypeGroup);
+        userDataLayer = new UserDataLayer();
 
         // Initialize Firebase authentication
         mAuth = FirebaseAuth.getInstance();
-        db = FirebaseDatabase.getInstance(dbURL);
 
         // Handle register button click
         registerBtn.setOnClickListener(v -> registerUser());
@@ -55,27 +53,27 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     // Method to handle user registration
-    private void registerUser() {
+    private boolean registerUser() {
         String emailStr = email.getText().toString().trim();
         String passwordStr = password.getText().toString().trim();
 
         // Ensure fields are not empty
         if (emailStr.isEmpty() || passwordStr.isEmpty()) {
             Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
-            return;
+            return false;
         }
 
         if (passwordStr.length() < 6) {
             password.setError("Password must be ≥6 characters");
             password.requestFocus();
-            return;
+            return false;
         }
 
         // Get selected role
         int selectedId = userTypeGroup.getCheckedRadioButtonId();
         if (selectedId == -1) {
             Toast.makeText(this, "Please select Employee or Employer", Toast.LENGTH_SHORT).show();
-            return;
+            return false;
         }
 
         RadioButton selectedRoleButton = findViewById(selectedId);
@@ -87,29 +85,20 @@ public class RegisterActivity extends AppCompatActivity {
                     if (task.isSuccessful()) {
                         FirebaseUser user = mAuth.getCurrentUser();
                         if (user != null) {
-                            saveUserToRealtimeDatabase(user.getUid(), emailStr, userRole);
+                            saveUserToFirestoreDatabase(user.getUid(), emailStr, userRole);
                         }
                         Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show();
                     } else {
                         Toast.makeText(this, "Registration failed: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
                     }
                 });
+        return true;
     }
 
     // Store user information in Firebase Database
-    private void saveUserToRealtimeDatabase(String userId, String email, String role) {
-        Map<String, Object> user = new HashMap<>();
-        user.put("email", email);
-        user.put("role", role);
-
-        db.getReference("users").child(userId).setValue(user)
-                .addOnSuccessListener(aVoid -> {
-                    Toast.makeText(this, "User registered successfully!", Toast.LENGTH_SHORT).show();
-                    startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
-                    finish();
-                })
-                .addOnFailureListener(e ->
-                        Toast.makeText(this, "Error saving user info: " + e.getMessage(), Toast.LENGTH_LONG).show()
-                );
+    private void saveUserToFirestoreDatabase(String userId, String email, String role) {
+        UserDataModel user = new UserDataModel(userId, email, email, EUserRole.fromString(role), 0, 0);
+        userDataLayer.createUser(user);
+        finish();
     }
 }

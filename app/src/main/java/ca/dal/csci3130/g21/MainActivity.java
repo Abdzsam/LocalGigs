@@ -3,31 +3,19 @@ package ca.dal.csci3130.g21;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.location.Location;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.MenuItem;
-import android.view.View;
 import android.view.Menu;
-import android.widget.Button;
-import android.widget.TextView;
+import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
-import com.google.firebase.Firebase;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 
-import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.navigation.NavController;
@@ -36,78 +24,67 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.Map;
-import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 
-import ca.dal.csci3130.g21.data.JobPostingDataLayer;
-import ca.dal.csci3130.g21.data.JobPostingModel;
+import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.UserDataModel;
+import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
-import ca.dal.csci3130.g21.ui.main.CustomAdapter;
+import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 
 public class MainActivity extends AppCompatActivity {
-
     private AppBarConfiguration mAppBarConfiguration;
-    private ActivityMainBinding binding;
-    private FirebaseDatabase db;
     private FirebaseAuth mAuth;
     private FirebaseAuth.AuthStateListener authStateListener;
-    private String dbURL = "https://quick-cash-g21-1efa3-default-rtdb.firebaseio.com";
-    private String userRole;
-    private JobPostingDataLayer postingDataLayer;
+    private UserDataModel user;
+    private UserDataLayer userDataLayer;
 
-    FusedLocationProviderClient mFusedLocationClient;
-    TextView locationTextView;
-    Button locationButton;
-
-    int LOCATION_PERMISSION_REQUEST_CODE=1;
+    private FusedLocationProviderClient mFusedLocationClient;
+    private CompletableFuture<UserDataModel> userFuture;
+    private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        mAuth = FirebaseAuth.getInstance();
+
+        userDataLayer = new UserDataLayer();
+
+
+        if(getUser()){
+            userFuture.thenAccept(this::saveRole);
+        }
+
+
         // Binding UI components using ViewBinding
-        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        ca.dal.csci3130.g21.databinding.ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         // Set up toolbar for the activity
         setSupportActionBar(binding.appBarMain.toolbar);
 
-        // Floating Action Button click listener (currently a placeholder)
-        binding.appBarMain.addPost.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (userRole != null && userRole.equals("Employer")){
-                    createJobPostingActivity();
-                }
-                else {
-                    Snackbar.make(view, "You are not an employer and cannot create job postings.", Snackbar.LENGTH_LONG)
-                            .show();
-                }
+        binding.appBarMain.addPost.setOnClickListener(view -> {
+            if (user != null && user.role() == EUserRole.EMPLOYER){
+                createJobPostingActivity();
+            }
+            else {
+                Snackbar.make(view, "You are not an employer and cannot create job postings.", Snackbar.LENGTH_LONG)
+                        .show();
             }
         });
+
 
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
-        locationButton= findViewById(R.id.locationButton);
 
-        locationTextView = findViewById(R.id.locationTextView);
-        locationButton = findViewById(R.id.locationButton);
-
-        locationButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(MainActivity.this, new String[]{
-                            Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
-                } else {
-                    getLocation();
-                }
+            if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(MainActivity.this, new String[]{
+                        Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
+            } else {
+                getLocation();
             }
-        });
-
 
         // Setup navigation drawer
         DrawerLayout drawer = binding.drawerLayout;
@@ -122,47 +99,24 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
 
-        // Initialize Firebase database connection
-        db = FirebaseDatabase.getInstance(dbURL);
-        mAuth = FirebaseAuth.getInstance();
-
         // Listen for authentication state changes
         authStateListener = firebaseAuth -> invalidateOptionsMenu();
-
-        // Gets current user role
-        getUserRole();
-
-        postingDataLayer = new JobPostingDataLayer(db);
-
-        /*Handler handler = new Handler();
-        handler.postDelayed(() -> , 5000);*/
-        postingDataLayer.getAllPostsFromDb();
-
-        postingDataLayer.addPostChangeListener(() -> {
-            var posts = getPosts();
-            createPosts(posts);
-        });
     }
 
-    public void getLocation(){
+    private void getLocation(){
 
-        if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
-        mFusedLocationClient.getLastLocation().addOnSuccessListener(new OnSuccessListener<Location>() {
-            @Override
-            public void onSuccess(Location location) {
-                if (location != null) {
-                    String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
-                    locationButton.setText(locationMess);
-                    Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
-                } else {
-                    Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
-                }
+        mFusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
+            if (location != null) {
+                String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
+                Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
             }
         });
     }
-
 
     @Override
     protected void onStart() {
@@ -185,9 +139,24 @@ public class MainActivity extends AppCompatActivity {
         MenuItem loginItem = menu.findItem(R.id.action_login);
 
         MenuItem prefsItem = menu.findItem(R.id.action_settings);
-        prefsItem.setOnMenuItemClickListener((i) -> {
+        MenuItem rating = menu.findItem(R.id.rating);
+        MenuItem search = menu.findItem(R.id.action_search);
+
+        prefsItem.setOnMenuItemClickListener(i -> {
             var intent = new Intent(this, PreferencesActivity.class);
             startActivity(intent);
+            return true;
+        });
+
+        search.setOnMenuItemClickListener(i -> {
+            var intent = new Intent(this, SearchActivity.class);
+            startActivity(intent);
+            return true;
+        });
+
+        rating.setOnMenuItemClickListener(i -> {
+            RatingDialogFragment dialog = RatingDialogFragment.newInstance(user.userId(), user.name());
+            dialog.show(getSupportFragmentManager(), "RatingDialog");
             return true;
         });
 
@@ -228,51 +197,27 @@ public class MainActivity extends AppCompatActivity {
                 || super.onSupportNavigateUp();
     }
 
-    public void createJobPostingActivity(){
+    private void createJobPostingActivity() {
         Intent intent = new Intent(this, JobPostingActivity.class);
         startActivity(intent);
     }
 
-    public JobPostingModel[] getPosts(){
-        var posts = postingDataLayer.getAllPosts();
-        var postsArray = new JobPostingModel[posts.entrySet().toArray().length];
-        int i = 0;
-
-        for (var post : posts.values()){
-            postsArray[i] = post;
-            ++i;
+    private boolean getUser(){
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser == null){
+            return false;
         }
+        String userId = currentUser.getUid();
 
-        return postsArray;
+        userFuture = userDataLayer.getUserById(userId);
+        return true;
     }
 
-    public void createPosts(JobPostingModel[] posts){
-        RecyclerView recyclerView = findViewById(R.id.recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new CustomAdapter(posts));
-    }
-
-    public void getUserRole(){
-        try{
-            FirebaseUser user = mAuth.getCurrentUser();
-            String userId = user.getUid();
-
-            DatabaseReference ref = db.getReference("users").child(userId).child("role");
-
-            ref.addValueEventListener(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    userRole = snapshot.getValue(String.class);
-                }
-
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-
-                }
-            });
-        }
-        catch (Exception e) {
-
-        }
+    private void saveRole(UserDataModel user){
+        this.user = user;
+        NavigationView a = (NavigationView) this.findViewById(R.id.nav_view);
+        ProfileCardView profile =  (ProfileCardView) ((ViewGroup) a.getHeaderView(0)).getChildAt(0);
+        profile.setUserName(user.name());
+        profile.setRating(1);
     }
 }

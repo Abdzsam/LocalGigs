@@ -45,8 +45,6 @@ public class PreferenceTests {
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
         var layer = new AndroidSharedPrefsDataLayer(appContext);
 
-        assertThrows(NullPointerException.class, () -> {
-            layer.update(null);
-        });
+        assertThrows(NullPointerException.class, () -> layer.update(null));
     }
 }

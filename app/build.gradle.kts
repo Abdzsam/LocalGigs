@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
+    alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
 }
 
 android {
@@ -9,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "ca.dal.csci3130.g21"
-        minSdk = 28
+        minSdk = 33
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -53,20 +54,32 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.preference)
     implementation(libs.uiautomator)
+    implementation(libs.play.services.maps)
+    implementation(libs.flexbox)
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.auth.v2320)
+    implementation(libs.androidx.swiperefreshlayout)
+
+    //maps
+    implementation (libs.play.services.maps.v1900);
+    implementation (libs.play.services.location.v2110);
+    implementation (libs.android.maps.utils);
+
+
     testImplementation(libs.junit)
     testImplementation(libs.core)
     testImplementation(libs.rules)
-    testImplementation ("org.mockito:mockito-core:4.11.0")
+    testImplementation (libs.mockito.core)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-    androidTestImplementation("androidx.test.ext:junit:1.1.5")
-    androidTestImplementation("androidx.test:rules:1.5.0")
-    androidTestImplementation("androidx.test.espresso:espresso-intents:3.5.1")
-    androidTestImplementation ("org.mockito:mockito-android:4.11.0")
+    androidTestImplementation(libs.espresso.core)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.rules)
+    androidTestImplementation(libs.espresso.intents)
+    androidTestImplementation (libs.mockito.android)
 
-    implementation(platform("com.google.firebase:firebase-bom:33.8.0"))
-    implementation("com.google.firebase:firebase-database")
-    implementation("com.google.firebase:firebase-auth:23.2.0")
+
 
 }
