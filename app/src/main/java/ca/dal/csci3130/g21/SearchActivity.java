@@ -134,4 +134,10 @@ public class SearchActivity extends AppCompatActivity {
         );
 
     }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        getOnBackPressedDispatcher().onBackPressed();
+        return true;
+    }
 }
