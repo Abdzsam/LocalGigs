@@ -1,0 +1,21 @@
+package ca.dal.csci3130.g21.data.applications;
+
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+
+
+public interface IJobApplicationDataLayer {
+    /**
+     * Takes a JobApplicationDataModel and saves it to the firebase database.
+     * @param application the application to be saved
+     * @return future that will be completed returning the new ID for that application
+     */
+    CompletableFuture<String> submitApplication(JobApplicationDataModel application);
+
+    /**
+     * Takes a post ID and retrieves the applications associated with said post
+     * @param postId the post ID to find associated applications
+     * @return future that will be completed returning a map of the applications and associated ID
+     */
+    CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsForJob(String postId);
+}
