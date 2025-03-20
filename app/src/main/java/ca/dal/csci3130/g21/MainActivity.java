@@ -179,7 +179,6 @@ public class MainActivity extends AppCompatActivity {
                 mAuth.signOut();
                 Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(this, LoginActivity.class));
-                finish();
             } else {
                 startActivity(new Intent(this, LoginActivity.class));
             }
