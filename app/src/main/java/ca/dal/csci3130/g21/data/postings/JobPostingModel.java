@@ -2,6 +2,7 @@ package ca.dal.csci3130.g21.data.postings;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -28,8 +29,8 @@ public record JobPostingModel(String jobName,
             var name = in.readString();
             var employerId = in.readString();
             var jobDescription = in.readString();
-            var longitude = in.readDouble();
             var latitude = in.readDouble();
+            var longitude = in.readDouble();
             var tagsLen = in.readInt();
             String[] tags = new String[tagsLen];
             in.readStringArray(tags);
@@ -58,9 +59,10 @@ public record JobPostingModel(String jobName,
     }
 
     public static JobPostingModel createJobPostingModelFromHash(Map<String, Object> post) {
+        Log.d("Firestore", "Raw Data from Firestore: " + post.toString());
         var tags = ((List<String>) post.get("tags")).toArray(String[]::new);
         return new JobPostingModel((String) post.get("jobName"),
-                (String) post.get("employerId"),
+                (String) post.get("employerID"),//changed Id to ID
                 (String) post.get("jobDescription"),
                 (double) post.get("latitude"),
                 (double) post.get("longitude"),
@@ -98,6 +100,6 @@ public record JobPostingModel(String jobName,
 
     @Override
     public int hashCode() {
-        return Objects.hash(jobName, employerId, jobDescription, longitude, latitude, Arrays.hashCode(tags), pay, dateOfPosting, deadline);
+        return Objects.hash(jobName, employerId, jobDescription, latitude, longitude, Arrays.hashCode(tags), pay, dateOfPosting, deadline);
     }
 }

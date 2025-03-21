@@ -33,8 +33,8 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
         map.put("jobName", job.jobName());
         map.put("employerID", job.employerId());
         map.put("jobDescription", job.jobDescription());
-        map.put("longitude", job.longitude());
         map.put("latitude", job.latitude());
+        map.put("longitude", job.longitude());
         ArrayList<String> list = new ArrayList<>(Arrays.asList(job.tags()));
         map.put("tags", list);
         map.put("pay", job.pay());
