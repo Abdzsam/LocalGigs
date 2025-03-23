@@ -1,6 +1,7 @@
 package ca.dal.csci3130.g21;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.ActionBar;
@@ -35,6 +36,9 @@ public class SearchResultsActivity extends AppCompatActivity {
         if (params == null) {
             throw new RuntimeException("Didn't start SearchResultsActivity with a filter!");
         }
+
+
+        Log.d("SEARCHRESULTS", params.toString());
 
         getSupportFragmentManager().beginTransaction()
                 .setReorderingAllowed(true)
