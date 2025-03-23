@@ -60,7 +60,7 @@ public record JobPostingModel(String jobName,
     public static JobPostingModel createJobPostingModelFromHash(Map<String, Object> post) {
         var tags = ((List<String>) post.get("tags")).toArray(String[]::new);
         return new JobPostingModel((String) post.get("jobName"),
-                (String) post.get("employerId"),
+                (String) post.get("employerID"),
                 (String) post.get("jobDescription"),
                 (double) post.get("latitude"),
                 (double) post.get("longitude"),
