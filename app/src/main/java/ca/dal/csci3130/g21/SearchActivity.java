@@ -137,7 +137,7 @@ public class SearchActivity extends AppCompatActivity {
         return new FilterParameters(
                 tags,
                 location,
-                100.0,
+                10000.0,
                 getMinPay(),
                 keywords,
                 sorting
