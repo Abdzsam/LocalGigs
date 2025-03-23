@@ -23,6 +23,7 @@ import java.util.Locale;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
+import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
 
 public class JobPostingActivity extends AppCompatActivity implements OnMapReadyCallback, GoogleMap.OnCameraIdleListener {
@@ -30,7 +31,6 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     private IJobPostingDataLayer dataLayer;
 
     private EditText jobNameEditText;
-    private EditText employerNameEditText;
     private EditText jobLocationEditText;
     private EditText jobDescriptionEditText;
     private EditText payEditText;
@@ -38,6 +38,8 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     private Marker centerMarker;
     private LatLng selectedLocation;
     private EditText textSelectDate;
+    private TagInputView tagsEditor;
+    private long selectedDeadline = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,12 +51,12 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         initMap();
         // Binding UI elements
         jobNameEditText = findViewById(R.id.job_name_posting);
-        employerNameEditText = findViewById(R.id.employer_name_posting);
         jobLocationEditText = findViewById(R.id.job_location_posting);
         jobDescriptionEditText = findViewById(R.id.job_description_posting);
         payEditText = findViewById(R.id.pay_posting);
         textSelectDate = findViewById(R.id.date_of_posting_posting);
         textSelectDate.setOnClickListener(v -> showDatePicker());
+        tagsEditor = findViewById(R.id.job_tags_posting);
 
         findViewById(R.id.job_post_button).setOnClickListener(v -> createJobPosting());
     }
@@ -69,6 +71,10 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
                 (view, selectedYear, selectedMonth, selectedDay) -> {
                     String formattedDate = selectedDay + "/" + (selectedMonth + 1) + "/" + selectedYear;
                     textSelectDate.setText(formattedDate);
+
+                    var calender = Calendar.getInstance();
+                    calender.set(selectedYear, selectedMonth, selectedDay, 23, 59);
+                    selectedDeadline = calender.getTimeInMillis();
                 },
                 year, month, day
         );
@@ -84,16 +90,22 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     private void createJobPosting() {
         // Getting data
         String jobName = jobNameEditText.getText().toString();
-        String employerName = employerNameEditText.getText().toString();
         String jobDescription = jobDescriptionEditText.getText().toString();
         double pay = Double.parseDouble(payEditText.getText().toString());
+        var tags = tagsEditor.getTags();
 
         // Creating a new JobPostingModel instance
         JobPostingModel newJobPosting = new JobPostingModel(
                 jobName,
-                employerName,
+                null,
                 jobDescription,
-                pay);
+                selectedLocation.latitude,
+                selectedLocation.longitude,
+                tags,
+                pay,
+                System.currentTimeMillis(),
+                selectedDeadline
+        );
 
         dataLayer.savePostToDb(newJobPosting)
                 .thenAccept(result -> {

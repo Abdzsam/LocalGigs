@@ -7,7 +7,11 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.maps.model.LatLng;
+
 import ca.dal.csci3130.g21.R;
+import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.data.filtering.impl.FilterUtil;
 
 public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHolder> {
 
@@ -15,6 +19,7 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         void onItemClick(JobPostingRecord post);
     }
     private JobPostingRecord[] posts;
+    private FilterParameters params;
     private final OnItemClickListener listener;
 
     public static class ViewHolder extends RecyclerView.ViewHolder  {
@@ -54,9 +59,10 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         }
     }
 
-    public PostingAdapter(JobPostingRecord[] posts, OnItemClickListener listener){
+    public PostingAdapter(JobPostingRecord[] posts, FilterParameters params, OnItemClickListener listener){
         this.posts = posts;
         this.listener = listener;
+        this.params = params;
     }
 
     @Override
@@ -74,7 +80,18 @@ public class PostingAdapter extends RecyclerView.Adapter<PostingAdapter.ViewHold
         viewHolder.getTitle().setText(posts[position].post().jobName());
         viewHolder.getPay().setText(pay);
         viewHolder.getDescription().setText(posts[position].post().jobDescription());
+        var jobLoc = new LatLng(posts[position].post().latitude(), posts[position].post().longitude());
+        if (params.location() != null) {
+            viewHolder.getLocation().setText(
+                    String.format("%.2f km", FilterUtil.distanceKm(jobLoc, params.location()))
+            );
+        } else {
+            viewHolder.getLocation().setText(
+                    ""
+            );
+        }
         viewHolder.bind(posts[position], listener);
+
     }
 
     @Override

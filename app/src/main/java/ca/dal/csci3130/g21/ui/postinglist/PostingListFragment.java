@@ -64,7 +64,7 @@ public class PostingListFragment extends Fragment {
                     var formatted = result.toArray(JobPostingRecord[]::new);
                     RecyclerView recyclerView = binding.recyclerView;
                     recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
-                    adapter = new PostingAdapter(formatted, model -> {
+                    adapter = new PostingAdapter(formatted, params, model -> {
                         Log.v("CLICK", "You have clicked the job: " + model.id());
 
                         var context = getContext();
