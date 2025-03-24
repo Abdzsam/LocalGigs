@@ -86,7 +86,7 @@ public class ApplyToJobTest {
                 .description("recycler view"));
         addButton.getChild(new UiSelector().index(0)).clickAndWaitForNewWindow();
         UiObject applyButton = device.findObject(new UiSelector()
-                .text("Apply"));
+                .text("APPLY"));
         assertTrue(applyButton.exists());
     }
 }

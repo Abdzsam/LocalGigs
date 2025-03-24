@@ -74,4 +74,5 @@
     <string name="pay">Pay</string>
     <string name="date_of_posting">Date of Posting</string>
     <string name="deadline">Deadline</string>
+    <string name="apply">Apply</string>
 </resources>
