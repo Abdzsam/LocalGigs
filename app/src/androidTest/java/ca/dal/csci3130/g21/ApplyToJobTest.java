@@ -81,7 +81,6 @@ public class ApplyToJobTest {
         UiObject location = device.findObject(new UiSelector()
                 .text("While using the app"));
         location.click();
-        loginEmployee();
         UiObject addButton = device.findObject(new UiSelector()
                 .description("recycler view"));
         addButton.getChild(new UiSelector().index(0)).clickAndWaitForNewWindow();
