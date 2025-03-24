@@ -67,4 +67,11 @@
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
     <string name="recycler_view">recycler view</string>
+    <string name="job_name">Job Name</string>
+    <string name="employer_id">Employer ID</string>
+    <string name="job_description">Job Description</string>
+    <string name="tags">Tags</string>
+    <string name="pay">Pay</string>
+    <string name="date_of_posting">Date of Posting</string>
+    <string name="deadline">Deadline</string>
 </resources>
