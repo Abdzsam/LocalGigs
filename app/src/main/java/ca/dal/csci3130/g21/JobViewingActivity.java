@@ -13,8 +13,11 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.auth.User;
 
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
@@ -46,7 +49,16 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         JobPostingRecord postInfo = getIntent().getParcelableExtra(TARGET_POST_ID, JobPostingRecord.class);
         JobPostingModel post = postInfo.post();
 
-        setButton();
+        userDataLayer = new UserDataLayer();
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        FirebaseUser user = auth.getCurrentUser();
+        if (user != null) {
+            var future = userDataLayer.getUserById(user.getUid());
+            future.thenAccept(result -> setButton(result));
+        }
+        else {
+            findViewById(R.id.apply_button).setEnabled(false);
+        }
 
         TextView jobNameTextView = findViewById(R.id.job_name);
         TextView employerIdTextView = findViewById(R.id.employer_id);
@@ -76,12 +88,10 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(place, 15f));
     }
 
-    public void setButton(){
+    public void setButton(UserDataModel user){
         Button applyButton = findViewById(R.id.apply_button);
-        FirebaseAuth auth = FirebaseAuth.getInstance();
-        FirebaseUser user = auth.getCurrentUser();
 
-        if (user == null) {
+        if (user == null || user.role() == EUserRole.EMPLOYER) {
             applyButton.setEnabled(false);
         }
     }
