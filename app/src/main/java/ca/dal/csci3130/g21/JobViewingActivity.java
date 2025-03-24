@@ -1,6 +1,7 @@
 package ca.dal.csci3130.g21;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,8 +14,9 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.auth.User;
 
+import ca.dal.csci3130.g21.data.applications.JobApplicationDataModel;
+import ca.dal.csci3130.g21.data.applications.impl.JobApplicationDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
@@ -27,10 +29,12 @@ import java.util.Locale;
 
 public class JobViewingActivity extends AppCompatActivity implements OnMapReadyCallback{
     public static final String TARGET_POST_ID = "post";
+    public String postId;
     private double latitude;
     private double longitude;
     String[] tags = {"React", "Node.js", "JavaScript", "Internship", "Web Development"};
     private UserDataLayer userDataLayer;
+    private JobApplicationDataLayer jobApplicationDataLayer;
 
     private String formatDate(long timestamp) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
@@ -48,13 +52,17 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
         JobPostingRecord postInfo = getIntent().getParcelableExtra(TARGET_POST_ID, JobPostingRecord.class);
         JobPostingModel post = postInfo.post();
+        postId = postInfo.id();
 
         userDataLayer = new UserDataLayer();
+        jobApplicationDataLayer = new JobApplicationDataLayer();
+
         FirebaseAuth auth = FirebaseAuth.getInstance();
         FirebaseUser user = auth.getCurrentUser();
+
         if (user != null) {
-            var future = userDataLayer.getUserById(user.getUid());
-            future.thenAccept(result -> setButton(result));
+            var userFuture = userDataLayer.getUserById(user.getUid());
+            userFuture.thenAccept(result -> setButtonEnabled(result));
         }
         else {
             findViewById(R.id.apply_button).setEnabled(false);
@@ -88,11 +96,31 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(place, 15f));
     }
 
-    public void setButton(UserDataModel user){
+    private void setButtonEnabled(UserDataModel user){
         Button applyButton = findViewById(R.id.apply_button);
 
         if (user == null || user.role() == EUserRole.EMPLOYER) {
             applyButton.setEnabled(false);
+            return ;
         }
+
+        var appFuture = jobApplicationDataLayer.hasUserApplied(user.userId(), postId);
+        appFuture.thenAccept(result -> setButtonIfApply(result, user));
+
+    }
+
+    private void setButtonIfApply(boolean applied, UserDataModel user){
+        Button applyButton = findViewById(R.id.apply_button);
+
+        if (applied) {
+            applyButton.setEnabled(false);
+            return ;
+        }
+
+        applyButton.setOnClickListener(v -> {
+            JobApplicationDataModel app = new JobApplicationDataModel(user.userId(), postId);
+            jobApplicationDataLayer.submitApplication(app);
+            applyButton.setEnabled(false);
+        });
     }
 }
