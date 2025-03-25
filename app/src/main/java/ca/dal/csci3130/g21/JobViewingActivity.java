@@ -1,9 +1,9 @@
 package ca.dal.csci3130.g21;
 
 import static android.view.View.GONE;
+import static android.view.View.INVISIBLE;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -64,10 +64,14 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
         if (user != null) {
             var userFuture = userDataLayer.getUserById(user.getUid());
-            userFuture.thenAccept(result -> setButtonEnabled(result));
+            userFuture.thenAccept(result -> setButtons(result));
         }
         else {
-            findViewById(R.id.apply_button).setEnabled(false);
+            Button applyButton = findViewById(R.id.apply_button);
+            Button finishButton = findViewById(R.id.finish_job_button);
+
+            applyButton.setEnabled(false);
+            finishButton.setVisibility(INVISIBLE);
         }
 
         TextView jobNameTextView = findViewById(R.id.job_name);
@@ -98,21 +102,21 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(place, 15f));
     }
 
-    private void setButtonEnabled(UserDataModel user){
+    private void setButtons(UserDataModel user){
         Button applyButton = findViewById(R.id.apply_button);
+        Button finishButton = findViewById(R.id.finish_job_button);
 
-        if (user == null || user.role() == EUserRole.EMPLOYER) {
-            applyButton.setEnabled(false);
-            applyButton.setVisibility(GONE);
-            return ;
+        if (user.role() == EUserRole.EMPLOYER) {
+            applyButton.setVisibility(INVISIBLE);
         }
-
-        var appFuture = jobApplicationDataLayer.hasUserApplied(user.userId(), postId);
-        appFuture.thenAccept(result -> setButtonIfApply(result, user));
-
+        else {
+            finishButton.setVisibility(INVISIBLE);
+            var appFuture = jobApplicationDataLayer.hasUserApplied(user.userId(), postId);
+            appFuture.thenAccept(result -> setApplyButton(result, user));
+        }
     }
 
-    private void setButtonIfApply(boolean applied, UserDataModel user){
+    private void setApplyButton(boolean applied, UserDataModel user){
         Button applyButton = findViewById(R.id.apply_button);
 
         if (applied) {
