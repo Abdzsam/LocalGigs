@@ -2,6 +2,7 @@ package ca.dal.csci3130.g21;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -87,5 +88,21 @@ public class ApplyToJobTest {
         UiObject applyButton = device.findObject(new UiSelector()
                 .text("APPLY"));
         assertTrue(applyButton.exists());
+    }
+
+    @Test
+    public void checkIfApplyButtonFunctions() throws UiObjectNotFoundException {
+        UiObject location = device.findObject(new UiSelector()
+                .text("While using the app"));
+        location.click();
+
+        loginEmployee();
+        UiObject addButton = device.findObject(new UiSelector()
+                .description("recycler view"));
+        addButton.getChild(new UiSelector().index(0)).clickAndWaitForNewWindow();
+        UiObject applyButton = device.findObject(new UiSelector()
+                .text("APPLY"));
+        applyButton.click();
+        assertFalse(applyButton.isEnabled());
     }
 }
