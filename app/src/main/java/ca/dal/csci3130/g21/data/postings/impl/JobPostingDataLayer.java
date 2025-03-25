@@ -1,22 +1,17 @@
 package ca.dal.csci3130.g21.data.postings.impl;
 
-import androidx.annotation.NonNull;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
-import com.google.firebase.firestore.QuerySnapshot;
 
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
@@ -98,7 +93,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                     DocumentSnapshot document = task.getResult();
                     if (document.exists()) {
                         Map<String, Object> post = document.getData();
-                        JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(post);
+                        JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(Objects.requireNonNull(post));
 
                         future.complete(p);
                     }
@@ -124,8 +119,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                 .document(postId)
                 .get().addOnCompleteListener(task -> {
                     var result = task.getResult();
-                    var v = result.getData().get("employerID");
-                    if (result.getData().get("employerID").equals(userId)) {
+                    if (Objects.equals(Objects.requireNonNull(result.getData()).get("employerID"), userId)) {
                         future.complete(true);
                     }
                     else {
@@ -142,11 +136,8 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
 
         db.collection(POSTS_COLLECTION)
                 .document(postId)
-                .delete().addOnSuccessListener(v -> {
-                    future.complete(true);
-                }).addOnFailureListener(v -> {
-                    future.complete(false);
-                });
+                .delete().addOnSuccessListener(v -> future.complete(true))
+                .addOnFailureListener(v -> future.complete(false));
 
         return future;
     }

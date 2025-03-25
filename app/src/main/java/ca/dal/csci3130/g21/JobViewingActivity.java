@@ -1,6 +1,5 @@
 package ca.dal.csci3130.g21;
 
-import static android.view.View.GONE;
 import static android.view.View.INVISIBLE;
 
 import android.os.Bundle;
@@ -29,14 +28,13 @@ import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.Objects;
 
 public class JobViewingActivity extends AppCompatActivity implements OnMapReadyCallback{
     public static final String TARGET_POST_ID = "post";
     public String postId;
     private double latitude;
     private double longitude;
-    String[] tags = {"React", "Node.js", "JavaScript", "Internship", "Web Development"};
-    private UserDataLayer userDataLayer;
     private JobApplicationDataLayer jobApplicationDataLayer;
     private JobPostingDataLayer jobPostingDataLayer;
 
@@ -55,10 +53,10 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         mapFragment.getMapAsync(this);
 
         JobPostingRecord postInfo = getIntent().getParcelableExtra(TARGET_POST_ID, JobPostingRecord.class);
-        JobPostingModel post = postInfo.post();
+        JobPostingModel post = Objects.requireNonNull(postInfo).post();
         postId = postInfo.id();
 
-        userDataLayer = new UserDataLayer();
+        UserDataLayer userDataLayer = new UserDataLayer();
         jobApplicationDataLayer = new JobApplicationDataLayer();
         jobPostingDataLayer = new JobPostingDataLayer();
 
@@ -67,7 +65,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
         if (user != null) {
             var userFuture = userDataLayer.getUserById(user.getUid());
-            userFuture.thenAccept(result -> setButtons(result));
+            Objects.requireNonNull(userFuture).thenAccept(this::setButtons);
         }
         else {
             Button applyButton = findViewById(R.id.apply_button);
