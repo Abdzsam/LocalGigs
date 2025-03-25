@@ -1,5 +1,7 @@
 package ca.dal.csci3130.g21;
 
+import static android.view.View.GONE;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -101,6 +103,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
         if (user == null || user.role() == EUserRole.EMPLOYER) {
             applyButton.setEnabled(false);
+            applyButton.setVisibility(GONE);
             return ;
         }
 
