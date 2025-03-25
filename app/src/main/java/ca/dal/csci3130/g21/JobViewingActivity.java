@@ -20,6 +20,7 @@ import com.google.firebase.auth.FirebaseUser;
 import ca.dal.csci3130.g21.data.applications.JobApplicationDataModel;
 import ca.dal.csci3130.g21.data.applications.impl.JobApplicationDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
@@ -37,6 +38,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
     String[] tags = {"React", "Node.js", "JavaScript", "Internship", "Web Development"};
     private UserDataLayer userDataLayer;
     private JobApplicationDataLayer jobApplicationDataLayer;
+    private JobPostingDataLayer jobPostingDataLayer;
 
     private String formatDate(long timestamp) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
@@ -58,6 +60,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
         userDataLayer = new UserDataLayer();
         jobApplicationDataLayer = new JobApplicationDataLayer();
+        jobPostingDataLayer = new JobPostingDataLayer();
 
         FirebaseAuth auth = FirebaseAuth.getInstance();
         FirebaseUser user = auth.getCurrentUser();
@@ -108,12 +111,29 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
         if (user.role() == EUserRole.EMPLOYER) {
             applyButton.setVisibility(INVISIBLE);
+            var finishFuture = jobPostingDataLayer.isUsersPost(user.userId(), postId);
+            finishFuture.thenAccept(this::setFinishJobButton);
         }
         else {
             finishButton.setVisibility(INVISIBLE);
             var appFuture = jobApplicationDataLayer.hasUserApplied(user.userId(), postId);
             appFuture.thenAccept(result -> setApplyButton(result, user));
         }
+    }
+
+    private void setFinishJobButton(boolean ownedByUser)
+    {
+        Button finishButton = findViewById(R.id.finish_job_button);
+
+        if (!ownedByUser){
+            finishButton.setVisibility(INVISIBLE);
+            return ;
+        }
+
+        finishButton.setOnClickListener(v -> {
+                jobPostingDataLayer.deletePost(postId);
+                finish();
+        });
     }
 
     private void setApplyButton(boolean applied, UserDataModel user){

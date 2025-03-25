@@ -1,5 +1,7 @@
 package ca.dal.csci3130.g21.data.postings.impl;
 
+import androidx.annotation.NonNull;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -8,9 +10,13 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
@@ -108,6 +114,41 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     public CompletableFuture<List<JobPostingRecord>> filterPosts(FilterParameters params) {
         return getAllPosts()
                 .thenApply(result -> FilterImpl.filterIterable(map2records(result), params));
+    }
+
+    @Override
+    public CompletableFuture<Boolean> isUsersPost(String userId, String postId) {
+        var future = new CompletableFuture<Boolean>();
+
+        db.collection(POSTS_COLLECTION)
+                .document(postId)
+                .get().addOnCompleteListener(task -> {
+                    var result = task.getResult();
+                    var v = result.getData().get("employerID");
+                    if (result.getData().get("employerID").equals(userId)) {
+                        future.complete(true);
+                    }
+                    else {
+                        future.complete(false);
+                    }
+                });
+
+        return future;
+    }
+
+    @Override
+    public CompletableFuture<Boolean> deletePost(String postId) {
+        var future = new CompletableFuture<Boolean>();
+
+        db.collection(POSTS_COLLECTION)
+                .document(postId)
+                .delete().addOnSuccessListener(v -> {
+                    future.complete(true);
+                }).addOnFailureListener(v -> {
+                    future.complete(false);
+                });
+
+        return future;
     }
 
     private static List<JobPostingRecord> map2records(Map<String, JobPostingModel> input) {

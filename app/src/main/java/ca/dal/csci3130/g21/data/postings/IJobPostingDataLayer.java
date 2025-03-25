@@ -35,4 +35,15 @@ public interface IJobPostingDataLayer {
      * @return
      */
     CompletableFuture<List<JobPostingRecord>> filterPosts(FilterParameters params);
+
+    /**
+     *
+     * @param userId
+     * @param postId
+     * @return
+     */
+    CompletableFuture<Boolean> isUsersPost(String userId, String postId);
+
+
+    CompletableFuture<Boolean> deletePost(String postId);
 }
