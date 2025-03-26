@@ -35,4 +35,19 @@ public interface IJobPostingDataLayer {
      * @return
      */
     CompletableFuture<List<JobPostingRecord>> filterPosts(FilterParameters params);
+
+    /**
+     * Returns boolean if specified user and specified post
+     * @param userId is id of specified user
+     * @param postId is id of specified post
+     * @return future containing boolean
+     */
+    CompletableFuture<Boolean> isUsersPost(String userId, String postId);
+
+    /**
+     * Deletes specified post
+     * @param postId is id of specified post
+     * @return future containing boolean based on if post deleted successfully
+     */
+    CompletableFuture<Boolean> deletePost(String postId);
 }

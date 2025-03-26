@@ -1,6 +1,9 @@
 package ca.dal.csci3130.g21;
 
+import static android.view.View.INVISIBLE;
+
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -10,19 +13,30 @@ import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
+import ca.dal.csci3130.g21.data.applications.JobApplicationDataModel;
+import ca.dal.csci3130.g21.data.applications.impl.JobApplicationDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
+import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.UserDataModel;
+import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.Objects;
 
 public class JobViewingActivity extends AppCompatActivity implements OnMapReadyCallback{
     public static final String TARGET_POST_ID = "post";
+    public String postId;
     private double latitude;
     private double longitude;
-    String[] tags = {"React", "Node.js", "JavaScript", "Internship", "Web Development"};
+    private JobApplicationDataLayer jobApplicationDataLayer;
+    private JobPostingDataLayer jobPostingDataLayer;
 
     private String formatDate(long timestamp) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
@@ -39,7 +53,27 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         mapFragment.getMapAsync(this);
 
         JobPostingRecord postInfo = getIntent().getParcelableExtra(TARGET_POST_ID, JobPostingRecord.class);
-        JobPostingModel post = postInfo.post();
+        JobPostingModel post = Objects.requireNonNull(postInfo).post();
+        postId = postInfo.id();
+
+        UserDataLayer userDataLayer = new UserDataLayer();
+        jobApplicationDataLayer = new JobApplicationDataLayer();
+        jobPostingDataLayer = new JobPostingDataLayer();
+
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        FirebaseUser user = auth.getCurrentUser();
+
+        if (user != null) {
+            var userFuture = userDataLayer.getUserById(user.getUid());
+            Objects.requireNonNull(userFuture).thenAccept(this::setButtons);
+        }
+        else {
+            Button applyButton = findViewById(R.id.apply_button);
+            Button finishButton = findViewById(R.id.finish_job_button);
+
+            applyButton.setEnabled(false);
+            finishButton.setVisibility(INVISIBLE);
+        }
 
         TextView jobNameTextView = findViewById(R.id.job_name);
         TextView employerIdTextView = findViewById(R.id.employer_id);
@@ -67,5 +101,51 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         googleMap.addMarker(new MarkerOptions().position(place).title("destination"));
         googleMap.moveCamera(CameraUpdateFactory.newLatLng(place));
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(place, 15f));
+    }
+
+    private void setButtons(UserDataModel user){
+        Button applyButton = findViewById(R.id.apply_button);
+        Button finishButton = findViewById(R.id.finish_job_button);
+
+        if (user.role() == EUserRole.EMPLOYER) {
+            applyButton.setVisibility(INVISIBLE);
+            var finishFuture = jobPostingDataLayer.isUsersPost(user.userId(), postId);
+            finishFuture.thenAccept(this::setFinishJobButton);
+        }
+        else {
+            finishButton.setVisibility(INVISIBLE);
+            var appFuture = jobApplicationDataLayer.hasUserApplied(user.userId(), postId);
+            appFuture.thenAccept(result -> setApplyButton(result, user));
+        }
+    }
+
+    private void setFinishJobButton(boolean ownedByUser)
+    {
+        Button finishButton = findViewById(R.id.finish_job_button);
+
+        if (!ownedByUser){
+            finishButton.setVisibility(INVISIBLE);
+            return ;
+        }
+
+        finishButton.setOnClickListener(v -> {
+                jobPostingDataLayer.deletePost(postId);
+                finish();
+        });
+    }
+
+    private void setApplyButton(boolean applied, UserDataModel user){
+        Button applyButton = findViewById(R.id.apply_button);
+
+        if (applied) {
+            applyButton.setEnabled(false);
+            return ;
+        }
+
+        applyButton.setOnClickListener(v -> {
+            JobApplicationDataModel app = new JobApplicationDataModel(user.userId(), postId);
+            jobApplicationDataLayer.submitApplication(app);
+            applyButton.setEnabled(false);
+        });
     }
 }
