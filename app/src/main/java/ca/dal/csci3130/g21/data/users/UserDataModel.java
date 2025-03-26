@@ -13,4 +13,8 @@ public record UserDataModel(
         double ratingTotal,
         long ratingCount
 ) {
+    public float calculateReview() {
+        return ((float) ratingTotal/ratingCount);
+    }
+
 }
