@@ -218,6 +218,6 @@ public class MainActivity extends AppCompatActivity {
         NavigationView a = (NavigationView) this.findViewById(R.id.nav_view);
         ProfileCardView profile =  (ProfileCardView) ((ViewGroup) a.getHeaderView(0)).getChildAt(0);
         profile.setUserName(user.name());
-        profile.setRating(1);
+        profile.setRating((float) user.ratingTotal()/user.ratingCount());
     }
 }
