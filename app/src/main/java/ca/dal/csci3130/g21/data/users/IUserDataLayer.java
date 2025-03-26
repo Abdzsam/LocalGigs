@@ -2,10 +2,20 @@ package ca.dal.csci3130.g21.data.users;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.concurrent.CompletableFuture;
+
 /**
  * Represents some access to the storage of user objects in Firebase
  */
 public interface IUserDataLayer {
+
+    /**
+     * Gets a single user from the database by their ID
+     * @param id target user
+     * @return a future that will resolve to a model for the user, or throw an exeception if that user
+     * does not exist
+     */
+    CompletableFuture<UserDataModel> getUserById(@NotNull String id);
 
     /**
      * Inserts a user into the database
