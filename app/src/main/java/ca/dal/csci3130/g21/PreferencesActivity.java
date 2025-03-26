@@ -2,8 +2,6 @@ package ca.dal.csci3130.g21;
 
 import android.os.Bundle;
 import android.util.Log;
-import android.view.KeyEvent;
-import android.view.inputmethod.EditorInfo;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -11,21 +9,17 @@ import android.widget.Toast;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.material.chip.Chip;
-import com.google.android.material.chip.ChipGroup;
-import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import ca.dal.csci3130.g21.data.preferences.IPreferenceDatalayer;
 import ca.dal.csci3130.g21.data.preferences.UserPreferences;
 import ca.dal.csci3130.g21.data.preferences.impl.AndroidSharedPrefsDataLayer;
+import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
 public class PreferencesActivity extends AppCompatActivity {
 
@@ -33,9 +27,8 @@ public class PreferencesActivity extends AppCompatActivity {
 
     SeekBar distanceSlider;
     TextView distanceText;
-    private ChipGroup chipGroup;
-    private TextInputEditText tagInput;
-    private List<String> tags = new ArrayList<>();
+    private FirebaseFirestore db;
+    private DocumentReference userRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,33 +38,22 @@ public class PreferencesActivity extends AppCompatActivity {
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(true);
         }
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            finish(); // Handle user not logged in
+            return;
+        }
+        db = FirebaseFirestore.getInstance();
+        userRef = db.collection("user").document(user.getUid());
+
         preferences = new AndroidSharedPrefsDataLayer(getApplicationContext());
         distanceSlider = findViewById(R.id.prefs_maxDistanceSlider);
         distanceText = findViewById(R.id.prefs_maxDistanceText);
 
-        // Initialize tag components
-        chipGroup = findViewById(R.id.chipGroup);
-        tagInput = findViewById(R.id.tagInput);
+        loadUserPreferences();
 
-        // Load existing tags from Firestore
-        loadExistingTags();
-
-        // Handle tag input
-        tagInput.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_DONE) {
-                addTagFromInput();
-                return true;
-            }
-            return false;
-        });
-
-        tagInput.setOnKeyListener((v, keyCode, event) -> {
-            if (keyCode == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_UP) {
-                addTagFromInput();
-                return true;
-            }
-            return false;
-        });
+        TagInputView tagInputView = findViewById(R.id.tagInputView);
+        tagInputView.setOnTagsChangedListener(this::updateFirestoreTags);
 
         distanceSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -89,20 +71,7 @@ public class PreferencesActivity extends AppCompatActivity {
                 var newPrefs = new UserPreferences(seekBar.getProgress());
                 preferences.update(newPrefs);
                 updateText(newPrefs.maxJobDistanceKm());
-
-                FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-                if (currentUser != null) {
-                    String userId = currentUser.getUid();
-                    Map<String, Object> prefs = new HashMap<>();
-                    prefs.put("preferredJobTypes", tags);
-                    prefs.put("radius", seekBar.getProgress()); // Use slider value
-                    FirebaseFirestore.getInstance()
-                            .collection("user")
-                            .document(userId)
-                            .update(prefs)
-                            .addOnSuccessListener(aVoid -> Log.d("Firestore", "Preferences updated"))
-                            .addOnFailureListener(e -> Log.e("Firestore", "Error updating prefs", e));
-                }
+                updateFirestoreRadius(seekBar.getProgress());
             }
         });
 
@@ -110,82 +79,37 @@ public class PreferencesActivity extends AppCompatActivity {
         distanceSlider.setProgress(maxDistance);
     }
 
-    private void addTagFromInput() {
-        String tagText = tagInput.getText().toString().trim().toLowerCase();
-        if (!tagText.isEmpty()) {
-            addTagToGroup(tagText);
-            tagInput.setText("");
-        }
-    }
+    private void loadUserPreferences() {
+        userRef.get().addOnSuccessListener(documentSnapshot -> {
+            if (documentSnapshot.exists()) {
+                // Load radius
+                Long radius = documentSnapshot.getLong("radius");
+                if (radius != null) distanceSlider.setProgress(radius.intValue());
 
-    private void addTagToGroup(String tagText) {
-        if (tags.contains(tagText)) {
-            Toast.makeText(this, "Tag already exists", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        Chip chip = new Chip(this);
-        chip.setText(tagText);
-        chip.setCloseIconVisible(true);
-        chip.setOnCloseIconClickListener(v -> {
-            chipGroup.removeView(chip);
-            tags.remove(tagText);
-            updateTagsInFirestore();
+                // Load tags
+                List<String> tags = (List<String>) documentSnapshot.get("preferredJobTypes");
+                if (tags != null) {
+                    TagInputView tagInputView = findViewById(R.id.tagInputView);
+                    tagInputView.setTags(tags, true);
+                }
+            }
         });
-
-        tags.add(tagText);
-        chipGroup.addView(chip);
-        updateTagsInFirestore();
     }
 
-    private void updateTagsInFirestore() {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) return;
-
-        Map<String, Object> update = new HashMap<>();
-        update.put("preferredJobTypes", tags);
-
-        FirebaseFirestore.getInstance()
-                .collection("user")
-                .document(user.getUid())
-                .update(update)
-                .addOnSuccessListener(aVoid -> Log.d("Firestore", "Tags updated"))
-                .addOnFailureListener(e -> Log.e("Firestore", "Error updating tags", e));
-    }
-
-    private void loadExistingTags() {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) return;
-
-        FirebaseFirestore.getInstance()
-                .collection("user")
-                .document(user.getUid())
-                .get()
-                .addOnSuccessListener(documentSnapshot -> {
-                    if (documentSnapshot.exists()) {
-                        List<String> savedTags = (List<String>) documentSnapshot.get("preferredJobTypes");
-                        if (savedTags != null) {
-                            // Clear any locally stored tags to avoid duplicates
-                            tags.clear();
-                            chipGroup.removeAllViews();
-                            // Normalize the tags before displaying
-                            for (String tag : savedTags) {
-                                String normalizedTag = tag.toLowerCase();
-                                // Directly add the tag to both the local list and the chipGroup without calling updateTagsInFirestore()
-                                tags.add(normalizedTag);
-                                Chip chip = new Chip(this);
-                                chip.setText(normalizedTag);
-                                chip.setCloseIconVisible(true);
-                                chip.setOnCloseIconClickListener(v -> {
-                                    chipGroup.removeView(chip);
-                                    tags.remove(normalizedTag);
-                                    updateTagsInFirestore();
-                                });
-                                chipGroup.addView(chip);
-                            }
-                        }
-                    }
+    private void updateFirestoreTags(List<String> tags) {
+        Log.d("FIREBASE", "Attempting to update tags: " + tags);
+        userRef.update("preferredJobTypes", tags)
+                .addOnSuccessListener(unused ->
+                        Log.d("FIREBASE", "Tags updated successfully"))
+                .addOnFailureListener(e -> {
+                    Log.e("FIREBASE", "Error updating tags", e);
+                    Toast.makeText(this, "Save failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
+    }
+
+    private void updateFirestoreRadius(int radius) {
+        userRef.update("radius", radius)
+                .addOnFailureListener(e -> Log.e("Firestore", "Error updating radius", e));
     }
 
     @Override
