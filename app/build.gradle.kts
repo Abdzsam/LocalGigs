@@ -62,6 +62,10 @@ dependencies {
     implementation(libs.firebase.auth.v2320)
     implementation(libs.androidx.swiperefreshlayout)
 
+    //Notification
+    implementation("com.google.firebase:firebase-messaging:24.1.1")
+    implementation("com.firebase:geofire-android:3.2.0")
+
     //maps
     implementation (libs.play.services.maps.v1900);
     implementation (libs.play.services.location.v2110);

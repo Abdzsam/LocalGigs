@@ -11,6 +11,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import com.firebase.geofire.GeoFireUtils;
+import com.firebase.geofire.GeoLocation;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.Priority;
@@ -24,6 +26,9 @@ import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.GeoPoint;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import androidx.core.app.ActivityCompat;
@@ -66,6 +71,17 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         super.onCreate(savedInstanceState);
 
         mAuth = FirebaseAuth.getInstance();
+
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
+                        String token = task.getResult();
+                        FirebaseFirestore.getInstance()
+                                .collection("user")
+                                .document(mAuth.getCurrentUser().getUid())
+                                .update("fcmToken", token);
+                    }
+                });
 
         userDataLayer = new UserDataLayer();
 
@@ -187,6 +203,20 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             if (location != null) {
                 String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
                 Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
+                //update user location
+                String userId = mAuth.getCurrentUser().getUid();
+                GeoPoint geoPoint = new GeoPoint(location.getLatitude(), location.getLongitude());
+                String geohash = GeoFireUtils.getGeoHashForLocation(
+                        new GeoLocation(geoPoint.getLatitude(), geoPoint.getLongitude())
+                );
+
+                FirebaseFirestore.getInstance()
+                        .collection("user")
+                        .document(userId)
+                        .update(
+                                "location", geoPoint,
+                                "geohash", geohash
+                        );
             } else {
                 Toast.makeText(MainActivity.this, "please grant permission for location", Toast.LENGTH_LONG).show();
             }
