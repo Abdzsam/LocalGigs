@@ -91,18 +91,18 @@ public class UserDataLayer implements IUserDataLayer {
     @Override
     public void addReview(String userID, double rating) {
         db.runTransaction((Transaction.Function<Void>) transaction -> {
-            DocumentReference ref = db.collection(USER).document(userID);
-            DocumentSnapshot snapshot = transaction.get(ref);
+                DocumentReference ref = db.collection(USER).document(userID);
+                DocumentSnapshot snapshot = transaction.get(ref);
 
-            double newRatingTotal = snapshot.getDouble(UserConstants.RATING_TOTAL) + rating;
-            long newRatingCount = snapshot.getLong(UserConstants.RATING_COUNT) + 1;
+                double newRatingTotal = snapshot.getDouble(UserConstants.RATING_TOTAL) + rating;
+                long newRatingCount = snapshot.getLong(UserConstants.RATING_COUNT) + 1;
 
 
-            transaction.update(ref, UserConstants.RATING_TOTAL, newRatingTotal);
-            transaction.update(ref, UserConstants.RATING_COUNT, newRatingCount);
+                transaction.update(ref, UserConstants.RATING_TOTAL, newRatingTotal);
+                transaction.update(ref, UserConstants.RATING_COUNT, newRatingCount);
 
-            return null;
-        }).addOnSuccessListener(unused -> Log.v("RATE", "Transaction Complete"))
-                .addOnFailureListener(unused -> Log.e("RATE", "Transaction Failed", unused));
+                return null;
+            }).addOnSuccessListener(unused -> Log.v("RATE", "Transaction Complete"))
+            .addOnFailureListener(unused -> Log.e("RATE", "Transaction Failed", unused));
     }
 }

@@ -29,6 +29,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.concurrent.CompletableFuture;
 
 import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
@@ -218,6 +219,6 @@ public class MainActivity extends AppCompatActivity {
         NavigationView a = (NavigationView) this.findViewById(R.id.nav_view);
         ProfileCardView profile =  (ProfileCardView) ((ViewGroup) a.getHeaderView(0)).getChildAt(0);
         profile.setUserName(user.name());
-        profile.setRating(1);
+        profile.setRating(user.calculateReview());
     }
 }
