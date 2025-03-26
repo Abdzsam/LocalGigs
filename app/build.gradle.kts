@@ -75,6 +75,10 @@ dependencies {
     implementation("com.firebase:geofire-android:3.2.0")
     implementation("com.google.auth:google-auth-library-oauth2-http:1.22.0")
 
+    //Notification
+    implementation("com.google.firebase:firebase-messaging:24.1.1")
+    implementation("com.firebase:geofire-android:3.2.0")
+
     //maps
     implementation (libs.play.services.maps.v1900);
     implementation (libs.play.services.location.v2110);
