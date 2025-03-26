@@ -76,4 +76,6 @@
     <string name="deadline">Deadline</string>
     <string name="apply">Apply</string>
     <string name="finish_job">Finish Job</string>
+    <string name="information">Information</string>
+    <string name="history">History</string>
 </resources>
