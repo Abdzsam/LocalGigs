@@ -198,6 +198,16 @@ public class MainActivity extends AppCompatActivity {
                 || super.onSupportNavigateUp();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (mAuth.getCurrentUser() != null) {
+            userDataLayer.getUserById(mAuth.getCurrentUser().getUid())
+                    .thenAccept(this::saveRole);
+        }
+    }
+
     private void createJobPostingActivity() {
         Intent intent = new Intent(this, JobPostingActivity.class);
         startActivity(intent);
