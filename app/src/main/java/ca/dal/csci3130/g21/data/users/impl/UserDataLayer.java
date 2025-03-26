@@ -32,7 +32,7 @@ public class UserDataLayer implements IUserDataLayer {
         this.db = FirebaseFirestore.getInstance();
     }
 
-    public @Nullable CompletableFuture<UserDataModel> getUserById(@NotNull String id) {
+    public CompletableFuture<UserDataModel> getUserById(@NotNull String id) {
         CompletableFuture<UserDataModel> future = new CompletableFuture<>();
 
         db.collection(USER).document(id).get()
