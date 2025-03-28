@@ -1,22 +1,29 @@
 package ca.dal.csci3130.g21.data.postings.impl;
 
+import android.util.Pair;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.stream.Collectors;
 
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
+import kotlin.Triple;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
     public static final String POSTS_COLLECTION = "posts";
@@ -115,4 +122,34 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                 .map(kv -> new JobPostingRecord(kv.getValue(), kv.getKey()))
                 .collect(Collectors.toUnmodifiableList());
     }
+    public CompletableFuture<Map<String, Triple<String, Double, Double>>> fetchJobLocations() {
+        return CompletableFuture.supplyAsync(() -> {
+            Map<String, Triple<String, Double, Double>> locations = new HashMap<>();
+            Task<QuerySnapshot> task = db.collection(POSTS_COLLECTION).get();
+
+            try {
+                Tasks.await(task); // Synchronously wait for the Firestore call to complete
+
+                if (task.isSuccessful() && task.getResult() != null) {
+                    for (QueryDocumentSnapshot document : task.getResult()) {
+                        String jobName = document.getString("jobName");
+                        Double longitude = document.getDouble("longitude");
+                        Double latitude = document.getDouble("latitude");
+
+                        if (jobName != null && longitude != null && latitude != null) {
+                            locations.put(document.getId(), new Triple<>(jobName, latitude, longitude));
+                        }
+                    }
+                } else {
+                    throw task.getException(); // Propagate the exception if failed
+                }
+            } catch (Exception e) {
+                throw new CompletionException(e); // Wrap exceptions properly
+            }
+
+            return locations;
+        });
+    }
+
+
 }

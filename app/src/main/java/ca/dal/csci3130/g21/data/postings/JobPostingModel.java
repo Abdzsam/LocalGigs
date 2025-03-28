@@ -62,12 +62,23 @@ public record JobPostingModel(String jobName,
         return new JobPostingModel((String) post.get("jobName"),
                 (String) post.get("employerID"),
                 (String) post.get("jobDescription"),
-                (double) post.get("latitude"),
-                (double) post.get("longitude"),
+//                (double) post.get("latitude"), // commented this code cuz it was throwing error
+//                (double) post.get("longitude"), // commented this code cuz it was throwing error
+                convertToDouble(post.get("latitude")),
+                convertToDouble(post.get("longitude")),
                 tags,
                 Double.valueOf(post.get("pay").toString()),
                 Long.valueOf(post.get("dateOfPosting").toString()),
                 Long.valueOf(post.get("deadline").toString()));
+    }
+    //
+    private static Double convertToDouble(Object value) {
+        if (value instanceof Double) {
+            return (Double) value;
+        } else if (value instanceof Long) {
+            return ((Long) value).doubleValue(); // Convert Long to Double
+        }
+        return 0.0; // Default value if null or unknown type
     }
 
     @Override
