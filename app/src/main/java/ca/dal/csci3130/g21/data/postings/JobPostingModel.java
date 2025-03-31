@@ -69,15 +69,6 @@ public record JobPostingModel(String jobName,
                 Long.valueOf(post.get("dateOfPosting").toString()),
                 Long.valueOf(post.get("deadline").toString()));
     }
-    //
-    private static Double convertToDouble(Object value) {
-        if (value instanceof Double) {
-            return (Double) value;
-        } else if (value instanceof Long) {
-            return ((Long) value).doubleValue(); // Convert Long to Double
-        }
-        return 0.0; // Default value if null or unknown type
-    }
 
     @Override
     public int describeContents() {
