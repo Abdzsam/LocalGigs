@@ -20,23 +20,27 @@ public class FilteringTest {
             "Test Job",
             "",
             "Do things at a jobsite",
-            DistanceConstants.HALIFAX.longitude,
             DistanceConstants.HALIFAX.latitude,
+            DistanceConstants.HALIFAX.longitude,
             new String[] {"apple", "banana"},
             15.25,
             1741727110000L, // Tue Mar 11 2025
-            1742072710000L // Sat Mar 15 2025
+            1742072710000L, // Sat Mar 15 2025
+            false,
+            null
     );
     private static final JobPostingModel MODEL_B = new JobPostingModel(
             "Other Test Job",
             "",
             "Do more things somewhere else",
-            DistanceConstants.DARTMOUTH.longitude,
             DistanceConstants.DARTMOUTH.latitude,
+            DistanceConstants.DARTMOUTH.longitude,
             new String[] {"pear", "passionfruit", "banana"},
             20.25,
             1741727110000L, // Tue Mar 11 2025
-            1742072710000L // Sat Mar 15 2025
+            1742072710000L, // Sat Mar 15 2025
+            false,
+            null
     );
 
     private static final List<JobPostingRecord> TEST_A = List.of(new JobPostingRecord(MODEL_A, "A"), new JobPostingRecord(MODEL_B, "B"));
