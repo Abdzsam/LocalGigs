@@ -62,10 +62,8 @@ public record JobPostingModel(String jobName,
         return new JobPostingModel((String) post.get("jobName"),
                 (String) post.get("employerID"),
                 (String) post.get("jobDescription"),
-//                (double) post.get("latitude"), // commented this code cuz it was throwing error
-//                (double) post.get("longitude"), // commented this code cuz it was throwing error
-                convertToDouble(post.get("latitude")),
-                convertToDouble(post.get("longitude")),
+                (double) post.get("latitude"),
+                (double) post.get("longitude"),
                 tags,
                 Double.valueOf(post.get("pay").toString()),
                 Long.valueOf(post.get("dateOfPosting").toString()),
