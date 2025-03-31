@@ -110,7 +110,10 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
                 tags,
                 pay,
                 System.currentTimeMillis(),
-                selectedDeadline
+                selectedDeadline,
+                false,
+                null
+
         );
 
         jobPostingDataLayer.savePostToDb(newJobPosting)
