@@ -14,8 +14,8 @@ import java.util.Objects;
 public record JobPostingModel(String jobName,
                              String employerId,
                              String jobDescription,
-                             double longitude,
                              double latitude,
+                             double longitude,
                              String[] tags,
                              double pay,
                              long dateOfPosting,
@@ -65,7 +65,7 @@ public record JobPostingModel(String jobName,
                 Long.valueOf(post.get("dateOfPosting").toString()),
                 Long.valueOf(post.get("deadline").toString()),
                 (boolean) post.get("completed"),
-                post.get("assigneeId").toString()
+                (String) post.get("assigneeId")
 
         );
     }
