@@ -41,6 +41,8 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
         map.put("pay", job.pay());
         map.put("dateOfPosting", job.dateOfPosting());
         map.put("deadline", job.deadline());
+        map.put("completed", job.complete());
+        map.put("assigneeId", job.assigneeId());
 
         db.collection(POSTS_COLLECTION)
                 .add(map)
