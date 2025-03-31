@@ -4,21 +4,29 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.tabs.TabLayoutMediator;
 
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
+import ca.dal.csci3130.g21.ui.postinglist.PostingListFragment;
+import ca.dal.csci3130.g21.ui.profile.ProfileInfoFragment;
 import ca.dal.csci3130.g21.ui.profile.SectionPagerAdapter;
 import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 
 public class ProfileActivity extends AppCompatActivity {
 
     private UserDataLayer userDataLayer;
+    private UserDataModel user;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,22 +36,27 @@ public class ProfileActivity extends AppCompatActivity {
 
         userDataLayer = new UserDataLayer();
         var future = userDataLayer.getUserById(userId);
-        future.thenAccept(this::setProfileCard);
-        TabLayout layout = (TabLayout) findViewById(R.id.tab_layout);
-        ViewPager viewPager = (ViewPager) findViewById(R.id.view_pager);
-
-        layout.addTab(layout.newTab().setText("Tab 1"));
-        layout.addTab(layout.newTab().setText("Tab 2"));
-
-        viewPager.setAdapter(new SectionPagerAdapter(getSupportFragmentManager()));
-        layout.setupWithViewPager(viewPager);
-
+        future.thenAccept(result -> {
+            setProfileCard(result);
+            setTabs();
+        });
     }
 
     private void setProfileCard(UserDataModel user){
+        this.user = user;
         ProfileCardView profileCard = (ProfileCardView) ((ViewGroup) findViewById(R.id.profile_card));
         profileCard.setUserName(user.name());
         profileCard.setRating(user.calculateReview());
     }
+
+    private void setTabs(){
+        TabLayout layout = (TabLayout) findViewById(R.id.tab_layout);
+        ViewPager2 viewPager = (ViewPager2) findViewById(R.id.view_pager);
+
+        viewPager.setAdapter(new SectionPagerAdapter(getSupportFragmentManager(), getLifecycle(), user.email(), user.role().toString()));
+        new TabLayoutMediator(layout, viewPager, ((tab, position) -> tab.setText("Tab " + (position + 1)))).attach();
+    }
+
+
 
 }
