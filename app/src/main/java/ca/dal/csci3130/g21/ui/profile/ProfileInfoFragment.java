@@ -1,20 +1,15 @@
 package ca.dal.csci3130.g21.ui.profile;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import ca.dal.csci3130.g21.R;
-import ca.dal.csci3130.g21.data.users.UserDataModel;
-import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
-import ca.dal.csci3130.g21.ui.postinglist.PostingAdapter;
 
 public class ProfileInfoFragment extends Fragment {
 
