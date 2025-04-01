@@ -27,6 +27,7 @@ public class ProfileActivity extends AppCompatActivity {
 
     private UserDataLayer userDataLayer;
     private UserDataModel user;
+    private String[] tabs = {"INFO", "HISTORY"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,8 +54,16 @@ public class ProfileActivity extends AppCompatActivity {
         TabLayout layout = (TabLayout) findViewById(R.id.tab_layout);
         ViewPager2 viewPager = (ViewPager2) findViewById(R.id.view_pager);
 
-        viewPager.setAdapter(new SectionPagerAdapter(getSupportFragmentManager(), getLifecycle(), user.email(), user.role().toString()));
-        new TabLayoutMediator(layout, viewPager, ((tab, position) -> tab.setText("Tab " + (position + 1)))).attach();
+        viewPager.setAdapter(new SectionPagerAdapter(getSupportFragmentManager(), getLifecycle(), user));
+        new TabLayoutMediator(layout, viewPager, ((tab, position) -> {
+            if (position == 0){
+                tab.setText(tabs[(position)]);
+            }
+            else if (position == 1){
+                tab.setText(tabs[(position)]);
+            }
+
+        })).attach();
     }
 
 

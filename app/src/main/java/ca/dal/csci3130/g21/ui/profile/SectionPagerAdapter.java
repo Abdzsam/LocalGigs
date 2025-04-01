@@ -14,16 +14,16 @@ import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 import ca.dal.csci3130.g21.ProfileActivity;
 import ca.dal.csci3130.g21.R;
+import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.ui.postinglist.PostingListFragment;
 
 public class SectionPagerAdapter extends FragmentStateAdapter {
 
-    private String email;
-    private String role;
-    public SectionPagerAdapter(@NonNull FragmentManager fragmentManager, @NonNull Lifecycle lifecycle, String email, String role) {
+    private final UserDataModel user;
+
+    public SectionPagerAdapter(@NonNull FragmentManager fragmentManager, @NonNull Lifecycle lifecycle, UserDataModel user) {
         super(fragmentManager, lifecycle);
-        this.email = email;
-        this.role = role;
+        this.user = user;
     }
 
     @NonNull
@@ -32,7 +32,7 @@ public class SectionPagerAdapter extends FragmentStateAdapter {
         if (position == 0) {
             return getProfileInfoFragment();
         }
-        return new ListFragment();
+        return getProfileHistoryFragment();
     }
 
     @Override
@@ -44,8 +44,20 @@ public class SectionPagerAdapter extends FragmentStateAdapter {
         ProfileInfoFragment frag = new ProfileInfoFragment();
         Bundle bundle = new Bundle();
 
-        bundle.putString("email", email);
-        bundle.putString("role", role);
+        bundle.putString("email", user.email());
+        bundle.putString("role", user.role().toString());
+
+        frag.setArguments(bundle);
+
+        return frag;
+    }
+
+    private HistoryListFragment getProfileHistoryFragment(){
+        HistoryListFragment frag = new HistoryListFragment();
+        Bundle bundle = new Bundle();
+
+        bundle.putString("userId", user.userId());
+        bundle.putString("role", user.role().toString());
 
         frag.setArguments(bundle);
 
