@@ -147,4 +147,5 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                 .map(kv -> new JobPostingRecord(kv.getValue(), kv.getKey()))
                 .collect(Collectors.toUnmodifiableList());
     }
+    
 }

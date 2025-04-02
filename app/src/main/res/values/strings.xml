@@ -76,4 +76,6 @@
     <string name="deadline">Deadline</string>
     <string name="apply">Apply</string>
     <string name="finish_job">Finish Job</string>
+    <string name="ic_menu_applications">Applications</string>
+    <string name="Job_applications">Job Applications</string>
 </resources>

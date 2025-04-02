@@ -39,7 +39,6 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
         return future;
     }
 
-    @Override
     public CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsForJob(String postId) {
         var future = new CompletableFuture<Map<String, JobApplicationDataModel>>();
 
@@ -70,22 +69,27 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
         return future;
     }
 
-    @Override
-    public CompletableFuture<Boolean> hasUserApplied(String userId, String postId) {
-        var future = new CompletableFuture<Boolean>();
+    public CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsOfEmployee(String userId) {
+        var future = new CompletableFuture<Map<String, JobApplicationDataModel>>();
 
         db.collection("applications")
-                .whereEqualTo("jobId", postId)
                 .whereEqualTo("employeeId", userId)
                 .get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
-                        if (task.getResult().isEmpty()){
-                            future.complete(false);
+                        Map<String, JobApplicationDataModel> applications = new HashMap<>();
+
+                        for (QueryDocumentSnapshot document: task.getResult()){
+                            Map<String, Object> map = document.getData();
+
+                            String appId = document.getId();
+
+                            var app = JobApplicationDataModel.createApplicationFromHash(map);
+
+                            applications.put(appId, app);
                         }
-                        else {
-                            future.complete(true);
-                        }
+
+                        future.complete(applications);
                     }
                     else {
                         future.completeExceptionally(task.getException());
@@ -95,7 +99,10 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
         return future;
     }
 
-
+    @Override
+    public CompletableFuture<Boolean> hasUserApplied(String userId, String postId) {
+        return null;
+    }
 
 
 }

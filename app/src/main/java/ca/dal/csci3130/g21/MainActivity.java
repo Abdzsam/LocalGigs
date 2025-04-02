@@ -44,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
 
     private FusedLocationProviderClient mFusedLocationClient;
     private CompletableFuture<UserDataModel> userFuture;
+
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
 
 

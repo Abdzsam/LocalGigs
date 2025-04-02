@@ -65,7 +65,9 @@ dependencies {
     //maps
     implementation (libs.play.services.maps.v1900);
     implementation (libs.play.services.location.v2110);
-    implementation (libs.android.maps.utils);
+    implementation (libs.android.maps.utils)
+    implementation(libs.androidx.legacy.support.v4)
+    implementation(libs.androidx.recyclerview);
 
 
     testImplementation(libs.junit)

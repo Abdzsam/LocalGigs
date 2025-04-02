@@ -21,6 +21,7 @@ public interface IJobApplicationDataLayer {
      */
     CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsForJob(String postId);
 
+    CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsOfEmployee(String userId);
     /**
      * Returns a boolean based on if the user has applied to a job.
      * @param userId is the id of the user being checked
