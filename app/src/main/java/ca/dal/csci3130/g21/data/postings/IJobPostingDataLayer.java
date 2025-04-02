@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 public interface IJobPostingDataLayer {
@@ -50,4 +51,12 @@ public interface IJobPostingDataLayer {
      * @return future containing boolean based on if post deleted successfully
      */
     CompletableFuture<Boolean> deletePost(String postId);
+
+    /**
+     * Returns history of posts from a given user.
+     * @param userId is id of user you want to retrieve history of
+     * @param role the role of the user
+     * @return future of history
+     */
+    CompletableFuture<List<JobPostingRecord>> getUserHistory(String userId, EUserRole role);
 }

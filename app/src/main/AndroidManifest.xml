@@ -27,6 +27,8 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyBq_a62RYh6E7-Cmzr8VNstUpLITuY-4Po" />
 
+        <activity android:name=".ProfileActivity"
+            android:exported="true" />
         <activity
             android:name=".PreferencesActivity"
             android:exported="false" />

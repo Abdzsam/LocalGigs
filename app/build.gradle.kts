@@ -82,6 +82,4 @@ dependencies {
     androidTestImplementation(libs.espresso.intents)
     androidTestImplementation (libs.mockito.android)
 
-
-
 }

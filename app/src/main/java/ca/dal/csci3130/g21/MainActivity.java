@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.Menu;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
@@ -229,6 +230,13 @@ public class MainActivity extends AppCompatActivity {
         this.user = user;
         NavigationView a = (NavigationView) this.findViewById(R.id.nav_view);
         ProfileCardView profile =  (ProfileCardView) ((ViewGroup) a.getHeaderView(0)).getChildAt(0);
+
+        profile.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ProfileActivity.class);
+            intent.putExtra("userId", user.userId());
+            startActivity(intent);
+        });
+
         profile.setUserName(user.name());
         profile.setRating(user.calculateReview());
     }
