@@ -39,6 +39,7 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
         return future;
     }
 
+    @Override
     public CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsForJob(String postId) {
         var future = new CompletableFuture<Map<String, JobApplicationDataModel>>();
 
@@ -68,7 +69,6 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
 
         return future;
     }
-
     public CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsOfEmployee(String userId) {
         var future = new CompletableFuture<Map<String, JobApplicationDataModel>>();
 
@@ -99,9 +99,29 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
         return future;
     }
 
-    @Override
     public CompletableFuture<Boolean> hasUserApplied(String userId, String postId) {
-        return null;
+        var future = new CompletableFuture<Boolean>();
+
+        db.collection("applications")
+                .whereEqualTo("jobId", postId)
+                .whereEqualTo("employeeId", userId)
+                .get()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        if (task.getResult().isEmpty()){
+                            future.complete(false);
+                        }
+                        else {
+                            future.complete(true);
+                        }
+                    }
+                    else {
+                        future.completeExceptionally(task.getException());
+                    }
+                });
+
+        return future;
+
     }
 
 
