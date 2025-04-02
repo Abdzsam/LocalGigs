@@ -126,7 +126,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         if (user.role() == EUserRole.EMPLOYER) {
             applyButton.setVisibility(INVISIBLE);
             var finishFuture = jobPostingDataLayer.isUsersPost(user.userId(), postId);
-            finishFuture.thenAccept(this::setFinishJobButton);
+            finishFuture.thenAccept(this::setupOwnerUI);
         }
         else {
             finishButton.setVisibility(INVISIBLE);
@@ -135,19 +135,22 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         }
     }
 
-    private void setFinishJobButton(boolean ownedByUser)
+    private void setupOwnerUI(boolean ownedByUser)
     {
         Button finishButton = findViewById(R.id.finish_job_button);
 
         if (!ownedByUser){
             finishButton.setVisibility(INVISIBLE);
-            return ;
-        }
-
-        finishButton.setOnClickListener(v -> {
+        } else {
+            finishButton.setOnClickListener(v -> {
                 jobPostingDataLayer.deletePost(postId);
                 finish();
-        });
+            });
+
+            // setup list of applications
+        }
+
+
     }
 
     private void setApplyButton(boolean applied, UserDataModel user){
