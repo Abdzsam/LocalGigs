@@ -44,12 +44,7 @@ public class HistoryListFragment extends Fragment {
         userId = getArguments().getString("userId");
         userRole = getArguments().getString("role");
 
-        EUserRole role;
-        if (userRole != null && userRole.equals(EUserRole.EMPLOYEE.toString())){
-            role = EUserRole.EMPLOYEE;
-        } else {
-            role = EUserRole.EMPLOYER;
-        }
+        EUserRole role = EUserRole.fromString(userRole);
 
 
         binding.refreshView.setOnRefreshListener(() -> jobPostingDataLayer.getUserHistory(userId, role)
