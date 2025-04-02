@@ -17,6 +17,7 @@ import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
@@ -140,6 +141,45 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                 .document(postId)
                 .delete().addOnSuccessListener(v -> future.complete(true))
                 .addOnFailureListener(v -> future.complete(false));
+
+        return future;
+    }
+
+    @Override
+    public CompletableFuture<List<JobPostingRecord>> getUserHistory(String userId, EUserRole role) {
+        var future = new CompletableFuture<List<JobPostingRecord>>();
+
+        String roleType = "";
+        if (role.equals(EUserRole.EMPLOYEE)){
+            roleType = "assigneeId";
+        }
+        else if (role.equals(EUserRole.EMPLOYER)){
+            roleType = "employerID";
+        }
+
+        db.collection("posts")
+                .whereEqualTo(roleType, userId)
+                .get()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        List<JobPostingRecord> postings = new ArrayList<>();
+                        for (QueryDocumentSnapshot document: task.getResult()){
+                            Map<String, Object> map = document.getData();
+
+                            String postId = document.getId();
+
+                            map.put("id", postId);
+                            JobPostingModel p = JobPostingModel.createJobPostingModelFromHash(map);
+
+                            postings.add(new JobPostingRecord(p, postId));
+                        }
+
+                        future.complete(postings);
+                    } else {
+                        future.completeExceptionally(task.getException());
+                    }
+                });
+
 
         return future;
     }
