@@ -2,7 +2,9 @@ package ca.dal.csci3130.g21;
 
 import static android.view.View.INVISIBLE;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -37,6 +39,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
     private double longitude;
     private JobApplicationDataLayer jobApplicationDataLayer;
     private JobPostingDataLayer jobPostingDataLayer;
+    private UserDataLayer userDataLayer;
 
     private String formatDate(long timestamp) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
@@ -60,12 +63,15 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         jobApplicationDataLayer = new JobApplicationDataLayer();
         jobPostingDataLayer = new JobPostingDataLayer();
 
+
         FirebaseAuth auth = FirebaseAuth.getInstance();
         FirebaseUser user = auth.getCurrentUser();
 
         if (user != null) {
             var userFuture = userDataLayer.getUserById(user.getUid());
             Objects.requireNonNull(userFuture).thenAccept(this::setButtons);
+            var otherUserFuture = userDataLayer.getUserById(post.employerId());
+            Objects.requireNonNull(otherUserFuture).thenAccept(this::setEmployerName);
         }
         else {
             Button applyButton = findViewById(R.id.apply_button);
@@ -76,7 +82,6 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         }
 
         TextView jobNameTextView = findViewById(R.id.job_name);
-        TextView employerIdTextView = findViewById(R.id.employer_id);
         TextView jobDescriptionTextView = findViewById(R.id.job_description);
         TextView tagsTextView = findViewById(R.id.tags);
         TextView payTextView = findViewById(R.id.pay);
@@ -86,7 +91,6 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
         // Displaying job posting details
         jobNameTextView.setText("JOB NAME: " + post.jobName());
-        employerIdTextView.setText("EMPLOYER ID: " + post.employerId());
         jobDescriptionTextView.setText("JOB DESCRIPTION: " + post.jobDescription());
         tagsTextView.setText("TAGS: " + String.join(", ", post.tags()));
         payTextView.setText("PAY: $" + post.pay());
@@ -101,6 +105,18 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         googleMap.addMarker(new MarkerOptions().position(place).title("destination"));
         googleMap.moveCamera(CameraUpdateFactory.newLatLng(place));
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(place, 15f));
+    }
+
+    private void setEmployerName(UserDataModel user){
+        TextView employerIdTextView = findViewById(R.id.employer_id);
+
+        employerIdTextView.setText("Employer Name: " + user.name());
+
+        employerIdTextView.setOnClickListener(v -> {
+            var intent = new Intent(this, ProfileActivity.class);
+            intent.putExtra("userId", user.userId());
+            startActivity(intent);
+        });
     }
 
     private void setButtons(UserDataModel user){
