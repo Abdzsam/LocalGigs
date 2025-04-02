@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.Packaging
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
@@ -37,6 +39,12 @@ android {
     buildFeatures {
         viewBinding = true
     }
+    packaging {
+        resources {
+            excludes += "META-INF/INDEX.LIST"
+            excludes += "META-INF/DEPENDENCIES"
+        }
+    }
 }
 
 dependencies {
@@ -65,11 +73,13 @@ dependencies {
     //Notification
     implementation("com.google.firebase:firebase-messaging:24.1.1")
     implementation("com.firebase:geofire-android:3.2.0")
+    implementation("com.google.auth:google-auth-library-oauth2-http:1.22.0")
 
     //maps
     implementation (libs.play.services.maps.v1900);
     implementation (libs.play.services.location.v2110);
-    implementation (libs.android.maps.utils);
+    implementation (libs.android.maps.utils)
+    implementation(libs.volley);
 
 
     testImplementation(libs.junit)

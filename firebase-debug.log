@@ -1,0 +1,41 @@
+[debug] [2025-04-01T18:46:10.895Z] ----------------------------------------------------------------------
+[debug] [2025-04-01T18:46:10.900Z] Command:       /opt/homebrew/Cellar/node/23.5.0/bin/node /opt/homebrew/bin/firebase init functions
+[debug] [2025-04-01T18:46:10.900Z] CLI Version:   14.0.1
+[debug] [2025-04-01T18:46:10.900Z] Platform:      darwin
+[debug] [2025-04-01T18:46:10.900Z] Node Version:  v23.5.0
+[debug] [2025-04-01T18:46:10.901Z] Time:          Tue Apr 01 2025 15:46:10 GMT-0300 (Atlantic Daylight Time)
+[debug] [2025-04-01T18:46:10.901Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-04-01T18:46:10.904Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-04-01T18:46:10.904Z] > authorizing via signed-in user (abd.sam.ish.04@gmail.com)
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  /Users/abdzsam/Documents/3130/CSCI3130/QuickCash/csci3130-g21
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] but for now we'll just set up a default project.
+[info] 
+[info] i  If you want to create a project in a Google Cloud organization or folder, please use "firebase projects:create" instead, and return to this command when you've created the project. 
+[debug] [2025-04-01T19:20:20.806Z] Checked if tokens are valid: true, expires at: 1743536713397
+[debug] [2025-04-01T19:20:20.806Z] Checked if tokens are valid: true, expires at: 1743536713397
+[debug] [2025-04-01T19:20:20.808Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2025-04-01T19:20:20.808Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"my-firebase-functions","name":"my-firebase-functions"}
+[debug] [2025-04-01T19:20:21.466Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 409
+[debug] [2025-04-01T19:20:21.466Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"error":{"code":409,"message":"Requested entity already exists","status":"ALREADY_EXISTS"}}
+[debug] [2025-04-01T19:20:21.657Z] FirebaseError: Request to https://cloudresourcemanager.googleapis.com/v1/projects had HTTP Error: 409, Requested entity already exists
+    at responseToError (/opt/homebrew/lib/node_modules/firebase-tools/lib/responseToError.js:52:12)
+    at RetryOperation._fn (/opt/homebrew/lib/node_modules/firebase-tools/lib/apiv2.js:312:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[error] 
+[error] Error: Failed to create project because there is already a project with ID my-firebase-functions. Please try again with a unique project ID.

@@ -14,8 +14,8 @@ import java.util.Objects;
 public record JobPostingModel(String jobName,
                              String employerId,
                              String jobDescription,
-                             double latitude,
                              double longitude,
+                             double latitude,
                              String[] tags,
                              double pay,
                              long dateOfPosting,
@@ -80,8 +80,8 @@ public record JobPostingModel(String jobName,
         dest.writeString(jobName);
         dest.writeString(employerId);
         dest.writeString(jobDescription);
-        dest.writeDouble(latitude);
         dest.writeDouble(longitude);
+        dest.writeDouble(latitude);
         dest.writeInt(tags.length);
         dest.writeStringArray(tags);
         dest.writeDouble(pay);
