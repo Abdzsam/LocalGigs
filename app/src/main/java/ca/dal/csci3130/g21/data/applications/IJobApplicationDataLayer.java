@@ -23,7 +23,7 @@ public interface IJobApplicationDataLayer {
     /**
      * Takes a post ID and retrieves the applications associated with said post
      * @param userId the user ID to find associated applications
-     * @return future that will be completed returning a map of the applications and associated ID
+     * @return future that will be completed returning a map of the applications and associated userID
      */
     CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsOfEmployee(String userId);
     /**
