@@ -11,7 +11,6 @@ import java.util.stream.Collectors;
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.postfields.ECompleted;
-import ca.dal.csci3130.g21.data.postfields.FilterAssignee;
 import ca.dal.csci3130.g21.data.postfields.FilterID;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
@@ -66,9 +65,9 @@ public class FilterImpl {
             stream = stream.filter(job -> !job.post().complete());
         }
 
-        if (parameters.assignee().equals(FilterAssignee.NONE)){
+        if (parameters.assignee().equals(FilterID.NONE)){
             stream = stream.filter(job -> job.post().assigneeId() == null);
-        } else if (!parameters.assignee().equals(FilterAssignee.ANY)){
+        } else if (!parameters.assignee().equals(FilterID.ANY)){
             stream = stream.filter(job -> Objects.equals(job.post().assigneeId(), parameters.assignee().getID()));
         }
 

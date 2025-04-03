@@ -27,7 +27,6 @@ import java.util.Set;
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.postfields.ECompleted;
-import ca.dal.csci3130.g21.data.postfields.FilterAssignee;
 import ca.dal.csci3130.g21.data.postfields.FilterID;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
@@ -147,7 +146,7 @@ public class SearchActivity extends AppCompatActivity {
                 sorting,
                 ECompleted.NOTCOMPLETED,
                 FilterID.ANY,
-                FilterAssignee.NONE
+                FilterID.NONE
         );
 
     }

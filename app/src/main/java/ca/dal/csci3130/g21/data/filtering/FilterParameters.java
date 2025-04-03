@@ -9,14 +9,10 @@ import com.google.android.gms.maps.model.LatLng;
 
 import org.jetbrains.annotations.Nullable;
 
-import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.logging.Filter;
 
 import ca.dal.csci3130.g21.data.postfields.ECompleted;
-import ca.dal.csci3130.g21.data.postfields.FilterAssignee;
 import ca.dal.csci3130.g21.data.postfields.FilterID;
 
 /**
@@ -38,9 +34,9 @@ public record FilterParameters(
         EFilterSorting sorting,
         ECompleted completed,
         FilterID employer,
-        FilterAssignee assignee
+        FilterID assignee
 ) implements Parcelable {
-    public static final FilterParameters DEFAULT = new FilterParameters(null, null, Double.MAX_VALUE, 0d, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.NONE);
+    public static final FilterParameters DEFAULT = new FilterParameters(null, null, Double.MAX_VALUE, 0d, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterID.NONE);
 
     public static final Creator<FilterParameters> CREATOR = new Creator<FilterParameters>() {
         public FilterID employer;
@@ -71,13 +67,13 @@ public record FilterParameters(
                 employer = FilterID.custom(in.readString());
             }
             selectedID = in.readInt();
-            FilterAssignee assignee;
+            FilterID assignee;
             if (selectedID == 0){
-                assignee = FilterAssignee.ANY;
+                assignee = FilterID.ANY;
             } else if (selectedID == 1) {
-                assignee = FilterAssignee.NONE;
+                assignee = FilterID.NONE;
             } else {
-                assignee = FilterAssignee.custom(in.readString());
+                assignee = FilterID.custom(in.readString());
             }
             return new FilterParameters(tags, location, maximumDistance, minimumPay, keywords, sorting, completed, employer, assignee);
         }
@@ -118,9 +114,9 @@ public record FilterParameters(
             dest.writeInt(2);
             dest.writeString(employer.getID());
         }
-        if (assignee.equals(FilterAssignee.ANY)){
+        if (assignee.equals(FilterID.ANY)){
             dest.writeInt(0);
-        } else if (assignee.equals(FilterAssignee.NONE)) {
+        } else if (assignee.equals(FilterID.NONE)) {
             dest.writeInt(1);
         } else {
             dest.writeInt(2);

@@ -11,7 +11,6 @@ import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
 import ca.dal.csci3130.g21.data.postfields.ECompleted;
-import ca.dal.csci3130.g21.data.postfields.FilterAssignee;
 import ca.dal.csci3130.g21.data.postfields.FilterID;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
@@ -89,7 +88,7 @@ public class FilteringTest {
 
     @Test
     public void filterTest_sortingSalary_sortsCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, null, 100.0, 0.0, null, EFilterSorting.SALARY, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.NONE);
+        FilterParameters parameters = new FilterParameters(null, null, 100.0, 0.0, null, EFilterSorting.SALARY, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterID.NONE);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
@@ -100,7 +99,7 @@ public class FilteringTest {
 
     @Test
     public void filterTest_sortingDistance_sortsCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.DISTANCE, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.NONE);
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.DISTANCE, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterID.NONE);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
@@ -111,7 +110,7 @@ public class FilteringTest {
 
     @Test
     public void filterTest_filteringPay_filtersCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 18.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.NONE);
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 18.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterID.NONE);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
@@ -121,7 +120,7 @@ public class FilteringTest {
 
     @Test
     public void filterTest_filteringCompleted_filtersCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.COMPLETED, FilterID.ANY, FilterAssignee.NONE);
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.COMPLETED, FilterID.ANY, FilterID.NONE);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
@@ -131,7 +130,7 @@ public class FilteringTest {
 
     @Test
     public void filterTest_filteringAssignee_filtersCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.custom("id"));
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterID.custom("id"));
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
@@ -141,7 +140,7 @@ public class FilteringTest {
 
     @Test
     public void filterTest_filteringEmployer_filtersCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.custom("herbert"), FilterAssignee.NONE);
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.custom("herbert"), FilterID.NONE);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
