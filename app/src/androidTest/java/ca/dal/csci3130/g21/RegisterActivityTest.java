@@ -30,6 +30,8 @@ public class RegisterActivityTest {
     @Test
     public void testPasswordTooShortShowsError() {
         ActivityScenario.launch(RegisterActivity.class);
+        onView(withId(R.id.name))
+                .perform(typeText("example"));
         onView(withId(R.id.email))
                 .perform(typeText("user@example.com"), closeSoftKeyboard());
         onView(withId(R.id.password))
@@ -42,6 +44,8 @@ public class RegisterActivityTest {
     @Test
     public void testWrongEmailFormatDoesNotNavigate() {
         ActivityScenario.launch(RegisterActivity.class);
+        onView(withId(R.id.name))
+                .perform(typeText("example"));
         onView(withId(R.id.email))
                 .perform(typeText("userexample.com"), closeSoftKeyboard());
         onView(withId(R.id.password))
@@ -53,6 +57,8 @@ public class RegisterActivityTest {
     @Test
     public void testMissingUserTypeSelectionShowsError() {
         ActivityScenario.launch(RegisterActivity.class);
+        onView(withId(R.id.name))
+                .perform(typeText("example"));
         onView(withId(R.id.email))
                 .perform(typeText("user@example.com"), closeSoftKeyboard());
         onView(withId(R.id.password))
@@ -61,4 +67,14 @@ public class RegisterActivityTest {
         onView(withId(R.id.registerBtn)).check(matches(isDisplayed()));
     }
 
+    @Test
+    public void testMissingUserNameShowsError(){
+        ActivityScenario.launch(RegisterActivity.class);
+        onView(withId(R.id.email))
+                .perform(typeText("user@example.com"), closeSoftKeyboard());
+        onView(withId(R.id.password))
+                .perform(typeText("123456"), closeSoftKeyboard());
+        onView(withId(R.id.registerBtn)).perform(click());
+        onView(withId(R.id.registerBtn)).check(matches(isDisplayed()));
+    }
 }
