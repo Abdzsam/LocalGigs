@@ -5,10 +5,14 @@ import com.google.android.gms.maps.model.LatLng;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.data.postfields.ECompleted;
+import ca.dal.csci3130.g21.data.postfields.FilterAssignee;
+import ca.dal.csci3130.g21.data.postfields.FilterID;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
@@ -56,6 +60,23 @@ public class FilterImpl {
             }
         }
 
+        if (parameters.completed() == ECompleted.COMPLETED) {
+            stream = stream.filter(job -> job.post().complete());
+        } else if (parameters.completed() == ECompleted.NOTCOMPLETED) {
+            stream = stream.filter(job -> !job.post().complete());
+        }
+
+        if (parameters.assignee().equals(FilterAssignee.NONE)){
+            stream = stream.filter(job -> job.post().assigneeId() == null);
+        } else if (!parameters.assignee().equals(FilterAssignee.ANY)){
+            stream = stream.filter(job -> Objects.equals(job.post().assigneeId(), parameters.assignee().getID()));
+        }
+
+        if (parameters.employer().equals(FilterID.NONE)){
+            stream = stream.filter(job -> job.post().employerId() == null);
+        } else if (!parameters.employer().equals(FilterID.ANY)){
+            stream = stream.filter(job -> Objects.equals(job.post().employerId(), parameters.employer().getID()));
+        }
 
         return stream.collect(Collectors.toUnmodifiableList());
     }
