@@ -12,10 +12,13 @@ public record UserDataModel(
         EUserRole role,
         double ratingTotal,
         long ratingCount,
-        int moneyPool
+        long moneyPool
 ) {
     public float calculateReview() {
         return ((float) ratingTotal/ratingCount);
     }
 
+    public double calculateWithdraw(){
+        return ((double) moneyPool/100);
+    }
 }

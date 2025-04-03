@@ -55,7 +55,7 @@ public class UserDataLayer implements IUserDataLayer {
                                         EUserRole.fromString(post.get(ROLE_FIELD).toString()),
                                         rating,
                                         (long) post.get(UserConstants.RATING_COUNT),
-                                        (int) post.get(MONEY_FIELD));
+                                        (long) post.get(MONEY_FIELD));
                             }
                             else {
                                 p = new UserDataModel(
@@ -65,7 +65,7 @@ public class UserDataLayer implements IUserDataLayer {
                                         EUserRole.fromString(post.get(ROLE_FIELD).toString()),
                                         (double) post.get(UserConstants.RATING_TOTAL),
                                         (long) post.get(UserConstants.RATING_COUNT),
-                                        (int) post.get(MONEY_FIELD));
+                                        (long) post.get(MONEY_FIELD));
                             }
 
                             future.complete(p);

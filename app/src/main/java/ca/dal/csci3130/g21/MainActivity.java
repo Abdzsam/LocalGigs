@@ -226,6 +226,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
         withdrawItem.setOnMenuItemClickListener(i -> {
             var intent = new Intent(this, WithdrawActivity.class);
+            intent.putExtra("userId", user.userId());
             startActivity(intent);
             return true;
         });
