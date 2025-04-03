@@ -14,8 +14,8 @@ import java.util.Objects;
 public record JobPostingModel(String jobName,
                              String employerId,
                              String jobDescription,
-                             double longitude,
                              double latitude,
+                             double longitude,
                              String[] tags,
                              double pay,
                              long dateOfPosting,
@@ -42,7 +42,7 @@ public record JobPostingModel(String jobName,
             var deadline = in.readLong();
             var complete = in.readBoolean();
             var assignee = in.readString();
-            return new JobPostingModel(name, employerId, jobDescription, longitude, latitude,
+            return new JobPostingModel(name, employerId, jobDescription, latitude, longitude,
                     tags, pay, dateOfPosting, deadline, complete, assignee);
         }
 
@@ -58,8 +58,8 @@ public record JobPostingModel(String jobName,
         return new JobPostingModel((String) post.get("jobName"),
                 (String) post.get("employerID"),
                 (String) post.get("jobDescription"),
-                Double.valueOf(post.get("longitude").toString()),
                 Double.valueOf(post.get("latitude").toString()),
+                Double.valueOf(post.get("longitude").toString()),
                 tags,
                 Double.valueOf(post.get("pay").toString()),
                 Long.valueOf(post.get("dateOfPosting").toString()),
@@ -80,8 +80,8 @@ public record JobPostingModel(String jobName,
         dest.writeString(jobName);
         dest.writeString(employerId);
         dest.writeString(jobDescription);
-        dest.writeDouble(longitude);
         dest.writeDouble(latitude);
+        dest.writeDouble(longitude);
         dest.writeInt(tags.length);
         dest.writeStringArray(tags);
         dest.writeDouble(pay);
