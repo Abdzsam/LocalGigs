@@ -15,7 +15,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
+            android:background="@color/bootstrap_blue"
             app:popupTheme="@style/Theme.QuickCash.PopupOverlay"
             app:menu="@menu/main"/>
     </com.google.android.material.appbar.AppBarLayout>
