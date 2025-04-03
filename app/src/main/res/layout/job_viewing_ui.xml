@@ -103,7 +103,9 @@
             android:layout_height="wrap_content"
             android:text="@string/applications"
             android:layout_marginTop="10dp"
-
+            android:layout_marginLeft="10dp"
+            android:textSize="24sp"
+            android:visibility="gone"
             android:id="@+id/label_applications"
             />
 

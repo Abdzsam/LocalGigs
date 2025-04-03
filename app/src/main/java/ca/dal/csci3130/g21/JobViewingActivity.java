@@ -1,6 +1,7 @@
 package ca.dal.csci3130.g21;
 
 import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -143,6 +144,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         Button finishButton = findViewById(R.id.finish_job_button);
 
         RecyclerView applicationsView = findViewById(R.id.applications_recyclerview);
+        TextView applicationsLabel = findViewById(R.id.label_applications);
 
         if (!ownedByUser){
             finishButton.setVisibility(INVISIBLE);
@@ -154,8 +156,8 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
             // setup list of applications
 
+            applicationsLabel.setVisibility(VISIBLE);
             var applicationsDataLayer = new JobApplicationDataLayer();
-
 
             applicationsView.setLayoutManager(new LinearLayoutManager(this));
 
