@@ -5,6 +5,7 @@ import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.util.Log;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -58,6 +59,7 @@ import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 import com.google.auth.oauth2.GoogleCredentials;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -160,7 +162,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
                 .thenAccept(result -> {
                     Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
 
-                    checkMatchingUsersAndNotify(newJobPosting);
+                    checkMatchingUsersAndNotify(result,newJobPosting);
                     //Redirect back to JobPostingDisplayActivity or other activity
                     finish();
                 })
@@ -204,7 +206,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
       updateLocationText();
     }
 
-    private void checkMatchingUsersAndNotify(JobPostingModel job) {
+    private void checkMatchingUsersAndNotify(String jodID, JobPostingModel job) {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         GeoLocation jobGeo = new GeoLocation(job.latitude(), job.longitude());
         String jobGeohash = GeoFireUtils.getGeoHashForLocation(jobGeo);
@@ -253,7 +255,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
                                 @Override
                                 public void onAccessTokenReceived(String authToken) {
                                     // Use the getter method for the FCM token (if available, adjust as needed)
-                                    sendNotificationToEndpoint(user.getFcmToken(), authToken, job);
+                                    sendNotificationToEndpoint(user.getFcmToken(), authToken, job, jodID);
                                 }
                                 @Override
                                 public void onAccessTokenError(Exception exception) {
@@ -278,7 +280,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         return earthRadius * c;
     }
 
-    private void sendNotificationToEndpoint(String fcmToken, String authToken, JobPostingModel job) {
+    private void sendNotificationToEndpoint(String fcmToken, String authToken, JobPostingModel job, String jobID) {
         try {
             JSONObject messageJSONBody = new JSONObject();
             messageJSONBody.put("token", fcmToken);
@@ -289,7 +291,29 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
             messageJSONBody.put("notification", notificationJSONBody);
 
             JSONObject dataJSONBody = new JSONObject();
-            dataJSONBody.put("job_id", job.employerId());
+            dataJSONBody.put("job_id", jobID);
+            dataJSONBody.put("jobName", job.jobName());
+            dataJSONBody.put("employerId", job.employerId());
+            dataJSONBody.put("jobDescription", job.jobDescription());
+
+            // Convert numbers to strings
+            dataJSONBody.put("longitude", String.valueOf(job.longitude()));
+            dataJSONBody.put("latitude", String.valueOf(job.latitude()));
+
+            // Convert array to comma-separated string
+            dataJSONBody.put("tags", TextUtils.join(",", job.tags()));
+
+            // Convert numbers to strings
+            dataJSONBody.put("pay", String.valueOf(job.pay()));
+            dataJSONBody.put("dateOfPosting", String.valueOf(job.dateOfPosting()));
+            dataJSONBody.put("deadline", String.valueOf(job.deadline()));
+            dataJSONBody.put("complete", String.valueOf(job.complete()));
+
+            // Handle nullable field
+            if (job.assigneeId() != null) {
+                dataJSONBody.put("assigneeId", job.assigneeId());
+            }
+
             messageJSONBody.put("data", dataJSONBody);
 
             JSONObject pushNotificationJSONBody = new JSONObject();

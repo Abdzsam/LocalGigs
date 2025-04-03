@@ -3,6 +3,7 @@ package ca.dal.csci3130.g21;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.TaskStackBuilder;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -20,58 +21,10 @@ import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.Map;
 
+import ca.dal.csci3130.g21.data.postings.JobPostingModel;
+import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
+
 public class QCFirebaseMessagingService extends FirebaseMessagingService {
-//    @Override
-//    public void onNewToken(@NonNull String token) {
-//        super.onNewToken(token);
-//        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-//            FirebaseFirestore.getInstance()
-//                    .collection("user")
-//                    .document(FirebaseAuth.getInstance().getCurrentUser().getUid())
-//                    .update("fcmToken", token);
-//
-//            Log.d("FCM", "New token: " + token);
-//        }
-//    }
-//
-//    private void createNotificationChannel() {
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-//            NotificationChannel channel = new NotificationChannel(
-//                    "jobs",
-//                    "Job Notifications",
-//                    NotificationManager.IMPORTANCE_HIGH);
-//            channel.setDescription("Notifications for job alerts");
-//            NotificationManager notificationManager = getSystemService(NotificationManager.class);
-//            notificationManager.createNotificationChannel(channel);
-//        }
-//    }
-//
-//    @Override
-//    public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
-//        super.onMessageReceived(remoteMessage);
-//        // Display notification
-//        RemoteMessage.Notification notification = remoteMessage.getNotification();
-//        if (notification == null) {
-//            return;
-//        }
-//
-//        Log.d("FCM", "Notification received: " + remoteMessage.getData().toString());
-//        Log.d("FCM", "Notification title: " + remoteMessage.getNotification().getTitle());
-//        Log.d("FCM", "Notification body: " + remoteMessage.getNotification().getBody());
-//
-//
-//        createNotificationChannel();
-//
-//        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "jobs")
-//                .setContentTitle(remoteMessage.getNotification().getTitle())
-//                .setContentText(remoteMessage.getNotification().getBody())
-//                .setSmallIcon(R.drawable.ic_notification);
-//
-//        if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-//            return;
-//        }
-//        NotificationManagerCompat.from(this).notify(123, builder.build());
-//    }
 
     @Override
     public void onNewToken(@NonNull String token) {
@@ -89,26 +42,53 @@ public class QCFirebaseMessagingService extends FirebaseMessagingService {
             return;
         }
 
-        // Extract fields from the notification message.
+        // Extract notification data
         final String title = message.getNotification().getTitle();
         final String body = message.getNotification().getBody();
-
-        //getting the data
         final Map<String, String> data = message.getData();
-        Log.d("NotificationReceived", "Title: " + title + ", Body: " + body + ", Data: " + data);
 
-        final String jobId = data.get("job_id");
-        final String jobLocation = data.get("jobLocation");
+        String jobId = data.get("job_id");
+        String jobName = data.get("jobName");
+        String employerId = data.get("employerId");
+        String jobDescription = data.get("jobDescription");
+        double longitude = Double.parseDouble(data.get("longitude"));
+        double latitude = Double.parseDouble(data.get("latitude"));
+        String[] tags = data.get("tags").split(",");
+        double pay = Double.parseDouble(data.get("pay"));
+        long dateOfPosting = Long.parseLong(data.get("dateOfPosting"));
+        long deadline = Long.parseLong(data.get("deadline"));
+        boolean complete = Boolean.parseBoolean(data.get("complete"));
+        String assigneeId = data.get("assigneeId");
 
-        // Create an intent to start activity when the notification is clicked.
+        // Build JobPostingModel
+        JobPostingModel post = new JobPostingModel(
+                jobName,
+                employerId,
+                jobDescription,
+                longitude,
+                latitude,
+                tags,
+                pay,
+                dateOfPosting,
+                deadline,
+                complete,
+                assigneeId
+        );
+
+        // Build JobPostingRecord
+        JobPostingRecord postRecord = new JobPostingRecord(post, jobId);
+
         Intent intent = new Intent(this, JobViewingActivity.class);
-        intent.putExtra("title", title);
-        intent.putExtra("body", body);
-        intent.putExtra("job_id", jobId);
-        intent.putExtra("jobLocation", jobLocation);
-        //based on the flag, the notification will be displayed
-        PendingIntent pendingIntent = PendingIntent.getActivity(getApplicationContext(), 10, intent,  PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE);
+        intent.putExtra(JobViewingActivity.TARGET_POST_ID, postRecord); // Key must match
 
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        TaskStackBuilder stackBuilder = TaskStackBuilder.create(this);
+        stackBuilder.addNextIntentWithParentStack(intent);
+
+        PendingIntent pendingIntent = stackBuilder.getPendingIntent(
+                10,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE
+        );
         // Create a notification that will be displayed in the notification tray.
         NotificationCompat.Builder notificationBuilder =
                 new NotificationCompat.Builder(this, "jobs")
