@@ -10,6 +10,9 @@ import java.util.List;
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
+import ca.dal.csci3130.g21.data.postfields.ECompleted;
+import ca.dal.csci3130.g21.data.postfields.FilterAssignee;
+import ca.dal.csci3130.g21.data.postfields.FilterID;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
@@ -42,6 +45,32 @@ public class FilteringTest {
             false,
             null
     );
+    private static final JobPostingModel MODEL_C = new JobPostingModel(
+            "Completed Test Job",
+            "herbert",
+            "Do more things somewhere else",
+            DistanceConstants.DARTMOUTH.latitude,
+            DistanceConstants.DARTMOUTH.longitude,
+            new String[] {"pear", "passionfruit", "banana"},
+            20.25,
+            1741727110000L, // Tue Mar 11 2025
+            1742072710000L, // Sat Mar 15 2025
+            true,
+            null
+    );
+    private static final JobPostingModel MODEL_D = new JobPostingModel(
+            "Completed Test Job",
+            "",
+            "Do more things somewhere else",
+            DistanceConstants.DARTMOUTH.latitude,
+            DistanceConstants.DARTMOUTH.longitude,
+            new String[] {"pear", "passionfruit", "banana"},
+            20.25,
+            1741727110000L, // Tue Mar 11 2025
+            1742072710000L, // Sat Mar 15 2025
+            false,
+            "id"
+    );
 
     private static final List<JobPostingRecord> TEST_A = List.of(new JobPostingRecord(MODEL_A, "A"), new JobPostingRecord(MODEL_B, "B"));
 
@@ -59,7 +88,7 @@ public class FilteringTest {
 
     @Test
     public void filterTest_sortingSalary_sortsCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, null, 100.0, 0.0, null, EFilterSorting.SALARY);
+        FilterParameters parameters = new FilterParameters(null, null, 100.0, 0.0, null, EFilterSorting.SALARY, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.NONE);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
@@ -70,7 +99,7 @@ public class FilteringTest {
 
     @Test
     public void filterTest_sortingDistance_sortsCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.DISTANCE);
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.DISTANCE, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.NONE);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
@@ -81,11 +110,41 @@ public class FilteringTest {
 
     @Test
     public void filterTest_filteringPay_filtersCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 18.0, null, EFilterSorting.UNSPECIFIED);
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 18.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.NONE);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
         Assert.assertEquals("List length changed", 1, filtered.size());
         Assert.assertEquals("Filter correct A", TEST_A.get(1), filtered.get(0));
+    }
+
+    @Test
+    public void filterTest_filteringCompleted_filtersCorrectly() {
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.COMPLETED, FilterID.ANY, FilterAssignee.NONE);
+
+        var filtered = FilterImpl.filterIterable(TEST_A, parameters);
+
+        Assert.assertEquals("List length unchanged", 1, filtered.size());
+        Assert.assertEquals("Order correct C", TEST_A.get(2), filtered.get(0));
+    }
+
+    @Test
+    public void filterTest_filteringAssignee_filtersCorrectly() {
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.custom("id"));
+
+        var filtered = FilterImpl.filterIterable(TEST_A, parameters);
+
+        Assert.assertEquals("List length unchanged", 1, filtered.size());
+        Assert.assertEquals("Order correct D", TEST_A.get(3), filtered.get(0));
+    }
+
+    @Test
+    public void filterTest_filteringEmployer_filtersCorrectly() {
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.custom("herbert"));
+
+        var filtered = FilterImpl.filterIterable(TEST_A, parameters);
+
+        Assert.assertEquals("List length unchanged", 1, filtered.size());
+        Assert.assertEquals("Order correct C", TEST_A.get(2), filtered.get(0));
     }
 }
