@@ -65,8 +65,8 @@ public class QCFirebaseMessagingService extends FirebaseMessagingService {
                 jobName,
                 employerId,
                 jobDescription,
-                longitude,
                 latitude,
+                longitude,
                 tags,
                 pay,
                 dateOfPosting,
@@ -108,8 +108,6 @@ public class QCFirebaseMessagingService extends FirebaseMessagingService {
             return;
         }
 
-        // If the build version is greater than, put the notification in a channel.
-        //grouping the notifications
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel("jobs", "jobs", NotificationManager.IMPORTANCE_HIGH);
             notificationManager.createNotificationChannel(channel);
