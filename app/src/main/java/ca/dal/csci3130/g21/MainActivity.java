@@ -110,10 +110,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         mFusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null).addOnSuccessListener(location -> {
-            if (location != null) {
-                String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
-                Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
-            } else {
+            if (location == null) {
                 Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
             }
         });

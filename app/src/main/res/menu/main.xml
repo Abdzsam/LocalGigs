@@ -15,7 +15,6 @@
         android:id="@+id/action_login"
         android:title="Login"
         app:showAsAction="always"
-        android:onClick="@color/grey"
         />
 
     <item
