@@ -34,7 +34,7 @@ public class FilteringTest {
     );
     private static final JobPostingModel MODEL_B = new JobPostingModel(
             "Other Test Job",
-            "",
+            "herbert",
             "Do more things somewhere else",
             DistanceConstants.DARTMOUTH.latitude,
             DistanceConstants.DARTMOUTH.longitude,
@@ -47,7 +47,7 @@ public class FilteringTest {
     );
     private static final JobPostingModel MODEL_C = new JobPostingModel(
             "Completed Test Job",
-            "herbert",
+            "",
             "Do more things somewhere else",
             DistanceConstants.DARTMOUTH.latitude,
             DistanceConstants.DARTMOUTH.longitude,
@@ -72,7 +72,8 @@ public class FilteringTest {
             "id"
     );
 
-    private static final List<JobPostingRecord> TEST_A = List.of(new JobPostingRecord(MODEL_A, "A"), new JobPostingRecord(MODEL_B, "B"));
+    private static final List<JobPostingRecord> TEST_A = List.of(new JobPostingRecord(MODEL_A, "A"), new JobPostingRecord(MODEL_B, "B"),
+            new JobPostingRecord(MODEL_C, "C"), new JobPostingRecord(MODEL_D, "D"));
 
     @Test
     public void filterTest_empty_doesNotThrow() {
@@ -83,7 +84,7 @@ public class FilteringTest {
     @Test
     public void filterTest_defaults_preservesAll() {
         var filtered = FilterImpl.filterIterable(TEST_A, FilterParameters.DEFAULT);
-        Assert.assertEquals("List length unchanged", TEST_A.size(), filtered.size());
+        Assert.assertEquals("List length unchanged", TEST_A.size()-2, filtered.size());
     }
 
     @Test
@@ -92,7 +93,7 @@ public class FilteringTest {
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
-        Assert.assertEquals("List length unchanged", TEST_A.size(), filtered.size());
+        Assert.assertEquals("List length unchanged", TEST_A.size()-2, filtered.size());
         Assert.assertEquals("Order correct A", TEST_A.get(1), filtered.get(0));
         Assert.assertEquals("Order correct B", TEST_A.get(0), filtered.get(1));
     }
@@ -103,7 +104,7 @@ public class FilteringTest {
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
-        Assert.assertEquals("List length unchanged", TEST_A.size(), filtered.size());
+        Assert.assertEquals("List length unchanged", TEST_A.size()-2, filtered.size());
         Assert.assertEquals("Order correct A", TEST_A.get(0), filtered.get(0));
         Assert.assertEquals("Order correct B", TEST_A.get(1), filtered.get(1));
     }
@@ -140,11 +141,11 @@ public class FilteringTest {
 
     @Test
     public void filterTest_filteringEmployer_filtersCorrectly() {
-        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterAssignee.custom("herbert"));
+        FilterParameters parameters = new FilterParameters(null, DistanceConstants.ROBIE_STREET, 100.0, 0.0, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.custom("herbert"), FilterAssignee.NONE);
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
         Assert.assertEquals("List length unchanged", 1, filtered.size());
-        Assert.assertEquals("Order correct C", TEST_A.get(2), filtered.get(0));
+        Assert.assertEquals("Order correct C", TEST_A.get(1), filtered.get(0));
     }
 }
