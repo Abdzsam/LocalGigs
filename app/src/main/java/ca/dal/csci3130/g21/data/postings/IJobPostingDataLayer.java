@@ -59,4 +59,14 @@ public interface IJobPostingDataLayer {
      * @return future of history
      */
     CompletableFuture<List<JobPostingRecord>> getUserHistory(String userId, EUserRole role);
+
+    /**
+     * Hire the given user for the given job
+     * This will remove all applications for that job
+     *
+     * @param jobId  target job
+     * @param userId target employee
+     * @return the updated job
+     */
+    CompletableFuture<Void> hireUser(String jobId, String userId);
 }
