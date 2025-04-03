@@ -6,6 +6,7 @@ import static android.view.View.VISIBLE;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -44,7 +45,11 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
     private double longitude;
     private JobApplicationDataLayer jobApplicationDataLayer;
     private JobPostingDataLayer jobPostingDataLayer;
-    private UserDataLayer userDataLayer;
+    private UserDataLayer userDataLayer
+            ;
+    private RecyclerView applicationsView;
+    private TextView applicationsLabel;
+
 
     private String formatDate(long timestamp) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
@@ -67,6 +72,10 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         UserDataLayer userDataLayer = new UserDataLayer();
         jobApplicationDataLayer = new JobApplicationDataLayer();
         jobPostingDataLayer = new JobPostingDataLayer();
+
+        applicationsView = findViewById(R.id.applications_recyclerview);
+        applicationsLabel = findViewById(R.id.label_applications);
+
 
 
         FirebaseAuth auth = FirebaseAuth.getInstance();
@@ -141,11 +150,10 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
     }
 
     private void setupOwnerUI(boolean ownedByUser)
+
     {
         Button finishButton = findViewById(R.id.finish_job_button);
 
-        RecyclerView applicationsView = findViewById(R.id.applications_recyclerview);
-        TextView applicationsLabel = findViewById(R.id.label_applications);
 
         if (!ownedByUser){
             finishButton.setVisibility(INVISIBLE);
@@ -167,12 +175,26 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
                         applicationsLabel.setVisibility(applications.isEmpty() ? GONE : VISIBLE);
                         var appArray = applications.values().toArray(new JobApplicationDataModel[0]);
                         runOnUiThread(() -> {
-                           applicationsView.setAdapter(new ApplicationsAdapter(appArray));
+                            ApplicationsAdapter adapter = new ApplicationsAdapter(appArray);
+                            adapter.setHireUserAction(this::onHire);
+                            applicationsView.setAdapter(adapter);
                         });
                     });
         }
 
 
+    }
+
+    private void onHire(String userId) {
+        jobPostingDataLayer.hireUser(postId, userId)
+                .thenAccept((e) -> {
+                    applicationsView.setVisibility(GONE);
+                    applicationsLabel.setVisibility(GONE);
+                })
+                .exceptionally(err -> {
+                    Log.e("HIRE", "Hiring failed", err);
+                    return null;
+                });
     }
 
     private void setApplyButton(boolean applied, UserDataModel user){

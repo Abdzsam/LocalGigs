@@ -8,6 +8,8 @@ import android.widget.Button;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.function.Consumer;
+
 import ca.dal.csci3130.g21.R;
 import ca.dal.csci3130.g21.data.applications.JobApplicationDataModel;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
@@ -17,6 +19,9 @@ import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 public class ApplicationsAdapter extends RecyclerView.Adapter<ApplicationsAdapter.ViewHolder> {
     private JobApplicationDataModel[] applications;
     private IUserDataLayer userDataLayer = new UserDataLayer();
+
+    private Consumer<String> hireUserAction = null;
+
     public static class ViewHolder extends RecyclerView.ViewHolder {
         private ProfileCardView cardView;
         private Button button;
@@ -56,6 +61,11 @@ public class ApplicationsAdapter extends RecyclerView.Adapter<ApplicationsAdapte
                    holder.getCardView().setUserName(user.name());
                    holder.getCardView().setRating(user.calculateReview());
                    holder.getCardView().setLoading(false);
+                   holder.getButton().setOnClickListener((view) -> {
+                       if (hireUserAction != null) {
+                           hireUserAction.accept(user.userId());
+                       }
+                   });
                 });
     }
 
@@ -64,5 +74,11 @@ public class ApplicationsAdapter extends RecyclerView.Adapter<ApplicationsAdapte
         return applications.length;
     }
 
-
+    /**
+     * Sets a function to be run when the user presses the "Hire" button on an application
+     * @param hireUserAction
+     */
+    public void setHireUserAction(Consumer<String> hireUserAction) {
+        this.hireUserAction = hireUserAction;
+    }
 }
