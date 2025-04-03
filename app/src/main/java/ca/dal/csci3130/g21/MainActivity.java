@@ -304,5 +304,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
         profile.setUserName(user.name());
         profile.setRating(user.calculateReview());
+        profile.setId(user.userId());
     }
 }

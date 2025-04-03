@@ -31,6 +31,7 @@ public class ProfileCardView extends LinearLayout implements View.OnClickListene
     private ImageView imageProfile;
     private TextView textName;
     private RatingBar ratingBar;
+    private String userId;
 
     //Constructor for programmatic instantiation.
     public ProfileCardView(Context context) {
@@ -75,10 +76,12 @@ public class ProfileCardView extends LinearLayout implements View.OnClickListene
         ratingBar.setRating(rating);
     }
 
+    public void setId(String id) { userId = id; }
+
     @Override
     public void onClick(View v) {
         Intent intent = new Intent(v.getContext(), ProfileActivity.class);
-        intent.putExtra("userId", "i4i2OOrBjBfU6K6pWkcs0PS7Nis2");
+        intent.putExtra("userId", userId);
         getContext().startActivity(intent);
     }
 }
