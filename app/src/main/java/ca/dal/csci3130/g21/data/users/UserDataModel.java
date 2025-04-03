@@ -11,7 +11,8 @@ public record UserDataModel(
         String name,
         EUserRole role,
         double ratingTotal,
-        long ratingCount
+        long ratingCount,
+        int moneyPool
 ) {
     public float calculateReview() {
         return ((float) ratingTotal/ratingCount);
