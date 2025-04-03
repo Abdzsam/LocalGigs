@@ -1,5 +1,6 @@
 package ca.dal.csci3130.g21;
 
+import static android.view.View.GONE;
 import static android.view.View.INVISIBLE;
 import static android.view.View.VISIBLE;
 
@@ -156,17 +157,18 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
             // setup list of applications
 
-            applicationsLabel.setVisibility(VISIBLE);
+
             var applicationsDataLayer = new JobApplicationDataLayer();
 
             applicationsView.setLayoutManager(new LinearLayoutManager(this));
 
             applicationsDataLayer.getApplicationsForJob(postId)
                     .thenAccept(applications -> {
-                       var appArray = applications.values().toArray(new JobApplicationDataModel[0]);
-                       runOnUiThread(() -> {
+                        applicationsLabel.setVisibility(applications.isEmpty() ? GONE : VISIBLE);
+                        var appArray = applications.values().toArray(new JobApplicationDataModel[0]);
+                        runOnUiThread(() -> {
                            applicationsView.setAdapter(new ApplicationsAdapter(appArray));
-                       });
+                        });
                     });
         }
 
