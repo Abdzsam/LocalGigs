@@ -20,11 +20,14 @@ public class JobPostingRepository {
                 "Software Engineer",
                 "Tech Company",
                 "San Francisco, CA",
-                0, 0,
+                0,
+                0,
                 new String[] {"thing", "thing2"},
                 10.0,
                 System.currentTimeMillis(),
-                System.currentTimeMillis()
+                System.currentTimeMillis(),
+                false,
+                null
         );
     }
 }
