@@ -214,11 +214,19 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         MenuItem loginItem = menu.findItem(R.id.action_login);
 
         MenuItem prefsItem = menu.findItem(R.id.action_settings);
+        MenuItem withdrawItem = menu.findItem(R.id.withdraw_button);
         MenuItem rating = menu.findItem(R.id.rating);
         MenuItem search = menu.findItem(R.id.action_search);
 
         prefsItem.setOnMenuItemClickListener(i -> {
             var intent = new Intent(this, PreferencesActivity.class);
+            startActivity(intent);
+            return true;
+        });
+
+        withdrawItem.setOnMenuItemClickListener(i -> {
+            var intent = new Intent(this, WithdrawActivity.class);
+            intent.putExtra("userId", user.userId());
             startActivity(intent);
             return true;
         });

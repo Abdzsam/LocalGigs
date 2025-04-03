@@ -100,7 +100,7 @@ public class RegisterActivity extends AppCompatActivity {
 
     // Store user information in Firebase Database
     private void saveUserToFirestoreDatabase(String userId, String name, String email, String role) {
-        UserDataModel user = new UserDataModel(userId, name, email, EUserRole.fromString(role), 0, 0);
+        UserDataModel user = new UserDataModel(userId, name, email, EUserRole.fromString(role), 0, 0, 0);
         userDataLayer.createUser(user);
         finish();
     }
