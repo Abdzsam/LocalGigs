@@ -8,6 +8,8 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -25,6 +27,7 @@ import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
+import ca.dal.csci3130.g21.ui.applications.ApplicationsAdapter;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 import java.text.SimpleDateFormat;
@@ -139,6 +142,8 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
     {
         Button finishButton = findViewById(R.id.finish_job_button);
 
+        RecyclerView applicationsView = findViewById(R.id.applications_recyclerview);
+
         if (!ownedByUser){
             finishButton.setVisibility(INVISIBLE);
         } else {
@@ -148,6 +153,19 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
             });
 
             // setup list of applications
+
+            var applicationsDataLayer = new JobApplicationDataLayer();
+
+
+            applicationsView.setLayoutManager(new LinearLayoutManager(this));
+
+            applicationsDataLayer.getApplicationsForJob(postId)
+                    .thenAccept(applications -> {
+                       var appArray = applications.values().toArray(new JobApplicationDataModel[0]);
+                       runOnUiThread(() -> {
+                           applicationsView.setAdapter(new ApplicationsAdapter(appArray));
+                       });
+                    });
         }
 
 

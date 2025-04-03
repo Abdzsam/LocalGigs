@@ -15,7 +15,6 @@ import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 public class FilterImpl {
 
     private FilterImpl() {
-
     }
 
     public static List<JobPostingRecord> filterIterable(Collection<JobPostingRecord> data, FilterParameters parameters) {

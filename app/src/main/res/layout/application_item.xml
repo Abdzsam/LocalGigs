@@ -9,6 +9,7 @@
     android:orientation="horizontal">
 
     <ca.dal.csci3130.g21.ui.profilecard.ProfileCardView
+        android:id="@+id/profile_card"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
@@ -17,6 +18,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
+        android:id="@+id/hire_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"
