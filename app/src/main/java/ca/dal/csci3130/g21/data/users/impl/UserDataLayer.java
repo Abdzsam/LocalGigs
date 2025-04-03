@@ -77,7 +77,7 @@ public class UserDataLayer implements IUserDataLayer {
     public void createUser(@NotNull UserDataModel data) {
         Map<String, Object> user = new HashMap<>();
         user.put(USER_ID_FIELD, data.userId());
-        user.put(EMAIL_FIELD, data.email());
+        user.put(EMAIL_FIELD, data.name());
         user.put(NAME_FIELD, data.email());
         user.put(ROLE_FIELD, data.role());
         user.put(UserConstants.RATING_TOTAL, data.ratingTotal());
