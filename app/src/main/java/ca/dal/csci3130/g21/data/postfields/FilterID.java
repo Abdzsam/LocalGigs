@@ -7,8 +7,20 @@ public class FilterID {
     boolean none;
     String ID;
 
+    /**
+     * Any user
+     */
    public static final FilterID ANY = new FilterID(true, false, null);
+    /**
+     * No user
+     */
    public static final FilterID NONE = new FilterID(false, true, null);
+
+    /**
+     * Custom user
+     * @param id of user
+     * @return FilterID specifying user
+     */
    public static FilterID custom(String id) {
        return new FilterID(false, false, id);
    }
@@ -19,14 +31,26 @@ public class FilterID {
        this.ID = ID;
    }
 
+    /**
+     * Is any user
+     * @return any
+     */
    public boolean isAny(){
        return any;
    }
 
+    /**
+     * Is no user
+     * @return none
+     */
    public boolean isNone(){
        return none;
    }
 
+    /**
+     * Is a specific user
+     * @return userId
+     */
    public String getID(){
        return ID;
    }
