@@ -1,15 +1,22 @@
 package ca.dal.csci3130.g21.ui.profilecard;
 
+
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RatingBar;
 import android.widget.TextView;
 
+import androidx.constraintlayout.widget.ConstraintSet;
+
+import ca.dal.csci3130.g21.ProfileActivity;
 import ca.dal.csci3130.g21.R;
 
 /**
@@ -18,7 +25,7 @@ import ca.dal.csci3130.g21.R;
  * Date: March 13 2025
  */
 
-public class ProfileCardView extends LinearLayout {
+public class ProfileCardView extends LinearLayout implements View.OnClickListener {
 
     // UI components
     private ImageView imageProfile;
@@ -45,7 +52,8 @@ public class ProfileCardView extends LinearLayout {
 
     // Initializes the view by inflating the layout and binding UI components.
     private void init(Context context) {
-        LayoutInflater.from(context).inflate(R.layout.profile_card, this, true);
+        var val = LayoutInflater.from(context).inflate(R.layout.profile_card, this, true);
+        val.setOnClickListener(this);
         imageProfile = findViewById(R.id.image_profile);
         textName = findViewById(R.id.text_name);
         ratingBar = findViewById(R.id.rating_bar);
@@ -65,5 +73,12 @@ public class ProfileCardView extends LinearLayout {
     //Sets the rating on the rating bar.
     public void setRating(float rating) {
         ratingBar.setRating(rating);
+    }
+
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(v.getContext(), ProfileActivity.class);
+        intent.putExtra("userId", "i4i2OOrBjBfU6K6pWkcs0PS7Nis2");
+        getContext().startActivity(intent);
     }
 }
