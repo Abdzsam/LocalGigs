@@ -11,6 +11,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.GeoPoint;
+
+import java.util.Collections;
 
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
@@ -18,7 +21,6 @@ import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 
 public class RegisterActivity extends AppCompatActivity {
-    private EditText name;
     private EditText email;
     private EditText password;
 
@@ -33,7 +35,6 @@ public class RegisterActivity extends AppCompatActivity {
         setContentView(R.layout.activity_register);
 
         // Initialize UI components
-        name = findViewById(R.id.name);
         email = findViewById(R.id.email);
         password = findViewById(R.id.password);
         Button registerBtn = findViewById(R.id.registerBtn);
@@ -56,12 +57,11 @@ public class RegisterActivity extends AppCompatActivity {
 
     // Method to handle user registration
     private boolean registerUser() {
-        String personStr = name.getText().toString().trim();
         String emailStr = email.getText().toString().trim();
         String passwordStr = password.getText().toString().trim();
 
         // Ensure fields are not empty
-        if (personStr.isEmpty() || emailStr.isEmpty() || passwordStr.isEmpty()) {
+        if (emailStr.isEmpty() || passwordStr.isEmpty()) {
             Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
             return false;
         }
@@ -88,7 +88,7 @@ public class RegisterActivity extends AppCompatActivity {
                     if (task.isSuccessful()) {
                         FirebaseUser user = mAuth.getCurrentUser();
                         if (user != null) {
-                            saveUserToFirestoreDatabase(user.getUid(), personStr, emailStr, userRole);
+                            saveUserToFirestoreDatabase(user.getUid(), emailStr, userRole);
                         }
                         Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show();
                     } else {
@@ -99,8 +99,8 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     // Store user information in Firebase Database
-    private void saveUserToFirestoreDatabase(String userId, String name, String email, String role) {
-        UserDataModel user = new UserDataModel(userId, name, email, EUserRole.fromString(role), 0, 0, 0);
+    private void saveUserToFirestoreDatabase(String userId, String email, String role) {
+        UserDataModel user = new UserDataModel(userId, email, email, EUserRole.fromString(role),0, 0, Collections.emptyList(), new GeoPoint(0.0, 0.0), 12, "",0);
         userDataLayer.createUser(user);
         finish();
     }

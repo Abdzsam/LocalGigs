@@ -31,8 +31,8 @@ public record JobPostingModel(String jobName,
             var name = in.readString();
             var employerId = in.readString();
             var jobDescription = in.readString();
-            var longitude = in.readDouble();
             var latitude = in.readDouble();
+            var longitude = in.readDouble();
             var tagsLen = in.readInt();
             String[] tags = new String[tagsLen];
             in.readStringArray(tags);
@@ -101,6 +101,6 @@ public record JobPostingModel(String jobName,
 
     @Override
     public int hashCode() {
-        return Objects.hash(jobName, employerId, jobDescription, longitude, latitude, Arrays.hashCode(tags), pay, dateOfPosting, deadline, complete, assigneeId);
+        return Objects.hash(jobName, employerId, jobDescription, latitude, longitude, Arrays.hashCode(tags), pay, dateOfPosting, deadline, complete, assigneeId);
     }
 }

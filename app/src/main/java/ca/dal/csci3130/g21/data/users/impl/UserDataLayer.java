@@ -5,12 +5,14 @@ import android.util.Log;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.GeoPoint;
 import com.google.firebase.firestore.Transaction;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -44,6 +46,11 @@ public class UserDataLayer implements IUserDataLayer {
                             Map<String, Object> post = documentSnapshot.getData();
 
                             UserDataModel p;
+                            List<String> preferredJobTypes = (List<String>) post.get("preferredJobTypes");
+                            GeoPoint location = (GeoPoint) post.get("location");
+                            Long radiusLong = (Long) post.get("radius");
+                            long radius = (radiusLong != null) ? radiusLong : 0;
+                            String fcmToken = (String) post.get("fcmToken");
 
                             if (post.get(UserConstants.RATING_TOTAL) instanceof Long) {
                                 double rating = (long) post.get(UserConstants.RATING_TOTAL);
@@ -55,6 +62,10 @@ public class UserDataLayer implements IUserDataLayer {
                                         EUserRole.fromString(post.get(ROLE_FIELD).toString()),
                                         rating,
                                         (long) post.get(UserConstants.RATING_COUNT),
+                                        preferredJobTypes,
+                                        location,
+                                        radius,
+                                        fcmToken,
                                         (long) post.get(MONEY_FIELD));
                             }
                             else {
@@ -65,6 +76,10 @@ public class UserDataLayer implements IUserDataLayer {
                                         EUserRole.fromString(post.get(ROLE_FIELD).toString()),
                                         (double) post.get(UserConstants.RATING_TOTAL),
                                         (long) post.get(UserConstants.RATING_COUNT),
+                                        preferredJobTypes,
+                                        location,
+                                        radius,
+                                        fcmToken,
                                         (long) post.get(MONEY_FIELD));
                             }
 
@@ -85,6 +100,10 @@ public class UserDataLayer implements IUserDataLayer {
         user.put(ROLE_FIELD, data.role());
         user.put(UserConstants.RATING_TOTAL, data.ratingTotal());
         user.put(UserConstants.RATING_COUNT, data.ratingCount());
+        user.put("preferredJobTypes", data.preferredJobTypes());
+        user.put("location", data.location());
+        user.put("radius", data.radius());
+        user.put("fcmToken", data.fcmToken());
 
         db.collection(USER)
                 .document(data.userId())

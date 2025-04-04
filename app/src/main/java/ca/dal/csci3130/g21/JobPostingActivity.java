@@ -9,6 +9,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.Volley;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -22,12 +24,12 @@ import java.util.Calendar;
 import java.util.Locale;
 import java.util.Objects;
 
+import ca.dal.csci3130.g21.data.notifications.NotificationDataLayer;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
-import ca.dal.csci3130.g21.data.users.IUserDataLayer;
-import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
+
 
 
 public class JobPostingActivity extends AppCompatActivity implements OnMapReadyCallback, GoogleMap.OnCameraIdleListener {
@@ -45,6 +47,10 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     private EditText textSelectDate;
     private TagInputView tagsEditor;
     private long selectedDeadline = 0;
+
+    private RequestQueue requestQueue;
+
+    private NotificationDataLayer notificationDataLayer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,6 +71,9 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         tagsEditor = findViewById(R.id.job_tags_posting);
 
         findViewById(R.id.job_post_button).setOnClickListener(v -> createJobPosting());
+
+        requestQueue = Volley.newRequestQueue(this);
+        notificationDataLayer = new NotificationDataLayer(requestQueue, this);
     }
 
     private void showDatePicker(){
@@ -120,6 +129,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
                 .thenAccept(result -> {
                     Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
 
+                    notificationDataLayer.checkMatchingUsersAndNotify(result,newJobPosting);
                     //Redirect back to JobPostingDisplayActivity or other activity
                     finish();
                 })
@@ -162,4 +172,5 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         selectedLocation =defaultLocation;
       updateLocationText();
     }
+
 }

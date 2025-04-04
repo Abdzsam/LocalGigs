@@ -16,6 +16,14 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.List;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
 import ca.dal.csci3130.g21.data.preferences.IPreferenceDatalayer;
 import ca.dal.csci3130.g21.data.preferences.UserPreferences;
 import ca.dal.csci3130.g21.data.preferences.impl.AndroidSharedPrefsDataLayer;
@@ -71,7 +79,6 @@ public class PreferencesActivity extends AppCompatActivity {
                 var newPrefs = new UserPreferences(seekBar.getProgress());
                 preferences.update(newPrefs);
                 updateText(newPrefs.maxJobDistanceKm());
-                updateFirestoreRadius(seekBar.getProgress());
             }
         });
 
