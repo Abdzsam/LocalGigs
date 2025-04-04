@@ -84,6 +84,8 @@ dependencies {
     implementation (libs.play.services.location.v2110);
     implementation (libs.android.maps.utils)
     implementation(libs.volley);
+    implementation(libs.androidx.legacy.support.v4)
+    implementation(libs.androidx.recyclerview);
 
 
     testImplementation(libs.junit)

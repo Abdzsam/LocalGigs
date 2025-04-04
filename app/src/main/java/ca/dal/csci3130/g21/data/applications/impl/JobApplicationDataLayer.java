@@ -69,8 +69,36 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
 
         return future;
     }
+    public CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsOfEmployee(String userId) {
+        var future = new CompletableFuture<Map<String, JobApplicationDataModel>>();
 
-    @Override
+        db.collection("applications")
+                .whereEqualTo("employeeId", userId)
+                .get()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        Map<String, JobApplicationDataModel> applications = new HashMap<>();
+
+                        for (QueryDocumentSnapshot document: task.getResult()){
+                            Map<String, Object> map = document.getData();
+
+                            String appId = document.getId();
+
+                            var app = JobApplicationDataModel.createApplicationFromHash(map);
+
+                            applications.put(appId, app);
+                        }
+
+                        future.complete(applications);
+                    }
+                    else {
+                        future.completeExceptionally(task.getException());
+                    }
+                });
+
+        return future;
+    }
+
     public CompletableFuture<Boolean> hasUserApplied(String userId, String postId) {
         var future = new CompletableFuture<Boolean>();
 
@@ -93,9 +121,8 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
                 });
 
         return future;
+
     }
-
-
 
 
 }
