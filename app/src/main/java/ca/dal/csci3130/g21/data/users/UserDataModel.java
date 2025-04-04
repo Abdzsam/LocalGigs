@@ -18,11 +18,11 @@ public record UserDataModel(
         EUserRole role,
         double ratingTotal,
         long ratingCount,
-
         List<String> preferredJobTypes,
         GeoPoint location,
         long radius,
-        String fcmToken
+        String fcmToken,
+        long moneyPool
 ) {
     public float calculateReview() {
         return ((float) ratingTotal/ratingCount);
@@ -50,8 +50,12 @@ public record UserDataModel(
         GeoPoint location = (GeoPoint) data.get("location");
         long radius = ((Number) data.get("radius")).longValue();
         String fcmToken = (String) data.get("fcmToken");
+        long moneyPool = ((Number) data.get("moneyPool")).longValue();
 
-        return new UserDataModel(userId, email, name, role, ratingTotal, ratingCount, preferredJobTypes, location, radius, fcmToken);
+        return new UserDataModel(userId, email, name, role, ratingTotal, ratingCount, preferredJobTypes, location, radius, fcmToken, moneyPool);
     }
 
+    public double calculateWithdraw(){
+        return ((double) moneyPool/100);
+    }
 }

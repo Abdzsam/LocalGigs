@@ -11,6 +11,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.RatingBar;
 import android.widget.TextView;
 
@@ -32,6 +33,10 @@ public class ProfileCardView extends LinearLayout implements View.OnClickListene
     private TextView textName;
     private RatingBar ratingBar;
     private String userId;
+
+    private LinearLayout contentLayout;
+
+    private ProgressBar loadingBar;
 
     //Constructor for programmatic instantiation.
     public ProfileCardView(Context context) {
@@ -58,6 +63,19 @@ public class ProfileCardView extends LinearLayout implements View.OnClickListene
         imageProfile = findViewById(R.id.image_profile);
         textName = findViewById(R.id.text_name);
         ratingBar = findViewById(R.id.rating_bar);
+
+        loadingBar = findViewById(R.id.card_spinner);
+        contentLayout = findViewById(R.id.card_layout);
+
+        setLoading(false);
+    }
+
+    /**
+     * Replaces the card view with a loading spinner to indicate stuff is loading
+     */
+    public void setLoading(boolean loading) {
+        loadingBar.setVisibility(loading ? VISIBLE : GONE);
+        contentLayout.setVisibility(loading ? INVISIBLE : VISIBLE);
     }
 
     //Sets the profile image for the card.

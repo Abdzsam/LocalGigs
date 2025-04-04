@@ -1,7 +1,5 @@
 package ca.dal.csci3130.g21.data.postings.impl;
 
-import android.util.Pair;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -189,6 +187,40 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
 
 
         return future;
+    }
+
+    @Override
+    public CompletableFuture<Void> hireUser(String jobId, String userId) {
+        var updateFuture = new CompletableFuture<>();
+        var deleteFuture = new CompletableFuture<>();
+
+        var ref = db.collection(POSTS_COLLECTION).document(jobId);
+
+        // assign user
+        db.runTransaction(transaction ->  {
+            transaction.update(ref, "assigneeId", userId);
+            return null;
+        }).addOnSuccessListener((a) -> {
+            updateFuture.complete(null);
+        }).addOnFailureListener(updateFuture::completeExceptionally);
+
+        // delete stuff
+        db.collection("applications")
+                .whereEqualTo("jobId", jobId)
+                .get()
+                .addOnSuccessListener(query -> {
+                    var batch = db.batch();
+                    for (var document : query.getDocuments()) {
+                        batch.delete(document.getReference());
+                    }
+
+                    batch.commit()
+                            .addOnSuccessListener(unused -> deleteFuture.complete(null))
+                            .addOnFailureListener(deleteFuture::completeExceptionally);
+                })
+                .addOnFailureListener(deleteFuture::completeExceptionally);
+
+        return CompletableFuture.allOf(updateFuture, deleteFuture);
     }
 
     private static List<JobPostingRecord> map2records(Map<String, JobPostingModel> input) {

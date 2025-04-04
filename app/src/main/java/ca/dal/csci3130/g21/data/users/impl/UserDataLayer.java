@@ -28,6 +28,7 @@ public class UserDataLayer implements IUserDataLayer {
     public static final String EMAIL_FIELD = "email";
     public static final String NAME_FIELD = "name";
     public static final String ROLE_FIELD = "role";
+    public static final String MONEY_FIELD = "moneyPool";
     FirebaseFirestore db;
 
     public UserDataLayer(){
@@ -64,7 +65,8 @@ public class UserDataLayer implements IUserDataLayer {
                                         preferredJobTypes,
                                         location,
                                         radius,
-                                        fcmToken);
+                                        fcmToken,
+                                        (long) post.get(MONEY_FIELD));
                             }
                             else {
                                 p = new UserDataModel(
@@ -77,7 +79,8 @@ public class UserDataLayer implements IUserDataLayer {
                                         preferredJobTypes,
                                         location,
                                         radius,
-                                        fcmToken);
+                                        fcmToken,
+                                        (long) post.get(MONEY_FIELD));
                             }
 
                             future.complete(p);

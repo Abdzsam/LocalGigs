@@ -17,6 +17,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.QuickCash"
         tools:targetApi="31">
+        <activity android:name=".WithdrawActivity"
+            android:exported="false"/>
         <activity
             android:name=".SearchResultsActivity"
             android:exported="false" />
