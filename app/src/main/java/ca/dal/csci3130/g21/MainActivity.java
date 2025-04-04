@@ -111,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
         }
         mFusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null).addOnSuccessListener(location -> {
             if (location == null) {
-                Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, "please grant permission for location", Toast.LENGTH_LONG).show();
             }
         });
     }
