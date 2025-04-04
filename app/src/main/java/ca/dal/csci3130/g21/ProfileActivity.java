@@ -39,6 +39,7 @@ public class ProfileActivity extends AppCompatActivity {
         ProfileCardView profileCard = findViewById(R.id.profile_card);
         profileCard.setUserName(user.name());
         profileCard.setRating(user.calculateReview());
+        profileCard.setId(user.userId());
     }
 
     private void setTabs(){

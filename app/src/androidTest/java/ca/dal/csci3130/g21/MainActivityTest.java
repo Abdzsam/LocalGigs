@@ -110,4 +110,13 @@ public class MainActivityTest {
         UiObject title = device.findObject(new UiSelector().text("Sorting"));
         assertTrue(title.exists());
     }
+
+    @Test
+    public void checkIfMoved2Withdraw() throws UiObjectNotFoundException {
+        openActionBarOverflowOrOptionsMenu(getInstrumentation().getTargetContext());
+        UiObject preferences = device.findObject(new UiSelector().text("Withdraw"));
+        preferences.click();
+        UiObject button = device.findObject(new UiSelector().text("WITHDRAW"));
+        assertTrue(button.exists());
+    }
 }

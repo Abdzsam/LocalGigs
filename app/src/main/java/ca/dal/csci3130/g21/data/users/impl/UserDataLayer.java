@@ -26,6 +26,7 @@ public class UserDataLayer implements IUserDataLayer {
     public static final String EMAIL_FIELD = "email";
     public static final String NAME_FIELD = "name";
     public static final String ROLE_FIELD = "role";
+    public static final String MONEY_FIELD = "moneyPool";
     FirebaseFirestore db;
 
     public UserDataLayer(){
@@ -53,7 +54,8 @@ public class UserDataLayer implements IUserDataLayer {
                                         post.get(NAME_FIELD).toString(),
                                         EUserRole.fromString(post.get(ROLE_FIELD).toString()),
                                         rating,
-                                        (long) post.get(UserConstants.RATING_COUNT));
+                                        (long) post.get(UserConstants.RATING_COUNT),
+                                        (long) post.get(MONEY_FIELD));
                             }
                             else {
                                 p = new UserDataModel(
@@ -62,7 +64,8 @@ public class UserDataLayer implements IUserDataLayer {
                                         post.get(NAME_FIELD).toString(),
                                         EUserRole.fromString(post.get(ROLE_FIELD).toString()),
                                         (double) post.get(UserConstants.RATING_TOTAL),
-                                        (long) post.get(UserConstants.RATING_COUNT));
+                                        (long) post.get(UserConstants.RATING_COUNT),
+                                        (long) post.get(MONEY_FIELD));
                             }
 
                             future.complete(p);
