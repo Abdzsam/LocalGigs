@@ -28,12 +28,6 @@ public record UserDataModel(
         return (float) ratingTotal/ratingCount;
     }
 
-    // Getters
-    public List<String> preferredJobTypes() { return preferredJobTypes; }
-    public GeoPoint location() { return location; }
-    public long radius() { return radius; }
-    public String getFcmToken() { return fcmToken; }
-
     public static UserDataModel fromSnapshot(DocumentSnapshot snapshot) {
         Map<String, Object> data = snapshot.getData();
         if(data == null) return null;

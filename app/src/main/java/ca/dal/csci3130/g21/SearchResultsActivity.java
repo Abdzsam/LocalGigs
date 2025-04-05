@@ -34,7 +34,7 @@ public class SearchResultsActivity extends AppCompatActivity {
 
         var params = getIntent().getParcelableExtra("FILTER", FilterParameters.class);
         if (params == null) {
-            throw new RuntimeException("Didn't start SearchResultsActivity with a filter!");
+            throw new IllegalArgumentException("Didn't start SearchResultsActivity with a filter!");
         }
 
 
