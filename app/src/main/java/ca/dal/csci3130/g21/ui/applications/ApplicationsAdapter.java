@@ -61,6 +61,7 @@ public class ApplicationsAdapter extends RecyclerView.Adapter<ApplicationsAdapte
                    holder.getCardView().setUserName(user.name());
                    holder.getCardView().setRating(user.calculateReview());
                    holder.getCardView().setLoading(false);
+                   holder.getCardView().setId(user.userId());
                    holder.getButton().setOnClickListener((view) -> {
                        if (hireUserAction != null) {
                            hireUserAction.accept(user.userId());
