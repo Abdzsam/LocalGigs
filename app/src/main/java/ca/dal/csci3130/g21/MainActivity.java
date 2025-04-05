@@ -1,5 +1,7 @@
 package ca.dal.csci3130.g21;
 
+import static android.view.View.GONE;
+
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -38,6 +40,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -49,12 +52,17 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
+import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
+import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.data.postfields.ECompleted;
+import ca.dal.csci3130.g21.data.postfields.FilterID;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
+import ca.dal.csci3130.g21.ui.postinglist.PostingListFragment;
 import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 import kotlin.Triple;
 
@@ -121,12 +129,13 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_gallery, R.id.nav_slideshow)
+                R.id.nav_home, R.id.nav_gallery)
                 .setOpenableLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+
 
         // Listen for authentication state changes
         authStateListener = firebaseAuth -> invalidateOptionsMenu();
@@ -340,5 +349,29 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         profile.setUserName(user.name());
         profile.setRating(user.calculateReview());
         profile.setId(user.userId());
+
+        if (user.role() == EUserRole.EMPLOYER) {
+            ((DrawerLayout) mAppBarConfiguration.getOpenableLayout())
+                    .findViewById(R.id.nav_gallery)
+                    .setVisibility(GONE);
+
+            ((PostingListFragment) getForegroundFragment())
+                    .setFilterParameters(new FilterParameters(
+                            null,
+                            null,
+                            0,
+                            0,
+                            null,
+                            EFilterSorting.AGE,
+                            ECompleted.NOTCOMPLETED,
+                            FilterID.custom(user.userId()),
+                            FilterID.ANY
+                    ));
+        }
+    }
+
+    private Fragment getForegroundFragment(){
+        Fragment navHostFragment = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
+        return navHostFragment == null ? null : navHostFragment.getChildFragmentManager().getFragments().get(0);
     }
 }

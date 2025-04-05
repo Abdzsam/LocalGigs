@@ -16,10 +16,4 @@
         android:name="ca.dal.csci3130.g21.ApplicationsFragment"
         android:label="@string/menu_gallery"
         tools:layout="@layout/employee_applications_ui" />
-
-    <fragment
-        android:id="@+id/nav_slideshow"
-        android:name="ca.dal.csci3130.g21.ui.slideshow.SlideshowFragment"
-        android:label="@string/menu_slideshow"
-        tools:layout="@layout/fragment_slideshow" />
 </navigation>

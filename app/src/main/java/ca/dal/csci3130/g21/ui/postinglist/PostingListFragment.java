@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 import ca.dal.csci3130.g21.JobViewingActivity;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
@@ -26,6 +27,7 @@ public class PostingListFragment extends Fragment {
 
     private FragmentPostingsBinding binding;
     private PostingAdapter adapter;
+    private JobPostingDataLayer layer;
 
     /**
      * Creates a PostingListFragment with the given filtering parameters
@@ -41,7 +43,6 @@ public class PostingListFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        JobPostingDataLayer layer;
         layer = new JobPostingDataLayer();
 
         binding = FragmentPostingsBinding.inflate(inflater, container, false);
@@ -52,8 +53,33 @@ public class PostingListFragment extends Fragment {
             params2 = getArguments().getParcelable("FILTER", FilterParameters.class);
         }
 
-        final FilterParameters params = params2;
+        setFilterParameters(params2);
 
+        return root;
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+
+    @Override
+    public void onResume(){
+        super.onResume();
+
+        var layer = new JobPostingDataLayer();
+        layer.filterPosts(FilterParameters.DEFAULT)
+                .thenAccept(result -> {
+                    adapter.setPosts(result.toArray(JobPostingRecord[]::new));
+                });
+    }
+
+    /**
+     * Set the filter parameters for visible jobs
+     * @param params
+     */
+    public void setFilterParameters(final FilterParameters params) {
         binding.refreshView.setOnRefreshListener(() -> layer.filterPosts(params)
                 .thenAccept(result -> {
                     adapter.setPosts(result.toArray(JobPostingRecord[]::new));
@@ -78,13 +104,5 @@ public class PostingListFragment extends Fragment {
                     Log.e("POSTING_FRAGMENT", "Couldn't load posts", ex);
                     return null;
                 });
-
-        return root;
-    }
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        binding = null;
     }
 }
