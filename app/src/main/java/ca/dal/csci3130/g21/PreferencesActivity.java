@@ -79,6 +79,7 @@ public class PreferencesActivity extends AppCompatActivity {
                 var newPrefs = new UserPreferences(seekBar.getProgress());
                 preferences.update(newPrefs);
                 updateText(newPrefs.maxJobDistanceKm());
+                updateFirestoreRadius(newPrefs.maxJobDistanceKm());
             }
         });
 
