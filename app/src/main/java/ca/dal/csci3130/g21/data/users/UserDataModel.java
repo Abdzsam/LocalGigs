@@ -25,7 +25,7 @@ public record UserDataModel(
         long moneyPool
 ) {
     public float calculateReview() {
-        return ((float) ratingTotal/ratingCount);
+        return (float) ratingTotal/ratingCount;
     }
 
     // Getters
@@ -57,6 +57,6 @@ public record UserDataModel(
     }
 
     public double calculateWithdraw(){
-        return ((double) moneyPool/100);
+        return (double) moneyPool/100;
     }
 }

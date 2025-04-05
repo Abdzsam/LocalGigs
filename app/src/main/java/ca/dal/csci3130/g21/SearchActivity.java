@@ -124,7 +124,7 @@ public class SearchActivity extends AppCompatActivity {
     private double getMinPay() {
         var value = paySeeker.getProgress();
 
-        return ((float) value / 100.0) * MAX_MIN_PAY;
+        return (float) value / 100.0 * MAX_MIN_PAY;
     }
 
     private void updatePayText(double pay) {

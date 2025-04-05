@@ -34,6 +34,6 @@ public class WithdrawActivity extends AppCompatActivity {
         var moneyText = (TextView) findViewById(R.id.withdraw_amount);
 
         double withdraw = this.user.calculateWithdraw();
-        moneyText.setText(MessageFormat.format("${0}", (new DecimalFormat("0.00")).format(withdraw)));
+        moneyText.setText(MessageFormat.format("${0}", new DecimalFormat("0.00").format(withdraw)));
     }
 }
