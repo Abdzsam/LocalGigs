@@ -56,13 +56,12 @@ import java.util.Objects;
 
 public class JobViewingActivity extends AppCompatActivity implements OnMapReadyCallback{
     public static final String TARGET_POST_ID = "post";
-    public String postId;
+    private String postId;
     private double latitude;
     private double longitude;
     private JobApplicationDataLayer jobApplicationDataLayer;
     private JobPostingDataLayer jobPostingDataLayer;
-    private UserDataLayer userDataLayer
-            ;
+    private UserDataLayer userDataLayer;
     private RecyclerView applicationsView;
     private TextView applicationsLabel;
     private ActivityResultLauncher<Intent> activityResultLauncher;
@@ -89,7 +88,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         postId = postInfo.id();
 
 
-        UserDataLayer userDataLayer = new UserDataLayer();
+        userDataLayer = new UserDataLayer();
         jobApplicationDataLayer = new JobApplicationDataLayer();
         jobPostingDataLayer = new JobPostingDataLayer();
 
@@ -229,7 +228,8 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         activityResultLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
                 result -> {
                     if (result.getResultCode() == RESULT_OK) {
-                        final PaymentConfirmation confirmation = result.getData().getParcelableExtra(PaymentActivity.EXTRA_RESULT_CONFIRMATION);
+                        final PaymentConfirmation confirmation = result.getData()
+                                .getParcelableExtra(PaymentActivity.EXTRA_RESULT_CONFIRMATION, PaymentConfirmation.class);
                         if (confirmation != null) {
                             try {
                                 // Get the payment details
@@ -250,7 +250,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
     private void processPayment() {
         final double paymentAmount = post.pay();
-        final PayPalPayment payPalPayment = new PayPalPayment(new BigDecimal(paymentAmount),
+        final PayPalPayment payPalPayment = new PayPalPayment(BigDecimal.valueOf(paymentAmount),
                 "CAD", "Purchase Goods", PayPalPayment.PAYMENT_INTENT_SALE);
 
         final Intent intent = new Intent(this, PaymentActivity.class);
