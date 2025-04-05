@@ -36,6 +36,9 @@ import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 
 public class NotificationDataLayer {
+    public static final String NOTIFICATION_LOG = "Notification";
+    public static final String TOKEN = "token";
+    public static final String NOTIFICATION_ERROR_LOG = "NotificationError";
     private final RequestQueue requestQueue;
     private final Context context;
     private static final String PUSH_NOTIFICATION_ENDPOINT ="https://fcm.googleapis.com/v1/projects/quick-cash-g21-1efa3/messages:send";
@@ -59,33 +62,33 @@ public class NotificationDataLayer {
                 .whereLessThanOrEqualTo("geohash", geohashPrefix + "\uf8ff")
                 .get()
                 .addOnSuccessListener(querySnapshot -> {
-                    Log.d("Notification", "Number of users in area: " + querySnapshot.size());
+                    Log.d(NOTIFICATION_LOG, "Number of users in area: " + querySnapshot.size());
                     for (DocumentSnapshot userDoc : querySnapshot) {
                         UserDataModel user = UserDataModel.fromSnapshot(userDoc);
                         if (user == null){
-                            Log.d("Notification", "User is null, skipping");
+                            Log.d(NOTIFICATION_LOG, "User is null, skipping");
                             continue;
                         }
 
                         // 2. Check tag overlap
                         List<String> userTags = user.preferredJobTypes();
                         if (userTags == null || Collections.disjoint(userTags, Arrays.asList(job.tags()))) {
-                            Log.d("Notification", "No matching tags for user " + user.userId());
+                            Log.d(NOTIFICATION_LOG, "No matching tags for user " + user.userId());
                             continue; // Skip if no tag match
                         }
 
                         // 3. Check distance
                         GeoPoint userLocation = user.location();
                         if (userLocation == null){
-                            Log.d("Notification", "No location for user " + user.userId());
+                            Log.d(NOTIFICATION_LOG, "No location for user " + user.userId());
                             continue;
                         }
 
                         double distance = FilterUtil.distanceKm(new LatLng(userLocation.getLatitude(), userLocation.getLongitude()), new LatLng(job.latitude(), job.longitude()));
-                        Log.d("Notification", "User " + user.userId() + " distance: " + distance);
+                        Log.d(NOTIFICATION_LOG, "User " + user.userId() + " distance: " + distance);
 
                         if (distance <= user.radius() && user.role() == EUserRole.EMPLOYEE) {
-                            Log.d("Notification", "Sending notification to user " + user.userId());
+                            Log.d(NOTIFICATION_LOG, "Sending notification to user " + user.userId());
                             // Retrieve the auth token then send the notification using the user's FCM token.
                             getAccessToken(new AccessTokenListener() {
                                 @Override
@@ -95,19 +98,19 @@ public class NotificationDataLayer {
                                 }
                                 @Override
                                 public void onAccessTokenError(Exception exception) {
-                                    Log.e("Notification", "Error getting auth token for user " + user.userId() + ": " + exception.getMessage());
+                                    Log.e(NOTIFICATION_LOG, "Error getting auth token for user " + user.userId() + ": " + exception.getMessage());
                                 }
                             });
                         }
                     }
                 })
-                .addOnFailureListener(e -> Log.e("Notification", "Error fetching users", e));
+                .addOnFailureListener(e -> Log.e(NOTIFICATION_LOG, "Error fetching users", e));
     }
 
     private void sendNotificationToEndpoint(String fcmToken, String authToken, JobPostingModel job, String jobID) {
         try {
             JSONObject messageJSONBody = new JSONObject();
-            messageJSONBody.put("token", fcmToken);
+            messageJSONBody.put(TOKEN, fcmToken);
 
             JSONObject notificationJSONBody = new JSONObject();
             notificationJSONBody.put("title", "New Job Alert!");
@@ -155,10 +158,10 @@ public class NotificationDataLayer {
                         Toast.makeText(context, "Notification Sent Successfully", Toast.LENGTH_SHORT).show();
                     },
                     error -> {
-                        Log.e("NotificationError", "Error Response: " + error.toString());
+                        Log.e(NOTIFICATION_ERROR_LOG, "Error Response: " + error.toString());
                         if (error.networkResponse != null) {
-                            Log.e("NotificationError", "Status Code: " + error.networkResponse.statusCode);
-                            Log.e("NotificationError", "Error Data: " + new String(error.networkResponse.data));
+                            Log.e(NOTIFICATION_ERROR_LOG, "Status Code: " + error.networkResponse.statusCode);
+                            Log.e(NOTIFICATION_ERROR_LOG, "Error Data: " + new String(error.networkResponse.data));
                         }
                         Toast.makeText(context, "Failed to Send Notification", Toast.LENGTH_SHORT).show();
                         error.printStackTrace();
@@ -193,7 +196,7 @@ public class NotificationDataLayer {
                 googleCredentials.refreshIfExpired(); // This will refresh the token if it's expired
                 String token = googleCredentials.getAccessToken().getTokenValue();
                 listener.onAccessTokenReceived(token);
-                Log.d("token","token"+token);
+                Log.d(TOKEN, TOKEN +token);
             } catch (IOException e) {
                 listener.onAccessTokenError(e);
             }
