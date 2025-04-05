@@ -66,9 +66,7 @@ public class PostingListFragment extends Fragment {
 
         var layer = new JobPostingDataLayer();
         layer.filterPosts(FilterParameters.DEFAULT)
-                .thenAccept(result -> {
-                    adapter.setPosts(result.toArray(JobPostingRecord[]::new));
-                });
+                .thenAccept(result -> adapter.setPosts(result.toArray(JobPostingRecord[]::new)));
     }
 
     /**
