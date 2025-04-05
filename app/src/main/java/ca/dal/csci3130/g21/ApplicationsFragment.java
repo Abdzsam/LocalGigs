@@ -28,12 +28,6 @@ public class ApplicationsFragment extends Fragment {
     private JobApplicationDataLayer dataLayer;
     private String userId = "";
 
-    public void JobApplicationsFragment() {
-        this.adapter=adapter;
-        this.dataLayer=dataLayer;
-    }
-
-    @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.employee_applications_ui, container, false);
