@@ -94,7 +94,7 @@ public class NotificationDataLayer {
                                 @Override
                                 public void onAccessTokenReceived(String authToken) {
                                     // Use the getter method for the FCM token (if available, adjust as needed)
-                                    sendNotificationToEndpoint(user.getFcmToken(), authToken, job, jodID);
+                                    sendNotificationToEndpoint(user.fcmToken(), authToken, job, jodID);
                                 }
                                 @Override
                                 public void onAccessTokenError(Exception exception) {

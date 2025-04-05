@@ -75,7 +75,7 @@ public class TagInputView extends FlexboxLayout {
 
         group.addView(chip, group.getChildCount() - 1);
         tags.add(value);
-        if (tagsChangedListener != null) {
+        if (tagsChangedListener != null && !suppressTagEvents) {
             tagsChangedListener.onTagsChanged(tags);
         }
     }

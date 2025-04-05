@@ -87,7 +87,7 @@ public class SearchActivity extends AppCompatActivity {
 
             @Override
             public void onStartTrackingTouch(SeekBar seekBar) {
-
+                // don't care
             }
 
             @Override
@@ -123,7 +123,7 @@ public class SearchActivity extends AppCompatActivity {
     private double getMinPay() {
         var value = paySeeker.getProgress();
 
-        return (float) value / 100.0 * MAX_MIN_PAY;
+        return value / 100.0 * MAX_MIN_PAY;
     }
 
     private void updatePayText(double pay) {
