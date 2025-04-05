@@ -1,7 +1,5 @@
 package ca.dal.csci3130.g21.data.postings;
 
-import android.app.VoiceInteractor;
-
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;

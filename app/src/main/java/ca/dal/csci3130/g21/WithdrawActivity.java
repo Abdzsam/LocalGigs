@@ -5,8 +5,6 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import org.w3c.dom.Text;
-
 import java.text.DecimalFormat;
 import java.text.MessageFormat;
 import java.util.Objects;

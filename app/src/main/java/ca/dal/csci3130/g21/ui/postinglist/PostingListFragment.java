@@ -14,12 +14,8 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-
 import ca.dal.csci3130.g21.JobViewingActivity;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
-import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
 

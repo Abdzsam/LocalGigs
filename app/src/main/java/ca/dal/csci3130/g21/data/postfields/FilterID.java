@@ -1,7 +1,5 @@
 package ca.dal.csci3130.g21.data.postfields;
 
-import java.util.logging.Filter;
-
 public class FilterID {
     boolean any;
     boolean none;
