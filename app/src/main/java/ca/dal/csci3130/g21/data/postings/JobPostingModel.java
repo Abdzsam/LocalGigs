@@ -25,7 +25,7 @@ public record JobPostingModel(String jobName,
                               )
         implements Parcelable {
 
-    public static final Creator<JobPostingModel> CREATOR = new Creator<JobPostingModel>() {
+    public static final Creator<JobPostingModel> CREATOR = new Creator<>() {
         @Override
         public JobPostingModel createFromParcel(Parcel in) {
             var name = in.readString();

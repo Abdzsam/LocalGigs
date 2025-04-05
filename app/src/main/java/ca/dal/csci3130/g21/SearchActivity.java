@@ -98,7 +98,7 @@ public class SearchActivity extends AppCompatActivity {
 
         updatePayText(getMinPay());
 
-        adapter = new ArrayAdapter<EFilterSorting>(this, R.layout.spinner_item, R.id.itemTextView, EFilterSorting.values());
+        adapter = new ArrayAdapter<>(this, R.layout.spinner_item, R.id.itemTextView, EFilterSorting.values());
         sortingSpinner.setAdapter(adapter);
 
         sortingSpinner.setSelection(adapter.getPosition(EFilterSorting.UNSPECIFIED));
