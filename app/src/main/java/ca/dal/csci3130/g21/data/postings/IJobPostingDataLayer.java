@@ -1,5 +1,7 @@
 package ca.dal.csci3130.g21.data.postings;
 
+import android.app.VoiceInteractor;
+
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -69,4 +71,10 @@ public interface IJobPostingDataLayer {
      * @return the updated job
      */
     CompletableFuture<Void> hireUser(String jobId, String userId);
+
+    /**
+     * Completes a job post
+     * @param postId target job
+     */
+    void completeJob(String postId);
 }

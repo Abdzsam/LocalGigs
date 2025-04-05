@@ -273,11 +273,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             return true;
         });
 
-        rating.setOnMenuItemClickListener(i -> {
-            RatingDialogFragment dialog = RatingDialogFragment.newInstance(user.userId(), user.name());
-            dialog.show(getSupportFragmentManager(), "RatingDialog");
-            return true;
-        });
 
         // Update menu title based on authentication state
         if (mAuth.getCurrentUser() != null) {

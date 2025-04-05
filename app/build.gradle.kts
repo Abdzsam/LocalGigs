@@ -1,3 +1,6 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 import com.android.build.api.dsl.Packaging
 
 plugins {
@@ -6,9 +9,16 @@ plugins {
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
 }
 
+var credntialsPropertiesFile = rootProject.file("gradle.properties")
+var credentialsProperties = Properties()
+credentialsProperties.load(FileInputStream(credntialsPropertiesFile))
+
 android {
     namespace = "ca.dal.csci3130.g21"
     compileSdk = 35
+    buildFeatures {
+        buildConfig = true
+    }
 
     defaultConfig {
         applicationId = "ca.dal.csci3130.g21"
@@ -18,6 +28,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "PAYPAL_CLIENT_ID", (credentialsProperties["PAYPAL_CLIENT_ID"].toString()))
     }
 
     buildTypes {
@@ -87,6 +98,8 @@ dependencies {
     implementation(libs.androidx.legacy.support.v4)
     implementation(libs.androidx.recyclerview);
 
+    implementation(libs.paypal.android.sdk)
+    implementation(libs.converter.gson)
 
     testImplementation(libs.junit)
     testImplementation(libs.core)

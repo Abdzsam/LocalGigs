@@ -16,6 +16,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.SetOptions;
 
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.filtering.impl.FilterImpl;
@@ -221,6 +222,14 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                 .addOnFailureListener(deleteFuture::completeExceptionally);
 
         return CompletableFuture.allOf(updateFuture, deleteFuture);
+    }
+
+    @Override
+    public void completeJob(String postId) {
+        Map<String, Boolean> data = new HashMap<>();
+        data.put("completed", true);
+
+        db.collection("posts").document(postId).set(data, SetOptions.merge());
     }
 
     private static List<JobPostingRecord> map2records(Map<String, JobPostingModel> input) {
