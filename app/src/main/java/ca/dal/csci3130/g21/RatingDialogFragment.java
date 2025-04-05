@@ -73,13 +73,4 @@ public class RatingDialogFragment extends DialogFragment {
     public void saveRating(String personId, float rating) {
         layer.addReview(personId, rating);
     }
-
-
-        //write this code below to call this fragment from other activities.
-//    String userId = "Enf31jJQ19hF88RihDqUkYADc4A3";  // Replace with actual user ID
-//    String userName = "test6@dal.ca";  // Replace with actual name
-//
-//    RatingDialogFragment dialog = RatingDialogFragment.newInstance(userId, userName);
-//        dialog.show(getSupportFragmentManager(), "RatingDialog");
-
 }
