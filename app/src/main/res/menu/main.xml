@@ -21,7 +21,8 @@
     <item
         android:id="@+id/action_login"
         android:title="Login"
-        app:showAsAction="always" />
+        app:showAsAction="always"
+        />
 
     <item
         android:id="@+id/action_search"
