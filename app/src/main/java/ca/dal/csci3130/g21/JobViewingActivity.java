@@ -162,7 +162,11 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         Button applyButton = findViewById(R.id.apply_button);
         Button finishButton = findViewById(R.id.finish_job_button);
 
-        if (user.role() == EUserRole.EMPLOYER) {
+        if (post.complete()){
+            finishButton.setVisibility(INVISIBLE);
+            applyButton.setVisibility(INVISIBLE);
+        }
+        else if (user.role() == EUserRole.EMPLOYER) {
             applyButton.setVisibility(INVISIBLE);
             var finishFuture = jobPostingDataLayer.isUsersPost(user.userId(), postId);
             finishFuture.thenAccept(this::setupOwnerUI);
@@ -185,6 +189,8 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         } else {
             finishButton.setOnClickListener(v -> {
                 processPayment();
+                jobPostingDataLayer.completeJob(postId);
+                userDataLayer.getUserById(post.assigneeId()).thenAccept(this::popupRating);
                 finish();
             });
 
@@ -214,6 +220,11 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         payPalConfig = new PayPalConfiguration()
                 .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
                 .clientId(BuildConfig.PAYPAL_CLIENT_ID);
+    }
+
+    private void popupRating(UserDataModel user){
+        RatingDialogFragment dialog = RatingDialogFragment.newInstance(post.assigneeId(), user.name());
+        dialog.show(getSupportFragmentManager(), "RatingDialog");
     }
 
     private void initActivityLauncher() {
