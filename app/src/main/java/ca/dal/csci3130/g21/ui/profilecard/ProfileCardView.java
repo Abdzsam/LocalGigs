@@ -7,15 +7,12 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RatingBar;
 import android.widget.TextView;
-
-import androidx.constraintlayout.widget.ConstraintSet;
 
 import ca.dal.csci3130.g21.ProfileActivity;
 import ca.dal.csci3130.g21.R;

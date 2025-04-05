@@ -3,8 +3,6 @@ package ca.dal.csci3130.g21.data.applications;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-import ca.dal.csci3130.g21.data.applications.impl.JobApplicationDataLayer;
-
 
 public interface IJobApplicationDataLayer {
     /**

@@ -12,7 +12,6 @@ import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.postfields.ECompleted;
 import ca.dal.csci3130.g21.data.postfields.FilterID;
-import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 public class FilterImpl {

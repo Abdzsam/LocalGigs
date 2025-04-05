@@ -9,7 +9,6 @@ import com.google.firebase.firestore.GeoPoint;
 import com.google.firebase.firestore.Transaction;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
