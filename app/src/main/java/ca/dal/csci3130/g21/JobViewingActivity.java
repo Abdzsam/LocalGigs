@@ -10,6 +10,11 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContract;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -33,6 +38,19 @@ import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.ui.applications.ApplicationsAdapter;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
+import ca.dal.csci3130.g21.BuildConfig;
+import ca.dal.csci3130.g21.R;
+import com.paypal.android.sdk.payments.PayPalConfiguration;
+import com.paypal.android.sdk.payments.PayPalPayment;
+import com.paypal.android.sdk.payments.PayPalService;
+import com.paypal.android.sdk.payments.PaymentActivity;
+import com.paypal.android.sdk.payments.PaymentConfirmation;
+
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -49,6 +67,9 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
             ;
     private RecyclerView applicationsView;
     private TextView applicationsLabel;
+    private ActivityResultLauncher<Intent> activityResultLauncher;
+    private PayPalConfiguration payPalConfig;
+    private JobPostingModel post;
 
 
     private String formatDate(long timestamp) {
@@ -66,8 +87,9 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         mapFragment.getMapAsync(this);
 
         JobPostingRecord postInfo = getIntent().getParcelableExtra(TARGET_POST_ID, JobPostingRecord.class);
-        JobPostingModel post = Objects.requireNonNull(postInfo).post();
+        post = Objects.requireNonNull(postInfo).post();
         postId = postInfo.id();
+
 
         UserDataLayer userDataLayer = new UserDataLayer();
         jobApplicationDataLayer = new JobApplicationDataLayer();
@@ -112,6 +134,9 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         deadlineTextView.setText("DEADLINE: " + formatDate(post.deadline()));
         latitude = post.latitude();
         longitude = post.longitude();
+
+        configPayPal();
+        initActivityLauncher();
     }
     @Override
     public void onMapReady(GoogleMap googleMap) {
@@ -159,7 +184,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
             finishButton.setVisibility(INVISIBLE);
         } else {
             finishButton.setOnClickListener(v -> {
-                jobPostingDataLayer.deletePost(postId);
+                processPayment();
                 finish();
             });
 
@@ -183,6 +208,46 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         }
 
 
+    }
+
+    private void configPayPal() {
+        payPalConfig = new PayPalConfiguration()
+                .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
+                .clientId(BuildConfig.PAYPAL_CLIENT_ID);
+    }
+
+    private void initActivityLauncher() {
+        activityResultLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK) {
+                        final PaymentConfirmation confirmation = result.getData().getParcelableExtra(PaymentActivity.EXTRA_RESULT_CONFIRMATION);
+                        if (confirmation != null) {
+                            try {
+                                // Get the payment details
+                                String paymentDetails = confirmation.toJSONObject().toString(4);
+                                // Extract json response and display it in a text view.
+                                JSONObject payObj = new JSONObject(paymentDetails);
+                                String payID = payObj.getJSONObject("response").getString("id");
+                                String state = payObj.getJSONObject("response").getString("state");
+                                Toast.makeText(this, String.format( "Payment %s%n with payment id is %s", state, payID), Toast.LENGTH_LONG)
+                                        .show();
+                            } catch (JSONException e) {
+                                Log.e("Error", "an extremely unlikely failure occurred: ", e);
+                            }
+                        }
+                    }
+                });
+    }
+
+    private void processPayment() {
+        final double paymentAmount = post.pay();
+        final PayPalPayment payPalPayment = new PayPalPayment(new BigDecimal(paymentAmount),
+                "CAD", "Purchase Goods", PayPalPayment.PAYMENT_INTENT_SALE);
+
+        final Intent intent = new Intent(this, PaymentActivity.class);
+        intent.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, payPalConfig);
+        intent.putExtra(PaymentActivity.EXTRA_PAYMENT, payPalPayment);
+        activityResultLauncher.launch(intent);
     }
 
     private void onHire(String userId) {
