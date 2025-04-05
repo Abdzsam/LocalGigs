@@ -1,5 +1,7 @@
 package ca.dal.csci3130.g21;
 
+import static android.view.View.GONE;
+
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -121,12 +123,13 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_gallery, R.id.nav_slideshow)
+                R.id.nav_home, R.id.nav_gallery)
                 .setOpenableLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+
 
         // Listen for authentication state changes
         authStateListener = firebaseAuth -> invalidateOptionsMenu();
@@ -340,5 +343,11 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         profile.setUserName(user.name());
         profile.setRating(user.calculateReview());
         profile.setId(user.userId());
+
+        if (user.role() == EUserRole.EMPLOYER) {
+            ((DrawerLayout) mAppBarConfiguration.getOpenableLayout())
+                    .findViewById(R.id.nav_gallery)
+                    .setVisibility(GONE);
+        }
     }
 }
