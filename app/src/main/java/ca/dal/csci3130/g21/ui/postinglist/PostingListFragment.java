@@ -87,15 +87,4 @@ public class PostingListFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
-
-    @Override
-    public void onResume(){
-        super.onResume();
-
-        var layer = new JobPostingDataLayer();
-        layer.filterPosts(FilterParameters.DEFAULT)
-                .thenAccept(result -> {
-                    adapter.setPosts(result.toArray(JobPostingRecord[]::new));
-                });
-    }
 }
