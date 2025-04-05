@@ -36,7 +36,8 @@ public class JobApplicationsAdapter extends RecyclerView.Adapter<JobApplications
         return applications.size();
     }
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView text1, text2;
+        TextView text1;
+        TextView text2;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
