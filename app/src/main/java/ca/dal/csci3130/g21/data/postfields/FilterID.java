@@ -1,9 +1,9 @@
 package ca.dal.csci3130.g21.data.postfields;
 
 public class FilterID {
-    boolean any;
-    boolean none;
-    String ID;
+    private boolean isAnyId;
+    private boolean isEmptyId;
+    private String id;
 
     /**
      * Any user
@@ -23,44 +23,44 @@ public class FilterID {
        return new FilterID(false, false, id);
    }
 
-   private FilterID(boolean any, boolean none, String ID){
-       this.any =  any;
-       this.none = none;
-       this.ID = ID;
+   private FilterID(boolean any, boolean none, String id){
+       this.isAnyId =  any;
+       this.isEmptyId = none;
+       this.id = id;
    }
 
     /**
      * Is any user
      * @return any
      */
-   public boolean isAny(){
-       return any;
+   public boolean isAnyId(){
+       return isAnyId;
    }
 
     /**
      * Is no user
      * @return none
      */
-   public boolean isNone(){
-       return none;
+   public boolean isEmptyId(){
+       return isEmptyId;
    }
 
     /**
      * Is a specific user
      * @return userId
      */
-   public String getID(){
-       return ID;
+   public String getId(){
+       return id;
    }
 
    @Override
    public String toString() {
-       if (isAny()) {
+       if (isAnyId()) {
            return "FilterID[any]";
-       } else if (isNone()) {
+       } else if (isEmptyId()) {
            return "FilterID[none]";
        } else {
-           return "FilterID[id=" + getID() + "]";
+           return "FilterID[id=" + getId() + "]";
        }
    }
 }

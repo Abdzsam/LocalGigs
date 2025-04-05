@@ -112,7 +112,7 @@ public record FilterParameters(
             dest.writeInt(1);
         } else {
             dest.writeInt(2);
-            dest.writeString(employer.getID());
+            dest.writeString(employer.getId());
         }
         if (assignee.equals(FilterID.ANY)){
             dest.writeInt(0);
@@ -120,7 +120,7 @@ public record FilterParameters(
             dest.writeInt(1);
         } else {
             dest.writeInt(2);
-            dest.writeString(assignee.getID());
+            dest.writeString(assignee.getId());
         }
     }
 }
