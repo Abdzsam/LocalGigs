@@ -12,7 +12,7 @@ public record JobPostingRecord(
         String id
 ) implements Parcelable {
 
-    public static final Creator<JobPostingRecord> CREATOR = new Creator<JobPostingRecord>() {
+    public static final Creator<JobPostingRecord> CREATOR = new Creator<>() {
         @Override
         public JobPostingRecord createFromParcel(Parcel in) {
             JobPostingModel post = in.readParcelable(JobPostingModel.class.getClassLoader(), JobPostingModel.class);
