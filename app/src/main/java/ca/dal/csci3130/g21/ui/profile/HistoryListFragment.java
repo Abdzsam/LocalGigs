@@ -24,14 +24,13 @@ public class HistoryListFragment extends Fragment {
 
     private FragmentPostingsBinding binding;
     private HistoryAdapter adapter;
-    private JobPostingDataLayer jobPostingDataLayer;
     private String userId;
     private String userRole;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        jobPostingDataLayer = new JobPostingDataLayer();
+        var jobPostingDataLayer = new JobPostingDataLayer();
 
         binding = FragmentPostingsBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
