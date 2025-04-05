@@ -54,4 +54,15 @@ public class FilterID {
    public String getID(){
        return ID;
    }
+
+   @Override
+   public String toString() {
+       if (isAny()) {
+           return "FilterID[any]";
+       } else if (isNone()) {
+           return "FilterID[none]";
+       } else {
+           return "FilterID[id=" + getID() + "]";
+       }
+   }
 }
