@@ -49,7 +49,7 @@ public class UserDataLayer implements IUserDataLayer {
                             List<String> preferredJobTypes = (List<String>) post.get("preferredJobTypes");
                             GeoPoint location = (GeoPoint) post.get("location");
                             Long radiusLong = (Long) post.get("radius");
-                            long radius = (radiusLong != null) ? radiusLong : 0;
+                            long radius = radiusLong != null ? radiusLong : 0;
                             String fcmToken = (String) post.get("fcmToken");
 
                             if (post.get(UserConstants.RATING_TOTAL) instanceof Long) {

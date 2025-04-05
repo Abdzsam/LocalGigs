@@ -201,7 +201,7 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
         db.runTransaction(transaction ->  {
             transaction.update(ref, "assigneeId", userId);
             return null;
-        }).addOnSuccessListener((a) -> {
+        }).addOnSuccessListener(a -> {
             updateFuture.complete(null);
         }).addOnFailureListener(updateFuture::completeExceptionally);
 

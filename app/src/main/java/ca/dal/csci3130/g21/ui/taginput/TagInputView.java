@@ -59,7 +59,7 @@ public class TagInputView extends FlexboxLayout {
         Chip chip = new Chip(this.getContext());
         chip.setText(value);
         chip.setCloseIconVisible(true);
-        var group = ((ViewGroup) textInput.getParent());
+        var group = (ViewGroup) textInput.getParent();
 
         chip.setOnCloseIconClickListener(event -> {
             var index = tags.indexOf(value);

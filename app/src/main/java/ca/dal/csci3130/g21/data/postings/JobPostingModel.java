@@ -38,7 +38,7 @@ public record JobPostingModel(String jobName,
             in.readStringArray(tags);
 
             var pay = in.readDouble();
-            var dateOfPosting = (in.readLong());
+            var dateOfPosting = in.readLong();
             var deadline = in.readLong();
             var complete = in.readBoolean();
             var assignee = in.readString();

@@ -263,7 +263,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
     private void onHire(String userId) {
         jobPostingDataLayer.hireUser(postId, userId)
-                .thenAccept((e) -> {
+                .thenAccept(e -> {
                     applicationsView.setVisibility(GONE);
                     applicationsLabel.setVisibility(GONE);
                 })
