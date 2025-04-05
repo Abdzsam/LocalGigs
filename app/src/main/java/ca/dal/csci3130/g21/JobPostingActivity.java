@@ -47,13 +47,11 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     private EditText textSelectDate;
     private TagInputView tagsEditor;
     private long selectedDeadline = 0;
-
-    private RequestQueue requestQueue;
-
     private NotificationDataLayer notificationDataLayer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        RequestQueue requestQueue;
         super.onCreate(savedInstanceState);
         setContentView(R.layout.job_posting_ui);
 
