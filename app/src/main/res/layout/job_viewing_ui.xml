@@ -4,103 +4,12 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/job_name"
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="?attr/actionBarSize"
-        android:text="Job Name"
-        android:textSize="20dp"
-        android:textStyle="bold"
-        app:layout_constraintBaseline_toTopOf="parent"
-        android:paddingTop="60dp"
-        android:layout_margin="16dp" />
-
-    <TextView
-        android:id="@+id/employer_id"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Employer ID"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/job_name"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
-
-    <TextView
-        android:id="@+id/job_description"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Job Description"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/employer_id"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
-
-<!--    <TextView-->
-<!--        android:id="@+id/job_location"-->
-<!--        android:layout_width="0dp"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Job Location"-->
-<!--        android:textSize="16sp"-->
-<!--        app:layout_constraintTop_toBottomOf="@id/job_description"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        android:layout_margin="16dp" />-->
-
-    <TextView
-        android:id="@+id/tags"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Tags"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/job_description"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
-
-    <TextView
-        android:id="@+id/pay"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Pay"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/tags"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
-
-    <TextView
-        android:id="@+id/date_of_posting"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Date of Posting"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/pay"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
-
-    <TextView
-        android:id="@+id/deadline"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Deadline"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/date_of_posting"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
-    <fragment
-        android:id="@+id/map"
-        android:name="com.google.android.gms.maps.SupportMapFragment"
-        android:layout_width="match_parent"
-        android:layout_height="300dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:context=".MapsActivity" />
+        android:orientation="vertical"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
 
         <TextView
             android:id="@+id/job_name"

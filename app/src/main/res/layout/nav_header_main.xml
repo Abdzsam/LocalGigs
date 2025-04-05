@@ -10,7 +10,7 @@
     android:paddingTop="@dimen/activity_vertical_margin"
     android:paddingRight="@dimen/activity_horizontal_margin"
     android:paddingBottom="@dimen/activity_vertical_margin"
-    android:theme="@style/ThemeOverlay.Material3.Dark">
+    android:theme="@style/ThemeOverlay.AppCompat.Dark">
 
     <ca.dal.csci3130.g21.ui.profilecard.ProfileCardView
         android:layout_width="match_parent"

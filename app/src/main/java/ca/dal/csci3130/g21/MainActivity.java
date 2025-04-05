@@ -197,7 +197,24 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             return;
         }
         mFusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null).addOnSuccessListener(location -> {
-            if (location == null) {
+            if (location != null) {
+                String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
+                Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
+                //update user location
+                String userId = mAuth.getCurrentUser().getUid();
+                GeoPoint geoPoint = new GeoPoint(location.getLatitude(), location.getLongitude());
+                String geohash = GeoFireUtils.getGeoHashForLocation(
+                        new GeoLocation(geoPoint.getLatitude(), geoPoint.getLongitude())
+                );
+
+                FirebaseFirestore.getInstance()
+                        .collection("user")
+                        .document(userId)
+                        .update(
+                                "location", geoPoint,
+                                "geohash", geohash
+                        );
+            } else {
                 Toast.makeText(MainActivity.this, "please grant permission for location", Toast.LENGTH_LONG).show();
             }
         });
