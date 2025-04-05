@@ -45,7 +45,7 @@ public record FilterParameters(
             var maximumDistance = in.readDouble();
             var minimumPay = in.readDouble();
             var keywords = in.readString();
-            var sorting = EFilterSorting.valueOf(EFilterSorting.class, in.readString());
+            var sorting = Enum.valueOf(EFilterSorting.class, in.readString());
             Set<String> tags = null;
             var len = in.readInt();
             if (len != 0) {
