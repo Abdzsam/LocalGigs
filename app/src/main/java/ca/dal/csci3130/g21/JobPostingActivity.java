@@ -9,6 +9,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.Volley;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -16,19 +18,24 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.Calendar;
 import java.util.Locale;
+import java.util.Objects;
 
+import ca.dal.csci3130.g21.data.notifications.NotificationDataLayer;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
 
+
 public class JobPostingActivity extends AppCompatActivity implements OnMapReadyCallback, GoogleMap.OnCameraIdleListener {
 
-    private IJobPostingDataLayer dataLayer;
+    private IJobPostingDataLayer jobPostingDataLayer;
+    private String userId;
 
     private EditText jobNameEditText;
     private EditText jobLocationEditText;
@@ -41,13 +48,18 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     private TagInputView tagsEditor;
     private long selectedDeadline = 0;
 
+    private RequestQueue requestQueue;
+
+    private NotificationDataLayer notificationDataLayer;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.job_posting_ui);
 
-        // Initializing the Fake Data Layer
-        dataLayer = new JobPostingDataLayer();
+        jobPostingDataLayer = new JobPostingDataLayer();
+        userId = Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid();
+
         initMap();
         // Binding UI elements
         jobNameEditText = findViewById(R.id.job_name_posting);
@@ -59,6 +71,9 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         tagsEditor = findViewById(R.id.job_tags_posting);
 
         findViewById(R.id.job_post_button).setOnClickListener(v -> createJobPosting());
+
+        requestQueue = Volley.newRequestQueue(this);
+        notificationDataLayer = new NotificationDataLayer(requestQueue, this);
     }
 
     private void showDatePicker(){
@@ -97,20 +112,24 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         // Creating a new JobPostingModel instance
         JobPostingModel newJobPosting = new JobPostingModel(
                 jobName,
-                null,
+                userId,
                 jobDescription,
                 selectedLocation.latitude,
                 selectedLocation.longitude,
                 tags,
                 pay,
                 System.currentTimeMillis(),
-                selectedDeadline
+                selectedDeadline,
+                false,
+                null
+
         );
 
-        dataLayer.savePostToDb(newJobPosting)
+        jobPostingDataLayer.savePostToDb(newJobPosting)
                 .thenAccept(result -> {
                     Toast.makeText(this, "Job Posting Created!", Toast.LENGTH_SHORT).show();
 
+                    notificationDataLayer.checkMatchingUsersAndNotify(result,newJobPosting);
                     //Redirect back to JobPostingDisplayActivity or other activity
                     finish();
                 })
@@ -153,4 +172,5 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         selectedLocation =defaultLocation;
       updateLocationText();
     }
+
 }

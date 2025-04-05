@@ -13,9 +13,9 @@
 
     <fragment
         android:id="@+id/nav_gallery"
-        android:name="ca.dal.csci3130.g21.ui.gallery.GalleryFragment"
+        android:name="ca.dal.csci3130.g21.ApplicationsFragment"
         android:label="@string/menu_gallery"
-        tools:layout="@layout/fragment_gallery" />
+        tools:layout="@layout/employee_applications_ui" />
 
     <fragment
         android:id="@+id/nav_slideshow"

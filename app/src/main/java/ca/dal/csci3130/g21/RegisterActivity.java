@@ -11,6 +11,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.GeoPoint;
+
+import java.util.Collections;
 
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
@@ -97,7 +100,7 @@ public class RegisterActivity extends AppCompatActivity {
 
     // Store user information in Firebase Database
     private void saveUserToFirestoreDatabase(String userId, String email, String role) {
-        UserDataModel user = new UserDataModel(userId, email, email, EUserRole.fromString(role), 0, 0);
+        UserDataModel user = new UserDataModel(userId, email, email, EUserRole.fromString(role),0, 0, Collections.emptyList(), new GeoPoint(0.0, 0.0), 12, "",0);
         userDataLayer.createUser(user);
         finish();
     }

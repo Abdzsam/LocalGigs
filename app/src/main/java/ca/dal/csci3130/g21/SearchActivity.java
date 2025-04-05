@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Filter;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -25,6 +26,8 @@ import java.util.Set;
 
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.data.postfields.ECompleted;
+import ca.dal.csci3130.g21.data.postfields.FilterID;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
 public class SearchActivity extends AppCompatActivity {
@@ -140,7 +143,10 @@ public class SearchActivity extends AppCompatActivity {
                 10000.0,
                 getMinPay(),
                 keywords,
-                sorting
+                sorting,
+                ECompleted.NOTCOMPLETED,
+                FilterID.ANY,
+                FilterID.NONE
         );
 
     }
