@@ -67,7 +67,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
     private GoogleMap mMap;
-    private FirebaseFirestore db;
     private JobPostingDataLayer jobPostingDataLayer;
 
 
@@ -141,7 +140,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     @Override
     public void onMapReady(GoogleMap googleMap) {
         mMap = googleMap;
-//        mMap.addMarker(new MarkerOptions().position(new LatLng(37.7749, -122.4194)).title("Test Marker"));
         Log.d("MainActivity", "Map is ready.");
         fetchAndDisplayJobLocations();
     }
