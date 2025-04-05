@@ -82,13 +82,13 @@ dependencies {
     implementation(libs.androidx.swiperefreshlayout)
 
     //Notification
-    implementation("com.google.firebase:firebase-messaging:24.1.1")
-    implementation("com.firebase:geofire-android:3.2.0")
-    implementation("com.google.auth:google-auth-library-oauth2-http:1.22.0")
+    implementation(libs.firebase.messaging)
+    implementation(libs.geofire.android)
+    implementation(libs.google.auth.library.oauth2.http)
 
     //Notification
-    implementation("com.google.firebase:firebase-messaging:24.1.1")
-    implementation("com.firebase:geofire-android:3.2.0")
+    implementation(libs.firebase.messaging)
+    implementation(libs.geofire.android)
 
     //maps
     implementation (libs.play.services.maps.v1900);
