@@ -48,7 +48,8 @@ public record UserDataModel(
         long ratingCount = ((Number) data.get("ratingCount")).longValue();
         List<String> preferredJobTypes = (List<String>) data.get("preferredJobTypes");
         GeoPoint location = (GeoPoint) data.get("location");
-        long radius = ((Number) data.get("radius")).longValue();
+        Number radiusNum = (Number) data.get("radius");
+        long radius = radiusNum != null ? radiusNum.longValue() : 0L;
         String fcmToken = (String) data.get("fcmToken");
         long moneyPool = ((Number) data.get("moneyPool")).longValue();
 
