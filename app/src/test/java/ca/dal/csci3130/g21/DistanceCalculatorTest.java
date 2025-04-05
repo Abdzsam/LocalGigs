@@ -14,7 +14,7 @@ public class DistanceCalculatorTest {
     private static final double ROBIE_DARTMOUTH_DISTANCE = 5; // 5km on google maps
 
     private static final double IMPRECISE_THRESHOLD = 15.0; // allow distances that are within 15km of the "Actual" distance when dealing with far distances
-    private static final double PRECISE_THRESHOLD = 0.5; // allow variation of 0.5km for more precise distances;
+    private static final double PRECISE_THRESHOLD = 0.5; // allow variation of 0.5km for more precise distances
 
     @Test
     public void distance_HalifaxWhitehorse_MostlyCorrect() {
