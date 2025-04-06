@@ -14,6 +14,9 @@ import java.util.List;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
+import ca.dal.csci3130.g21.data.preferences.IPreferencesDataLayer;
 import ca.dal.csci3130.g21.data.preferences.impl.FirebasePreferencesDataLayer;
 import ca.dal.csci3130.g21.data.preferences.UserPreferences;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
@@ -21,7 +24,7 @@ import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 public class PreferencesActivity extends AppCompatActivity {
 
     public static final String FIREBASE_LOG = "FIREBASE";
-    FirebasePreferencesDataLayer preferencesDataLayer;
+    IPreferencesDataLayer preferencesDataLayer;
     SeekBar distanceSlider;
     TextView distanceText;
 
@@ -39,7 +42,7 @@ public class PreferencesActivity extends AppCompatActivity {
             return;
         }
 
-        preferencesDataLayer = new FirebasePreferencesDataLayer();
+        preferencesDataLayer = DataLayerFactory.getDataLayer(DataLayerType.PREFERENCES);
         distanceSlider = findViewById(R.id.prefs_maxDistanceSlider);
         distanceText = findViewById(R.id.prefs_maxDistanceText);
 
