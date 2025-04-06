@@ -15,8 +15,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import ca.dal.csci3130.g21.JobViewingActivity;
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
+import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
 
 public class PostingListFragment extends Fragment {
@@ -24,7 +26,7 @@ public class PostingListFragment extends Fragment {
     public static final String FILTER_ARGUMENT_ID = "FILTER";
     private FragmentPostingsBinding binding;
     private PostingAdapter adapter;
-    private JobPostingDataLayer layer;
+    private IJobPostingDataLayer layer;
 
     /**
      * Creates a PostingListFragment with the given filtering parameters
@@ -40,7 +42,7 @@ public class PostingListFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        layer = new JobPostingDataLayer();
+        layer = DataLayerFactory.getDataLayer(DataLayerType.JOB_POSTINGS);
 
         binding = FragmentPostingsBinding.inflate(inflater, container, false);
         View root = binding.getRoot();

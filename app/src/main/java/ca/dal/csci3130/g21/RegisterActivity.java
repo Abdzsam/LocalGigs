@@ -15,10 +15,11 @@ import com.google.firebase.firestore.GeoPoint;
 
 import java.util.Collections;
 
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
-import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 
 public class RegisterActivity extends AppCompatActivity {
     private EditText email;
@@ -40,7 +41,7 @@ public class RegisterActivity extends AppCompatActivity {
         Button registerBtn = findViewById(R.id.registerBtn);
         TextView loginLink = findViewById(R.id.loginLink);
         userTypeGroup = findViewById(R.id.userTypeGroup);
-        userDataLayer = new UserDataLayer();
+        userDataLayer = DataLayerFactory.getDataLayer(DataLayerType.USERS);
 
         // Initialize Firebase authentication
         mAuth = FirebaseAuth.getInstance();

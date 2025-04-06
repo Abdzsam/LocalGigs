@@ -27,7 +27,6 @@ import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.GeoPoint;
 import com.google.firebase.messaging.FirebaseMessaging;
 
@@ -43,14 +42,16 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.concurrent.CompletableFuture;
 
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.postfields.ECompleted;
 import ca.dal.csci3130.g21.data.postfields.FilterID;
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
+import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
-import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
 import ca.dal.csci3130.g21.ui.postinglist.PostingListFragment;
 import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
@@ -61,16 +62,14 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     private FirebaseAuth mAuth;
     private FirebaseAuth.AuthStateListener authStateListener;
     private UserDataModel user;
-    private UserDataLayer userDataLayer;
-
-    FirebaseFirestore db;
+    private IUserDataLayer userDataLayer;
 
     private FusedLocationProviderClient mFusedLocationClient;
     private CompletableFuture<UserDataModel> userFuture;
 
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
     private GoogleMap mMap;
-    private JobPostingDataLayer jobPostingDataLayer;
+    private IJobPostingDataLayer jobPostingDataLayer;
 
 
     @Override
@@ -79,7 +78,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
         mAuth = FirebaseAuth.getInstance();
 
-        userDataLayer = new UserDataLayer();
+        userDataLayer = DataLayerFactory.getDataLayer(DataLayerType.USERS);
 
 
         if(getUser()){
@@ -148,8 +147,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             mapFragment.getMapAsync(this);
         }
 
-        db = FirebaseFirestore.getInstance();
-        jobPostingDataLayer = new JobPostingDataLayer();
+        jobPostingDataLayer = DataLayerFactory.getDataLayer(DataLayerType.JOB_POSTINGS);
     }
 
     @Override

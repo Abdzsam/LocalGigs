@@ -24,10 +24,11 @@ import java.util.Calendar;
 import java.util.Locale;
 import java.util.Objects;
 
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.notifications.NotificationDataLayer;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
 
@@ -55,7 +56,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         super.onCreate(savedInstanceState);
         setContentView(R.layout.job_posting_ui);
 
-        jobPostingDataLayer = new JobPostingDataLayer();
+        jobPostingDataLayer = DataLayerFactory.getDataLayer(DataLayerType.JOB_POSTINGS);
         userId = Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid();
 
         initMap();

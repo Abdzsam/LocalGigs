@@ -15,7 +15,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import ca.dal.csci3130.g21.JobViewingActivity;
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
@@ -30,7 +31,7 @@ public class HistoryListFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        var jobPostingDataLayer = new JobPostingDataLayer();
+        var jobPostingDataLayer = DataLayerFactory.getDataLayer(DataLayerType.JOB_POSTINGS);
 
         binding = FragmentPostingsBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
@@ -79,7 +80,7 @@ public class HistoryListFragment extends Fragment {
     public void onResume(){
         super.onResume();
 
-        var layer = new JobPostingDataLayer();
+        var layer = DataLayerFactory.getDataLayer(DataLayerType.JOB_POSTINGS);
         layer.getUserHistory(userId, EUserRole.fromString(userRole))
                 .thenAccept(result -> {
                     adapter.setPosts(result.toArray(JobPostingRecord[]::new));

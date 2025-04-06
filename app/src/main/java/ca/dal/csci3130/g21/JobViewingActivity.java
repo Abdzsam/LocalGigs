@@ -26,18 +26,19 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
+import ca.dal.csci3130.g21.data.applications.IJobApplicationDataLayer;
 import ca.dal.csci3130.g21.data.applications.JobApplicationDataModel;
 import ca.dal.csci3130.g21.data.applications.impl.JobApplicationDataLayer;
+import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
-import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.ui.applications.ApplicationsAdapter;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
-import ca.dal.csci3130.g21.BuildConfig;
-import ca.dal.csci3130.g21.R;
 import com.paypal.android.sdk.payments.PayPalConfiguration;
 import com.paypal.android.sdk.payments.PayPalPayment;
 import com.paypal.android.sdk.payments.PayPalService;
@@ -59,9 +60,9 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
     private String postId;
     private double latitude;
     private double longitude;
-    private JobApplicationDataLayer jobApplicationDataLayer;
-    private JobPostingDataLayer jobPostingDataLayer;
-    private UserDataLayer userDataLayer;
+    private IJobApplicationDataLayer jobApplicationDataLayer;
+    private IJobPostingDataLayer jobPostingDataLayer;
+    private IUserDataLayer userDataLayer;
     private RecyclerView applicationsView;
     private TextView applicationsLabel;
     private ActivityResultLauncher<Intent> activityResultLauncher;
@@ -88,9 +89,9 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         postId = postInfo.id();
 
 
-        userDataLayer = new UserDataLayer();
-        jobApplicationDataLayer = new JobApplicationDataLayer();
-        jobPostingDataLayer = new JobPostingDataLayer();
+        userDataLayer = DataLayerFactory.getDataLayer(DataLayerType.USERS);
+        jobApplicationDataLayer = DataLayerFactory.getDataLayer(DataLayerType.APPLICATIONS);
+        jobPostingDataLayer = DataLayerFactory.getDataLayer(DataLayerType.JOB_POSTINGS);
 
         applicationsView = findViewById(R.id.applications_recyclerview);
         applicationsLabel = findViewById(R.id.label_applications);

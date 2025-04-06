@@ -7,6 +7,7 @@ import java.util.concurrent.CompletableFuture;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
+import kotlin.Triple;
 
 public interface IJobPostingDataLayer {
     /**
@@ -75,4 +76,10 @@ public interface IJobPostingDataLayer {
      * @param postId target job
      */
     void completeJob(String postId);
+
+    /**
+     * Fetches a list of the locations of all open jobs for display on a map.
+     * @return Map of job id -> Triple of (name, lat, long)
+     */
+    CompletableFuture<Map<String, Triple<String, Double, Double>>> fetchJobLocations();
 }

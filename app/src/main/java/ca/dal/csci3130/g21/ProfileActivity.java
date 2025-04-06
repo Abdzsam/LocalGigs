@@ -8,8 +8,9 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
-import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.ui.profile.SectionPagerAdapter;
 import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 
@@ -24,7 +25,7 @@ public class ProfileActivity extends AppCompatActivity {
         setContentView(R.layout.activity_profile);
         var userId = getIntent().getParcelableExtra("userId", String.class);
 
-        UserDataLayer userDataLayer = new UserDataLayer();
+        var userDataLayer = DataLayerFactory.getDataLayer(DataLayerType.USERS);
         if (userId != null) {
             var future = userDataLayer.getUserById(userId);
             future.thenAccept(result -> {

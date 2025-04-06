@@ -1,6 +1,5 @@
 package ca.dal.csci3130.g21.data.users;
 
-import com.firebase.geofire.core.GeoHash;
 import com.google.firebase.firestore.GeoPoint;
 
 import org.jetbrains.annotations.NotNull;
