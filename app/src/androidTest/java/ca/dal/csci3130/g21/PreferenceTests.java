@@ -12,7 +12,6 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import ca.dal.csci3130.g21.data.preferences.UserPreferences;
-import ca.dal.csci3130.g21.data.preferences.impl.AndroidSharedPrefsDataLayer;
 
 @RunWith(AndroidJUnit4.class)
 public class PreferenceTests {

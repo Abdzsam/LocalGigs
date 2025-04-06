@@ -9,25 +9,19 @@ import android.widget.Toast;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.firestore.DocumentReference;
-
 import java.util.List;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.FirebaseFirestore;
 
-import ca.dal.csci3130.g21.data.preferences.IPreferenceDatalayer;
-import ca.dal.csci3130.g21.data.preferences.PreferencesDataLayer;
+import ca.dal.csci3130.g21.data.preferences.impl.FirebasePreferencesDataLayer;
 import ca.dal.csci3130.g21.data.preferences.UserPreferences;
-import ca.dal.csci3130.g21.data.preferences.impl.AndroidSharedPrefsDataLayer;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
 public class PreferencesActivity extends AppCompatActivity {
 
     public static final String FIREBASE_LOG = "FIREBASE";
-    IPreferenceDatalayer preferences;
-    PreferencesDataLayer preferencesDataLayer;
+    FirebasePreferencesDataLayer preferencesDataLayer;
     SeekBar distanceSlider;
     TextView distanceText;
 
@@ -45,8 +39,7 @@ public class PreferencesActivity extends AppCompatActivity {
             return;
         }
 
-        preferences = new AndroidSharedPrefsDataLayer(getApplicationContext());
-        preferencesDataLayer = new PreferencesDataLayer();
+        preferencesDataLayer = new FirebasePreferencesDataLayer();
         distanceSlider = findViewById(R.id.prefs_maxDistanceSlider);
         distanceText = findViewById(R.id.prefs_maxDistanceText);
 
@@ -69,18 +62,14 @@ public class PreferencesActivity extends AppCompatActivity {
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
                 var newPrefs = new UserPreferences(seekBar.getProgress());
-                preferences.update(newPrefs);
                 updateText(newPrefs.maxJobDistanceKm());
                 updateFirestoreRadius(newPrefs.maxJobDistanceKm());
             }
         });
-
-        int maxDistance = preferences.get().maxJobDistanceKm();
-        distanceSlider.setProgress(maxDistance);
     }
 
     private void loadUserPreferences() {
-        preferencesDataLayer.loadFromFirestore(new PreferencesDataLayer.OnLoadListener() {
+        preferencesDataLayer.loadFromFirestore(new FirebasePreferencesDataLayer.OnLoadListener() {
             @Override
             public void onLoaded(Integer radius, List<String> tags) {
                 if (radius != null) distanceSlider.setProgress(radius);
@@ -102,7 +91,7 @@ public class PreferencesActivity extends AppCompatActivity {
     }
 
     private void updateFirestoreTags(List<String> tags) {
-        preferencesDataLayer.updateTags(tags, new PreferencesDataLayer.OnCompleteListener() {
+        preferencesDataLayer.updateTags(tags, new FirebasePreferencesDataLayer.OnCompleteListener() {
             @Override public void onSuccess() {
                 Log.d(FIREBASE_LOG, "Tags updated successfully");
             }
@@ -118,7 +107,7 @@ public class PreferencesActivity extends AppCompatActivity {
     }
 
     private void updateFirestoreRadius(int radius) {
-        preferencesDataLayer.updateRadius(radius, new PreferencesDataLayer.OnCompleteListener() {
+        preferencesDataLayer.updateRadius(radius, new FirebasePreferencesDataLayer.OnCompleteListener() {
             @Override public void onSuccess() { /* no-op */ }
             @Override public void onFailure(Exception e) {
                 Log.e(FIREBASE_LOG, "Error updating radius", e);
