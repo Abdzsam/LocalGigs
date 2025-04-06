@@ -40,4 +40,11 @@ public interface IUserDataLayer {
      * @param geoHash geo hash of user
      */
     void updateUserLocation(String userId, GeoPoint geoPoint, String geoHash);
+
+    /**
+     * Updates moneyPool
+     * @param userId id of user whose moneyPool is to be updated
+     * @param money value of money in cents
+     */
+    public void updateMoneyPool(String userId, long money);
 }
