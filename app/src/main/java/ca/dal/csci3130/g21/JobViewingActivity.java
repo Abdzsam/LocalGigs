@@ -162,7 +162,15 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
 
         if (post.complete()){
             finishButton.setVisibility(INVISIBLE);
-            applyButton.setVisibility(INVISIBLE);
+            if (Objects.equals(user.userId(), post.assigneeId())){
+                applyButton.setText(R.string.submit_review);
+                applyButton.setVisibility(VISIBLE);
+                userDataLayer.getUserById(post.employerId())
+                        .thenAccept(this::popupRating);
+            }
+            else {
+                applyButton.setVisibility(INVISIBLE);
+            }
         }
         else if (user.role() == EUserRole.EMPLOYER) {
             applyButton.setVisibility(INVISIBLE);
@@ -189,7 +197,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
                 processPayment();
                 jobPostingDataLayer.completeJob(postId);
                 userDataLayer.getUserById(post.assigneeId()).thenAccept(this::popupRating);
-                finish();
+                finishButton.setEnabled(false);
             });
 
             // setup list of applications
@@ -275,7 +283,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
     private void setApplyButton(boolean applied, UserDataModel user){
         Button applyButton = findViewById(R.id.apply_button);
 
-        if (applied) {
+        if (applied || post.assigneeId() != null) {
             applyButton.setEnabled(false);
             return ;
         }

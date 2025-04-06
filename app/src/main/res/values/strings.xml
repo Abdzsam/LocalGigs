@@ -10,7 +10,7 @@
     <string name="post_placeholder_pay">$</string>
     <string name="post_placeholder_description">This is a description</string>
     <string name="post_placeholder_location">Sunset Boulevard</string>
-
+    <string name="submit_review">Submit Review</string>
 
     <string name="menu_home">Home</string>
     <string name="menu_gallery">Applications</string>

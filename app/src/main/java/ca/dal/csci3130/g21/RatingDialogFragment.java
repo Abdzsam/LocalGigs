@@ -65,6 +65,7 @@ public class RatingDialogFragment extends DialogFragment {
         submitButton.setOnClickListener(v -> {
             float rating = ratingBar.getRating();
             saveRating(userId, rating);
+            dismiss();
         });
 
         builder.setView(view);
