@@ -29,7 +29,6 @@ import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.notifications.NotificationDataLayer;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.JobPostingModel;
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
 

@@ -11,7 +11,6 @@ import com.google.android.material.tabs.TabLayoutMediator;
 import ca.dal.csci3130.g21.data.DataLayerFactory;
 import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
-import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.ui.profile.SectionPagerAdapter;
 import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 

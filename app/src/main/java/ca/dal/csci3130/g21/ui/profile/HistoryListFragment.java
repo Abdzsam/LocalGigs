@@ -17,7 +17,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import ca.dal.csci3130.g21.JobViewingActivity;
 import ca.dal.csci3130.g21.data.DataLayerFactory;
 import ca.dal.csci3130.g21.data.DataLayerType;
-import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;

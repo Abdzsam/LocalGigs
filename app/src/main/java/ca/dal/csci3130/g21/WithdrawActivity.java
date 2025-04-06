@@ -12,7 +12,6 @@ import java.util.Objects;
 import ca.dal.csci3130.g21.data.DataLayerFactory;
 import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
-import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 
 public class WithdrawActivity extends AppCompatActivity {
     @Override
