@@ -24,6 +24,7 @@ import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
 public class PreferencesActivity extends AppCompatActivity {
 
+    public static final String FIREBASE_LOG = "FIREBASE";
     IPreferenceDatalayer preferences;
 
     SeekBar distanceSlider;
@@ -98,12 +99,12 @@ public class PreferencesActivity extends AppCompatActivity {
     }
 
     private void updateFirestoreTags(List<String> tags) {
-        Log.d("FIREBASE", "Attempting to update tags: " + tags);
+        Log.d(FIREBASE_LOG, "Attempting to update tags: " + tags);
         userRef.update("preferredJobTypes", tags)
                 .addOnSuccessListener(unused ->
-                        Log.d("FIREBASE", "Tags updated successfully"))
+                        Log.d(FIREBASE_LOG, "Tags updated successfully"))
                 .addOnFailureListener(e -> {
-                    Log.e("FIREBASE", "Error updating tags", e);
+                    Log.e(FIREBASE_LOG, "Error updating tags", e);
                     Toast.makeText(this, "Save failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
