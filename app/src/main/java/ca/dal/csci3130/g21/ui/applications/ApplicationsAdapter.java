@@ -11,6 +11,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.function.Consumer;
 
 import ca.dal.csci3130.g21.R;
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.applications.JobApplicationDataModel;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
@@ -18,7 +20,7 @@ import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
 
 public class ApplicationsAdapter extends RecyclerView.Adapter<ApplicationsAdapter.ViewHolder> {
     private JobApplicationDataModel[] applications;
-    private IUserDataLayer userDataLayer = new UserDataLayer();
+    private IUserDataLayer userDataLayer = DataLayerFactory.getDataLayer(DataLayerType.USERS);
 
     private Consumer<String> hireUserAction = null;
 

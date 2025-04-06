@@ -13,6 +13,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 
@@ -23,7 +25,7 @@ public class RatingDialogFragment extends DialogFragment {
 
 
     public RatingDialogFragment() {
-        layer = new UserDataLayer();
+        layer = DataLayerFactory.getDataLayer(DataLayerType.USERS);
     }
 
     public static RatingDialogFragment newInstance(String userId, String userName) {

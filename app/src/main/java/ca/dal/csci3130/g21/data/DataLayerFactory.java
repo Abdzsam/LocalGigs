@@ -1,5 +1,6 @@
 package ca.dal.csci3130.g21.data;
 
+import ca.dal.csci3130.g21.data.applications.impl.JobApplicationDataLayer;
 import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.preferences.PreferencesDataLayer;
@@ -17,6 +18,8 @@ public class DataLayerFactory {
             return (T) new PreferencesDataLayer();
         } else if (type == DataLayerType.USERS) {
             return (T) new UserDataLayer();
+        } else if (type == DataLayerType.APPLICATIONS) {
+            return (T) new JobApplicationDataLayer();
         }
         throw new IllegalArgumentException("Unable to get data layer for interface " + type.getTargetInterfaceType().toString());
     }
