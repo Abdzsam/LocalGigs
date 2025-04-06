@@ -62,6 +62,8 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     private UserDataModel user;
     private UserDataLayer userDataLayer;
 
+    FirebaseFirestore db;
+
     private FusedLocationProviderClient mFusedLocationClient;
     private CompletableFuture<UserDataModel> userFuture;
 
