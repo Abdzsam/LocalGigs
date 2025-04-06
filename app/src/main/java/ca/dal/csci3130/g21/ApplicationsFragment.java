@@ -22,8 +22,7 @@ import ca.dal.csci3130.g21.data.applications.impl.JobApplicationDataLayer;
 import ca.dal.csci3130.g21.ui.application.JobApplicationsAdapter;
 
 public class ApplicationsFragment extends Fragment {
-
-
+    RecyclerView recyclerView;
     private JobApplicationsAdapter adapter;
     private JobApplicationDataLayer dataLayer;
     private String userId = "";
@@ -35,7 +34,6 @@ public class ApplicationsFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        RecyclerView recyclerView;
         super.onViewCreated(view, savedInstanceState);
 
         recyclerView = view.findViewById(R.id.recycler_view);
