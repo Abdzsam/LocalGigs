@@ -1,5 +1,8 @@
 package ca.dal.csci3130.g21.data.users;
 
+import com.firebase.geofire.core.GeoHash;
+import com.google.firebase.firestore.GeoPoint;
+
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -30,4 +33,12 @@ public interface IUserDataLayer {
      * @param review number of stars, valid values range between 1-5 (inclusive)
      */
     void addReview(String userID, double review);
+
+    /**
+     * Updates user location
+     * @param userId id of user who's location needs to be updated
+     * @param geoPoint geo point of user
+     * @param geoHash geo hash of user
+     */
+    void updateUserLocation(String userId, GeoPoint geoPoint, String geoHash);
 }

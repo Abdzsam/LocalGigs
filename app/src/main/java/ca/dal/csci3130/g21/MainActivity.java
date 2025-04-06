@@ -221,13 +221,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                         new GeoLocation(geoPoint.getLatitude(), geoPoint.getLongitude())
                 );
 
-                FirebaseFirestore.getInstance()
-                        .collection("user")
-                        .document(userId)
-                        .update(
-                                "location", geoPoint,
-                                "geohash", geohash
-                        );
+                userDataLayer.updateUserLocation(userId, geoPoint, geohash);
             } else {
                 Toast.makeText(MainActivity.this, "please grant permission for location", Toast.LENGTH_LONG).show();
             }

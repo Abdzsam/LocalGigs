@@ -2,6 +2,7 @@ package ca.dal.csci3130.g21.data.users.impl;
 
 import android.util.Log;
 
+import com.firebase.geofire.core.GeoHash;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -127,5 +128,15 @@ public class UserDataLayer implements IUserDataLayer {
                 return null;
             }).addOnSuccessListener(unused -> Log.v("RATE", "Transaction Complete"))
             .addOnFailureListener(unused -> Log.e("RATE", "Transaction Failed", unused));
+    }
+
+    @Override
+    public void updateUserLocation(String userId, GeoPoint geoPoint, String geoHash){
+        db.collection("user")
+                .document(userId)
+                .update(
+                        "location", geoPoint,
+                        "geohash", geoHash
+                );
     }
 }
