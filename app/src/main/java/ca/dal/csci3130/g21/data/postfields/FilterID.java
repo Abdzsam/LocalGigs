@@ -1,5 +1,7 @@
 package ca.dal.csci3130.g21.data.postfields;
 
+import java.util.function.Function;
+
 public class FilterID {
     private boolean isAnyId;
     private boolean isEmptyId;
@@ -51,6 +53,19 @@ public class FilterID {
      */
    public String getId(){
        return id;
+   }
+
+    /**
+     * Test a string to check if it passes this filter
+     */
+   public boolean test(String str) {
+       if (isAnyId()) {
+           return true;
+       } else if (isEmptyId) {
+           return str == null || str.isEmpty();
+       } else {
+           return str != null && str.equals(id);
+       }
    }
 
    @Override
