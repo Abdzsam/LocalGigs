@@ -46,7 +46,7 @@ public class FilteringTest {
     );
     private static final JobPostingModel MODEL_C = new JobPostingModel(
             "Completed Test Job",
-            "",
+            "rid",
             "Do more things somewhere else",
             DistanceConstants.DARTMOUTH.latitude,
             DistanceConstants.DARTMOUTH.longitude,
@@ -59,7 +59,7 @@ public class FilteringTest {
     );
     private static final JobPostingModel MODEL_D = new JobPostingModel(
             "Completed Test Job",
-            "",
+            "eid",
             "Do more things somewhere else",
             DistanceConstants.DARTMOUTH.latitude,
             DistanceConstants.DARTMOUTH.longitude,
@@ -144,7 +144,74 @@ public class FilteringTest {
 
         var filtered = FilterImpl.filterIterable(TEST_A, parameters);
 
-        Assert.assertEquals("List length unchanged", 1, filtered.size());
+        Assert.assertEquals("List length correct", 1, filtered.size());
         Assert.assertEquals("Order correct C", TEST_A.get(1), filtered.get(0));
+    }
+
+    @Test
+    public void filterTest_filteringEmployerAny_filtersCorrectly() {
+        FilterParameters parameters = new FilterParameters(
+                null,
+                null,
+                0,
+                0.0,
+                null,
+                EFilterSorting.UNSPECIFIED,
+                ECompleted.ANY,
+                FilterID.ANY,
+                FilterID.ANY);
+
+
+        var filtered = FilterImpl.filterIterable(TEST_A, parameters);
+
+        Assert.assertEquals("List length unchanged", TEST_A.size(), filtered.size());
+
+    }
+
+    @Test
+    public void filterTest_filteringAssingeeSpecific_filtersCorrectly() {
+        FilterParameters parameters = new FilterParameters(
+                null,
+                null,
+                0,
+                0.0,
+                null,
+                EFilterSorting.UNSPECIFIED,
+                ECompleted.ANY,
+                FilterID.ANY,
+                FilterID.custom("id"));
+
+
+        var filtered = FilterImpl.filterIterable(TEST_A, parameters);
+
+        Assert.assertEquals("List length correct", 1, filtered.size());
+        Assert.assertEquals("List correct", MODEL_D, filtered.get(0).post());
+
+    }
+
+    @Test
+    public void filterTest_filteringAssingeeNone_filtersCorrectly() {
+        FilterParameters parameters = new FilterParameters(
+                null,
+                null,
+                0,
+                0.0,
+                null,
+                EFilterSorting.UNSPECIFIED,
+                ECompleted.ANY,
+                FilterID.ANY,
+                FilterID.NONE);
+
+
+        var filtered = FilterImpl.filterIterable(TEST_A, parameters);
+
+        Assert.assertEquals("List length correct", TEST_A.size() - 1, filtered.size());
+        Assert.assertFalse(
+                "List does not contain model D",
+                filtered.stream()
+                        .map(JobPostingRecord::post)
+                        .anyMatch(f -> f == MODEL_D)
+        );
+
     }
 }
