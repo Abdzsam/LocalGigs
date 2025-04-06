@@ -190,7 +190,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
                 userDataLayer.updateMoneyPool(post.assigneeId(), UserDataModel.calculateDeposit(post.pay()));
                 jobPostingDataLayer.completeJob(postId);
                 userDataLayer.getUserById(post.assigneeId()).thenAccept(this::popupRating);
-                finish();
+                finishButton.setEnabled(false);
             });
 
             // setup list of applications
