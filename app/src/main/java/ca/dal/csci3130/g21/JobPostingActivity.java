@@ -47,13 +47,11 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
     private EditText textSelectDate;
     private TagInputView tagsEditor;
     private long selectedDeadline = 0;
-
-    private RequestQueue requestQueue;
-
     private NotificationDataLayer notificationDataLayer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        RequestQueue requestQueue;
         super.onCreate(savedInstanceState);
         setContentView(R.layout.job_posting_ui);
 
@@ -143,9 +141,9 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
 
     @Override
     public void onCameraIdle() {
-    selectedLocation =mMap.getCameraPosition().target;
-    centerMarker.setPosition(selectedLocation);
-    updateLocationText();
+        selectedLocation = mMap.getCameraPosition().target;
+        centerMarker.setPosition(selectedLocation);
+        updateLocationText();
     }
 
     private void updateLocationText() {
@@ -170,7 +168,7 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
         mMap.moveCamera(CameraUpdateFactory.newLatLng(defaultLocation));
         centerMarker = mMap.addMarker(new MarkerOptions().position(defaultLocation).title("Selected Location"));
         selectedLocation =defaultLocation;
-      updateLocationText();
+        updateLocationText();
     }
 
 }

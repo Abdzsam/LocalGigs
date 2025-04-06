@@ -47,15 +47,7 @@ public class ProfileActivity extends AppCompatActivity {
         ViewPager2 viewPager = findViewById(R.id.view_pager);
 
         viewPager.setAdapter(new SectionPagerAdapter(getSupportFragmentManager(), getLifecycle(), user));
-        new TabLayoutMediator(layout, viewPager, ((tab, position) -> {
-            if (position == 0){
-                tab.setText(tabs[(position)]);
-            }
-            else if (position == 1){
-                tab.setText(tabs[(position)]);
-            }
-
-        })).attach();
+        new TabLayoutMediator(layout, viewPager, (tab, position) -> tab.setText(tabs[position])).attach();
     }
 
 

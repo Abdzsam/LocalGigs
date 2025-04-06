@@ -7,11 +7,7 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.gms.maps.model.LatLng;
-
 import ca.dal.csci3130.g21.R;
-import ca.dal.csci3130.g21.data.filtering.FilterParameters;
-import ca.dal.csci3130.g21.data.filtering.impl.FilterUtil;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 
 public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHolder> {

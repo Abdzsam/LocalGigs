@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Filter;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -88,7 +87,7 @@ public class SearchActivity extends AppCompatActivity {
 
             @Override
             public void onStartTrackingTouch(SeekBar seekBar) {
-
+                // don't care
             }
 
             @Override
@@ -99,7 +98,7 @@ public class SearchActivity extends AppCompatActivity {
 
         updatePayText(getMinPay());
 
-        adapter = new ArrayAdapter<EFilterSorting>(this, R.layout.spinner_item, R.id.itemTextView, EFilterSorting.values());
+        adapter = new ArrayAdapter<>(this, R.layout.spinner_item, R.id.itemTextView, EFilterSorting.values());
         sortingSpinner.setAdapter(adapter);
 
         sortingSpinner.setSelection(adapter.getPosition(EFilterSorting.UNSPECIFIED));
@@ -124,7 +123,7 @@ public class SearchActivity extends AppCompatActivity {
     private double getMinPay() {
         var value = paySeeker.getProgress();
 
-        return ((float) value / 100.0) * MAX_MIN_PAY;
+        return value / 100.0 * MAX_MIN_PAY;
     }
 
     private void updatePayText(double pay) {

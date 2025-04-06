@@ -14,29 +14,23 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.Objects;
-
 import ca.dal.csci3130.g21.JobViewingActivity;
-import ca.dal.csci3130.g21.data.filtering.FilterParameters;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.users.EUserRole;
 import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
 import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
-import ca.dal.csci3130.g21.ui.postinglist.PostingAdapter;
-import ca.dal.csci3130.g21.ui.postinglist.PostingListFragment;
 
 public class HistoryListFragment extends Fragment {
 
     private FragmentPostingsBinding binding;
     private HistoryAdapter adapter;
-    private JobPostingDataLayer jobPostingDataLayer;
     private String userId;
     private String userRole;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        jobPostingDataLayer = new JobPostingDataLayer();
+        var jobPostingDataLayer = new JobPostingDataLayer();
 
         binding = FragmentPostingsBinding.inflate(inflater, container, false);
         View root = binding.getRoot();

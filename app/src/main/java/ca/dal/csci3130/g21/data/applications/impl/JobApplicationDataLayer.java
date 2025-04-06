@@ -12,6 +12,9 @@ import ca.dal.csci3130.g21.data.applications.JobApplicationDataModel;
 
 public class JobApplicationDataLayer implements IJobApplicationDataLayer {
 
+    public static final String APPLICATIONS_COLLECTION = "applications";
+    public static final String FIELD_EMPLOYEE_ID = "employeeId";
+    public static final String FIELD_JOB_ID = "jobId";
     private final FirebaseFirestore db;
 
     public JobApplicationDataLayer(){
@@ -22,10 +25,10 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
         var future = new CompletableFuture<String>();
 
         Map<String, Object> app = new HashMap<>();
-        app.put("employeeId", application.employeeId());
-        app.put("jobId", application.jobId());
+        app.put(FIELD_EMPLOYEE_ID, application.employeeId());
+        app.put(FIELD_JOB_ID, application.jobId());
 
-        db.collection("applications")
+        db.collection(APPLICATIONS_COLLECTION)
                 .add(app)
                 .addOnCompleteListener(result -> {
                     if (result.isSuccessful()){
@@ -43,8 +46,8 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
     public CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsForJob(String postId) {
         var future = new CompletableFuture<Map<String, JobApplicationDataModel>>();
 
-        db.collection("applications")
-                .whereEqualTo("jobId", postId)
+        db.collection(APPLICATIONS_COLLECTION)
+                .whereEqualTo(FIELD_JOB_ID, postId)
                 .get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
@@ -72,8 +75,8 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
     public CompletableFuture<Map<String, JobApplicationDataModel>> getApplicationsOfEmployee(String userId) {
         var future = new CompletableFuture<Map<String, JobApplicationDataModel>>();
 
-        db.collection("applications")
-                .whereEqualTo("employeeId", userId)
+        db.collection(APPLICATIONS_COLLECTION)
+                .whereEqualTo(FIELD_EMPLOYEE_ID, userId)
                 .get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
@@ -102,18 +105,13 @@ public class JobApplicationDataLayer implements IJobApplicationDataLayer {
     public CompletableFuture<Boolean> hasUserApplied(String userId, String postId) {
         var future = new CompletableFuture<Boolean>();
 
-        db.collection("applications")
-                .whereEqualTo("jobId", postId)
-                .whereEqualTo("employeeId", userId)
+        db.collection(APPLICATIONS_COLLECTION)
+                .whereEqualTo(FIELD_JOB_ID, postId)
+                .whereEqualTo(FIELD_EMPLOYEE_ID, userId)
                 .get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
-                        if (task.getResult().isEmpty()){
-                            future.complete(false);
-                        }
-                        else {
-                            future.complete(true);
-                        }
+                        future.complete(!task.getResult().isEmpty());
                     }
                     else {
                         future.completeExceptionally(task.getException());

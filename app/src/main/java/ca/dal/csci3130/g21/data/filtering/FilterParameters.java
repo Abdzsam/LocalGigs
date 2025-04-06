@@ -38,16 +38,14 @@ public record FilterParameters(
 ) implements Parcelable {
     public static final FilterParameters DEFAULT = new FilterParameters(null, null, Double.MAX_VALUE, 0d, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterID.NONE);
 
-    public static final Creator<FilterParameters> CREATOR = new Creator<FilterParameters>() {
-        public FilterID employer;
-
+    public static final Creator<FilterParameters> CREATOR = new Creator<>() {
         @Override
         public FilterParameters createFromParcel(Parcel in) {
             var location = in.readParcelable(LatLng.class.getClassLoader(), LatLng.class);
             var maximumDistance = in.readDouble();
             var minimumPay = in.readDouble();
             var keywords = in.readString();
-            var sorting = EFilterSorting.valueOf(EFilterSorting.class, in.readString());
+            var sorting = Enum.valueOf(EFilterSorting.class, in.readString());
             Set<String> tags = null;
             var len = in.readInt();
             if (len != 0) {
@@ -59,16 +57,16 @@ public record FilterParameters(
             var completed = ECompleted.values()[in.readInt()];
             var selectedID = in.readInt();
             FilterID employer;
-            if (0 == selectedID){
+            if (0 == selectedID) {
                 employer = FilterID.ANY;
-            } else if (1 == selectedID){
+            } else if (1 == selectedID) {
                 employer = FilterID.NONE;
             } else {
                 employer = FilterID.custom(in.readString());
             }
             selectedID = in.readInt();
             FilterID assignee;
-            if (selectedID == 0){
+            if (selectedID == 0) {
                 assignee = FilterID.ANY;
             } else if (selectedID == 1) {
                 assignee = FilterID.NONE;
@@ -112,7 +110,7 @@ public record FilterParameters(
             dest.writeInt(1);
         } else {
             dest.writeInt(2);
-            dest.writeString(employer.getID());
+            dest.writeString(employer.getId());
         }
         if (assignee.equals(FilterID.ANY)){
             dest.writeInt(0);
@@ -120,7 +118,7 @@ public record FilterParameters(
             dest.writeInt(1);
         } else {
             dest.writeInt(2);
-            dest.writeString(assignee.getID());
+            dest.writeString(assignee.getId());
         }
     }
 }

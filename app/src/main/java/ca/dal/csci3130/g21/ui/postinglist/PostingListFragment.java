@@ -14,17 +14,14 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-
 import ca.dal.csci3130.g21.JobViewingActivity;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
-import ca.dal.csci3130.g21.data.postings.JobPostingModel;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
 
 public class PostingListFragment extends Fragment {
 
+    public static final String FILTER_ARGUMENT_ID = "FILTER";
     private FragmentPostingsBinding binding;
     private PostingAdapter adapter;
     private JobPostingDataLayer layer;
@@ -35,7 +32,7 @@ public class PostingListFragment extends Fragment {
     public static PostingListFragment withFiltering(FilterParameters parameters) {
         var frag = new PostingListFragment();
         var bundle = new Bundle();
-        bundle.putParcelable("FILTER", parameters);
+        bundle.putParcelable(FILTER_ARGUMENT_ID, parameters);
         frag.setArguments(bundle);
         return frag;
     }
@@ -49,8 +46,8 @@ public class PostingListFragment extends Fragment {
         View root = binding.getRoot();
 
         FilterParameters params2 = FilterParameters.DEFAULT;
-        if (getArguments() != null && getArguments().containsKey("FILTER")) {
-            params2 = getArguments().getParcelable("FILTER", FilterParameters.class);
+        if (getArguments() != null && getArguments().containsKey(FILTER_ARGUMENT_ID)) {
+            params2 = getArguments().getParcelable(FILTER_ARGUMENT_ID, FilterParameters.class);
         }
 
         setFilterParameters(params2);
@@ -68,11 +65,8 @@ public class PostingListFragment extends Fragment {
     public void onResume(){
         super.onResume();
 
-        var layer = new JobPostingDataLayer();
         layer.filterPosts(FilterParameters.DEFAULT)
-                .thenAccept(result -> {
-                    adapter.setPosts(result.toArray(JobPostingRecord[]::new));
-                });
+                .thenAccept(result -> adapter.setPosts(result.toArray(JobPostingRecord[]::new)));
     }
 
     /**

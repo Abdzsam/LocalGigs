@@ -25,14 +25,8 @@ public record UserDataModel(
         long moneyPool
 ) {
     public float calculateReview() {
-        return ((float) ratingTotal/ratingCount);
+        return (float) ratingTotal/ratingCount;
     }
-
-    // Getters
-    public List<String> preferredJobTypes() { return preferredJobTypes; }
-    public GeoPoint location() { return location; }
-    public long radius() { return radius; }
-    public String getFcmToken() { return fcmToken; }
 
     public static UserDataModel fromSnapshot(DocumentSnapshot snapshot) {
         Map<String, Object> data = snapshot.getData();
@@ -51,12 +45,13 @@ public record UserDataModel(
         Number radiusNum = (Number) data.get("radius");
         long radius = radiusNum != null ? radiusNum.longValue() : 0L;
         String fcmToken = (String) data.get("fcmToken");
-        long moneyPool = ((Number) data.get("moneyPool")).longValue();
+        Number moneyPoolNum = ((Number) data.get("moneyPool"));
+        long moneyPool = moneyPoolNum != null ? moneyPoolNum.longValue() : 0L;
 
         return new UserDataModel(userId, email, name, role, ratingTotal, ratingCount, preferredJobTypes, location, radius, fcmToken, moneyPool);
     }
 
     public double calculateWithdraw(){
-        return ((double) moneyPool/100);
+        return (double) moneyPool/100;
     }
 }

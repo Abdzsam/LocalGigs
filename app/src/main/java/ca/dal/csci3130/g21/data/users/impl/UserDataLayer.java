@@ -2,6 +2,7 @@ package ca.dal.csci3130.g21.data.users.impl;
 
 import android.util.Log;
 
+import com.firebase.geofire.core.GeoHash;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -9,7 +10,6 @@ import com.google.firebase.firestore.GeoPoint;
 import com.google.firebase.firestore.Transaction;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -49,7 +49,9 @@ public class UserDataLayer implements IUserDataLayer {
                             List<String> preferredJobTypes = (List<String>) post.get("preferredJobTypes");
                             GeoPoint location = (GeoPoint) post.get("location");
                             Long radiusLong = (Long) post.get("radius");
-                            long radius = (radiusLong != null) ? radiusLong : 0;
+                            long radius = radiusLong != null ? radiusLong : 0;
+                            Long moneyPoolLong = (Long) post.get(MONEY_FIELD);
+                            long moneyPool = moneyPoolLong != null ? moneyPoolLong : 0;
                             String fcmToken = (String) post.get("fcmToken");
 
                             if (post.get(UserConstants.RATING_TOTAL) instanceof Long) {
@@ -66,7 +68,7 @@ public class UserDataLayer implements IUserDataLayer {
                                         location,
                                         radius,
                                         fcmToken,
-                                        (long) post.get(MONEY_FIELD));
+                                        moneyPool);
                             }
                             else {
                                 p = new UserDataModel(
@@ -80,7 +82,7 @@ public class UserDataLayer implements IUserDataLayer {
                                         location,
                                         radius,
                                         fcmToken,
-                                        (long) post.get(MONEY_FIELD));
+                                        moneyPool);
                             }
 
                             future.complete(p);
@@ -126,5 +128,15 @@ public class UserDataLayer implements IUserDataLayer {
                 return null;
             }).addOnSuccessListener(unused -> Log.v("RATE", "Transaction Complete"))
             .addOnFailureListener(unused -> Log.e("RATE", "Transaction Failed", unused));
+    }
+
+    @Override
+    public void updateUserLocation(String userId, GeoPoint geoPoint, String geoHash){
+        db.collection("user")
+                .document(userId)
+                .update(
+                        "location", geoPoint,
+                        "geohash", geoHash
+                );
     }
 }

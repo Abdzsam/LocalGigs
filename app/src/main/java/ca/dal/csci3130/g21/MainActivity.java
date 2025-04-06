@@ -5,13 +5,10 @@ import static android.view.View.GONE;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.location.Address;
-import android.location.Geocoder;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.Menu;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
@@ -33,10 +30,6 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.GeoPoint;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.GeoPoint;
-import com.google.firebase.messaging.FirebaseMessaging;
 
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -48,8 +41,6 @@ import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
@@ -58,7 +49,6 @@ import ca.dal.csci3130.g21.data.postfields.ECompleted;
 import ca.dal.csci3130.g21.data.postfields.FilterID;
 import ca.dal.csci3130.g21.data.postings.impl.JobPostingDataLayer;
 import ca.dal.csci3130.g21.data.users.EUserRole;
-import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
 import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
@@ -73,12 +63,13 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     private UserDataModel user;
     private UserDataLayer userDataLayer;
 
+    FirebaseFirestore db;
+
     private FusedLocationProviderClient mFusedLocationClient;
     private CompletableFuture<UserDataModel> userFuture;
 
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
     private GoogleMap mMap;
-    private FirebaseFirestore db;
     private JobPostingDataLayer jobPostingDataLayer;
 
 
@@ -94,6 +85,18 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         if(getUser()){
             userFuture.thenAccept(this::saveRole);
         }
+
+        // Get current FCM registration token
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    if (!task.isSuccessful()) {
+                        Log.w("FCM", "Fetching FCM token failed", task.getException());
+                        return;
+                    }
+                    String token = task.getResult();
+                    Log.d("FCM", "Token: " + token);
+                    QCFirebaseMessagingService.saveFcmTokenToFirestore(token);
+                });
 
 
         // Binding UI components using ViewBinding
@@ -152,7 +155,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     @Override
     public void onMapReady(GoogleMap googleMap) {
         mMap = googleMap;
-//        mMap.addMarker(new MarkerOptions().position(new LatLng(37.7749, -122.4194)).title("Test Marker"));
         Log.d("MainActivity", "Map is ready.");
         fetchAndDisplayJobLocations();
     }
@@ -210,19 +212,16 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                 String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
                 Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
                 //update user location
+                if (mAuth.getCurrentUser() == null) {
+                    return;
+                }
                 String userId = mAuth.getCurrentUser().getUid();
                 GeoPoint geoPoint = new GeoPoint(location.getLatitude(), location.getLongitude());
                 String geohash = GeoFireUtils.getGeoHashForLocation(
                         new GeoLocation(geoPoint.getLatitude(), geoPoint.getLongitude())
                 );
 
-                FirebaseFirestore.getInstance()
-                        .collection("user")
-                        .document(userId)
-                        .update(
-                                "location", geoPoint,
-                                "geohash", geohash
-                        );
+                userDataLayer.updateUserLocation(userId, geoPoint, geohash);
             } else {
                 Toast.makeText(MainActivity.this, "please grant permission for location", Toast.LENGTH_LONG).show();
             }

@@ -7,15 +7,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionException;
 import java.util.stream.Collectors;
 
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
-import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.SetOptions;
 
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
@@ -27,7 +23,19 @@ import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
 import kotlin.Triple;
 
 public class JobPostingDataLayer implements IJobPostingDataLayer {
-    public static final String POSTS_COLLECTION = "posts";
+    private static final String POSTS_COLLECTION = "posts";
+    private static final String ASSIGNEE_ID = "assigneeId";
+    private static final String COMPLETED = "completed";
+    private static final String DEADLINE = "deadline";
+    private static final String DATE_OF_POSTING = "dateOfPosting";
+    private static final String PAY = "pay";
+    private static final String TAGS = "tags";
+    private static final String LONGITUDE = "longitude";
+    private static final String LATITUDE = "latitude";
+    private static final String JOB_DESCRIPTION = "jobDescription";
+    private static final String EMPLOYER_ID = "employerID";
+    private static final String JOB_NAME = "jobName";
+
     private final FirebaseFirestore db;
 
     public JobPostingDataLayer(){
@@ -38,18 +46,17 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     public CompletableFuture<String> savePostToDb(JobPostingModel job) {
         var future = new CompletableFuture<String>();
         Map<String, Object> map = new HashMap<>();
-        map.put("jobName", job.jobName());
-        map.put("employerID", job.employerId());
-        map.put("jobDescription", job.jobDescription());
-        map.put("latitude", job.latitude());
-        map.put("longitude", job.longitude());
-//        ArrayList<String> list = new ArrayList<>(Arrays.asList(job.tags()));
-        map.put("tags", Arrays.asList(job.tags()));
-        map.put("pay", job.pay());
-        map.put("dateOfPosting", job.dateOfPosting());
-        map.put("deadline", job.deadline());
-        map.put("completed", job.complete());
-        map.put("assigneeId", job.assigneeId());
+        map.put(JOB_NAME, job.jobName());
+        map.put(EMPLOYER_ID, job.employerId());
+        map.put(JOB_DESCRIPTION, job.jobDescription());
+        map.put(LATITUDE, job.latitude());
+        map.put(LONGITUDE, job.longitude());
+        map.put(TAGS, Arrays.asList(job.tags()));
+        map.put(PAY, job.pay());
+        map.put(DATE_OF_POSTING, job.dateOfPosting());
+        map.put(DEADLINE, job.deadline());
+        map.put(COMPLETED, job.complete());
+        map.put(ASSIGNEE_ID, job.assigneeId());
 
         db.collection(POSTS_COLLECTION)
                 .add(map)
@@ -128,12 +135,9 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                 .document(postId)
                 .get().addOnCompleteListener(task -> {
                     var result = task.getResult();
-                    if (Objects.equals(Objects.requireNonNull(result.getData()).get("employerID"), userId)) {
-                        future.complete(true);
-                    }
-                    else {
-                        future.complete(false);
-                    }
+                    future.complete(
+                            Objects.equals(Objects.requireNonNull(result.getData()).get(EMPLOYER_ID), userId)
+                    );
                 });
 
         return future;
@@ -157,13 +161,13 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
 
         String roleType = "";
         if (role.equals(EUserRole.EMPLOYEE)){
-            roleType = "assigneeId";
+            roleType = ASSIGNEE_ID;
         }
         else if (role.equals(EUserRole.EMPLOYER)){
-            roleType = "employerID";
+            roleType = EMPLOYER_ID;
         }
 
-        db.collection("posts")
+        db.collection(POSTS_COLLECTION)
                 .whereEqualTo(roleType, userId)
                 .get()
                 .addOnCompleteListener(task -> {
@@ -199,11 +203,9 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
 
         // assign user
         db.runTransaction(transaction ->  {
-            transaction.update(ref, "assigneeId", userId);
+            transaction.update(ref, ASSIGNEE_ID, userId);
             return null;
-        }).addOnSuccessListener((a) -> {
-            updateFuture.complete(null);
-        }).addOnFailureListener(updateFuture::completeExceptionally);
+        }).addOnSuccessListener(a -> updateFuture.complete(null)).addOnFailureListener(updateFuture::completeExceptionally);
 
         // delete stuff
         db.collection("applications")
@@ -227,9 +229,9 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
     @Override
     public void completeJob(String postId) {
         Map<String, Boolean> data = new HashMap<>();
-        data.put("completed", true);
+        data.put(COMPLETED, true);
 
-        db.collection("posts").document(postId).set(data, SetOptions.merge());
+        db.collection(POSTS_COLLECTION).document(postId).set(data, SetOptions.merge());
     }
 
     private static List<JobPostingRecord> map2records(Map<String, JobPostingModel> input) {
@@ -238,32 +240,25 @@ public class JobPostingDataLayer implements IJobPostingDataLayer {
                 .collect(Collectors.toUnmodifiableList());
     }
     public CompletableFuture<Map<String, Triple<String, Double, Double>>> fetchJobLocations() {
-        return CompletableFuture.supplyAsync(() -> {
-            Map<String, Triple<String, Double, Double>> locations = new HashMap<>();
-            Task<QuerySnapshot> task = db.collection(POSTS_COLLECTION).get();
+        var future = new CompletableFuture<Map<String, Triple<String, Double, Double>>>();
 
-            try {
-                Tasks.await(task); // Synchronously wait for the Firestore call to complete
-
-                if (task.isSuccessful() && task.getResult() != null) {
-                    for (QueryDocumentSnapshot document : task.getResult()) {
-                        String jobName = document.getString("jobName");
-                        Double longitude = document.getDouble("longitude");
-                        Double latitude = document.getDouble("latitude");
+        db.collection(POSTS_COLLECTION).get()
+                .addOnCompleteListener(result -> {
+                    Map<String, Triple<String, Double, Double>> locations = new HashMap<>();
+                    for (QueryDocumentSnapshot document : result.getResult()) {
+                        String jobName = document.getString(JOB_NAME);
+                        Double longitude = document.getDouble(LONGITUDE);
+                        Double latitude = document.getDouble(LATITUDE);
 
                         if (jobName != null && longitude != null && latitude != null) {
                             locations.put(document.getId(), new Triple<>(jobName, latitude, longitude));
                         }
+                        future.complete(locations);
                     }
-                } else {
-                    throw task.getException(); // Propagate the exception if failed
-                }
-            } catch (Exception e) {
-                throw new CompletionException(e); // Wrap exceptions properly
-            }
+                })
+                .addOnFailureListener(future::completeExceptionally);
 
-            return locations;
-        });
+        return future;
     }
 
 
