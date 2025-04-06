@@ -11,6 +11,9 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
@@ -25,6 +28,22 @@ public class QCFirebaseMessagingService extends FirebaseMessagingService {
     public void onNewToken(@NonNull String token) {
         super.onNewToken(token);
         Log.d("FCM Token", "Token: " + token);
+        saveFcmTokenToFirestore(token);
+    }
+
+    public static void saveFcmTokenToFirestore(String token) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || token == null) return;
+
+        FirebaseFirestore
+                .getInstance()
+                .collection("user")
+                .document(user.getUid())
+                .update("fcmToken", token)
+                .addOnSuccessListener(aVoid ->
+                        Log.d("FCM", "Token saved to Firestore"))
+                .addOnFailureListener(e ->
+                        Log.e("FCM", "Error saving token", e));
     }
 
     //main method

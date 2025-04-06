@@ -45,7 +45,8 @@ public record UserDataModel(
         Number radiusNum = (Number) data.get("radius");
         long radius = radiusNum != null ? radiusNum.longValue() : 0L;
         String fcmToken = (String) data.get("fcmToken");
-        long moneyPool = ((Number) data.get("moneyPool")).longValue();
+        Number moneyPoolNum = ((Number) data.get("moneyPool"));
+        long moneyPool = moneyPoolNum != null ? moneyPoolNum.longValue() : 0L;
 
         return new UserDataModel(userId, email, name, role, ratingTotal, ratingCount, preferredJobTypes, location, radius, fcmToken, moneyPool);
     }

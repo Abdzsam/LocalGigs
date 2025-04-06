@@ -49,6 +49,8 @@ public class UserDataLayer implements IUserDataLayer {
                             GeoPoint location = (GeoPoint) post.get("location");
                             Long radiusLong = (Long) post.get("radius");
                             long radius = radiusLong != null ? radiusLong : 0;
+                            Long moneyPoolLong = (Long) post.get(MONEY_FIELD);
+                            long moneyPool = moneyPoolLong != null ? moneyPoolLong : 0;
                             String fcmToken = (String) post.get("fcmToken");
 
                             if (post.get(UserConstants.RATING_TOTAL) instanceof Long) {
@@ -65,7 +67,7 @@ public class UserDataLayer implements IUserDataLayer {
                                         location,
                                         radius,
                                         fcmToken,
-                                        (long) post.get(MONEY_FIELD));
+                                        moneyPool);
                             }
                             else {
                                 p = new UserDataModel(
@@ -79,7 +81,7 @@ public class UserDataLayer implements IUserDataLayer {
                                         location,
                                         radius,
                                         fcmToken,
-                                        (long) post.get(MONEY_FIELD));
+                                        moneyPool);
                             }
 
                             future.complete(p);

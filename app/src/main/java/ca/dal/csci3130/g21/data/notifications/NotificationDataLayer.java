@@ -88,17 +88,20 @@ public class NotificationDataLayer {
                         Log.d(NOTIFICATION_LOG, "User " + user.userId() + " distance: " + distance);
 
                         if (distance <= user.radius() && user.role() == EUserRole.EMPLOYEE) {
-                            Log.d(NOTIFICATION_LOG, "Sending notification to user " + user.userId());
+                            final String fcmToken = user.fcmToken();
+                            final String targetUserId = user.userId();
+
+                            Log.d(NOTIFICATION_LOG, "Sending notification to user " + targetUserId);
                             // Retrieve the auth token then send the notification using the user's FCM token.
                             getAccessToken(new AccessTokenListener() {
                                 @Override
                                 public void onAccessTokenReceived(String authToken) {
                                     // Use the getter method for the FCM token (if available, adjust as needed)
-                                    sendNotificationToEndpoint(user.fcmToken(), authToken, job, jodID);
+                                    sendNotificationToEndpoint(fcmToken, authToken, job, jodID);
                                 }
                                 @Override
                                 public void onAccessTokenError(Exception exception) {
-                                    Log.e(NOTIFICATION_LOG, "Error getting auth token for user " + user.userId() + ": " + exception.getMessage());
+                                    Log.e(NOTIFICATION_LOG, "Error getting auth token for user " + targetUserId + ": " + exception.getMessage());
                                 }
                             });
                         }
