@@ -92,6 +92,7 @@ public class NotificationDataLayer {
                             final String targetUserId = user.userId();
 
                             Log.d(NOTIFICATION_LOG, "Sending notification to user " + targetUserId);
+
                             // Retrieve the auth token then send the notification using the user's FCM token.
                             getAccessToken(new AccessTokenListener() {
                                 @Override
@@ -102,6 +103,7 @@ public class NotificationDataLayer {
                                 @Override
                                 public void onAccessTokenError(Exception exception) {
                                     Log.e(NOTIFICATION_LOG, "Error getting auth token for user " + targetUserId + ": " + exception.getMessage());
+
                                 }
                             });
                         }
