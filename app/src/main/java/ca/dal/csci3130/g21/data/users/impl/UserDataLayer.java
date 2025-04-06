@@ -138,4 +138,11 @@ public class UserDataLayer implements IUserDataLayer {
                         "geohash", geoHash
                 );
     }
+
+    @Override
+    public void updateMoneyPool(String userId, long money){
+        db.collection("user")
+                .document(userId)
+                .update("moneyPool", money);
+    }
 }

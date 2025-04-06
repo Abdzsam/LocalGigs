@@ -51,7 +51,19 @@ public record UserDataModel(
         return new UserDataModel(userId, email, name, role, ratingTotal, ratingCount, preferredJobTypes, location, radius, fcmToken, moneyPool);
     }
 
+    /**
+     * Calculates moneyPool from cents to dollars
+     * @return money in dollars
+     */
     public double calculateWithdraw(){
         return (double) moneyPool/100;
+    }
+
+    /**
+     * Calculates money from dollars to cents
+     * @return money in cents
+     */
+    public static long calculateDeposit(double money){
+        return (long) money*100;
     }
 }

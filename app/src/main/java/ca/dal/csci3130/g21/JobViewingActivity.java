@@ -195,6 +195,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
         } else {
             finishButton.setOnClickListener(v -> {
                 processPayment();
+                userDataLayer.updateMoneyPool(post.assigneeId(), UserDataModel.calculateDeposit(post.pay()));
                 jobPostingDataLayer.completeJob(postId);
                 userDataLayer.getUserById(post.assigneeId()).thenAccept(this::popupRating);
                 finishButton.setEnabled(false);
