@@ -199,6 +199,9 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                 String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
                 Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
                 //update user location
+                if (mAuth.getCurrentUser() == null) {
+                    return;
+                }
                 String userId = mAuth.getCurrentUser().getUid();
                 GeoPoint geoPoint = new GeoPoint(location.getLatitude(), location.getLongitude());
                 String geohash = GeoFireUtils.getGeoHashForLocation(
