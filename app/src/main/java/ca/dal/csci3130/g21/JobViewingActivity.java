@@ -274,7 +274,7 @@ public class JobViewingActivity extends AppCompatActivity implements OnMapReadyC
     private void setApplyButton(boolean applied, UserDataModel user){
         Button applyButton = findViewById(R.id.apply_button);
 
-        if (applied) {
+        if (applied || post.assigneeId() != null) {
             applyButton.setEnabled(false);
             return ;
         }
