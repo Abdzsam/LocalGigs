@@ -6,26 +6,29 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <EditText
-        android:id="@+id/job_name_posting"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="Name of the Job"
-        android:inputType="text"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="16dp" />
-
-    <EditText
         android:id="@+id/job_location_posting"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:hint="Job Location"
         android:inputType="text"
-        app:layout_constraintTop_toBottomOf="@id/job_name_posting"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+
+        android:layout_margin="16dp" />
+
+    <EditText
+        android:id="@+id/job_name_posting"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Name of the Job"
+        android:inputType="text"
+        app:layout_constraintTop_toBottomOf="@id/job_location_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
+
+
 
     <fragment
         android:id="@+id/mapFragment"
@@ -45,7 +48,7 @@
         android:layout_height="wrap_content"
         android:hint="Job Description"
         android:inputType="textMultiLine"
-        app:layout_constraintTop_toBottomOf="@id/job_location_posting"
+        app:layout_constraintTop_toBottomOf="@id/job_name_posting"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp" />
