@@ -87,6 +87,7 @@ public class MainActivityTest {
 
     @Test
     public void checkIfMoved2Preferences() throws UiObjectNotFoundException {
+        loginEmployer();
         openActionBarOverflowOrOptionsMenu(getInstrumentation().getTargetContext());
         UiObject preferences = device.findObject(new UiSelector().text("Preferences"));
         preferences.click();
