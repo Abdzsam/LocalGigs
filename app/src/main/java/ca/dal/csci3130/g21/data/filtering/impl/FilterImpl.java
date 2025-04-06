@@ -82,17 +82,9 @@ public class FilterImpl {
             stream = stream.filter(job -> !job.post().complete());
         }
 
-        if (parameters.assignee().equals(FilterID.NONE)){
-            stream = stream.filter(job -> job.post().assigneeId() == null);
-        } else if (!parameters.assignee().equals(FilterID.ANY)){
-            stream = stream.filter(job -> Objects.equals(job.post().assigneeId(), parameters.assignee().getId()));
-        }
+        stream = stream.filter(job -> parameters.assignee().test(job.post().assigneeId()));
+        stream = stream.filter(job -> parameters.employer().test(job.post().employerId()));
 
-        if (parameters.employer().equals(FilterID.NONE)){
-            stream = stream.filter(job -> job.post().employerId() == null);
-        } else if (!parameters.employer().equals(FilterID.ANY)){
-            stream = stream.filter(job -> Objects.equals(job.post().employerId(), parameters.employer().getId()));
-        }
         return stream;
     }
 }
