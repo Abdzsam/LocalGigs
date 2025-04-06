@@ -8,7 +8,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.List;
 
-public class PreferencesDataLayer implements IPreferenceDatalayer {
+public class PreferencesDataLayer {
     private static final String FIREBASE_LOG = "FIREBASE";
     private final FirebaseFirestore db;
     private final DocumentReference userRef;
@@ -66,12 +66,4 @@ public class PreferencesDataLayer implements IPreferenceDatalayer {
         void onFailure(Exception e);
     }
 
-    // The IPreferenceDatalayer methods for local prefs remain unchanged:
-    @Override public UserPreferences get() { /* your existing code */ return null; }
-    @Override public void update(UserPreferences prefs) { /* your existing code */ }
-
-    @Override
-    public void reset() {
-
-    }
 }
