@@ -1,23 +1,38 @@
 package ca.dal.csci3130.g21;
 
+import static android.view.View.GONE;
+
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.Menu;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import com.firebase.geofire.GeoFireUtils;
+import com.firebase.geofire.GeoLocation;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.location.Priority;
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.GeoPoint;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -27,22 +42,34 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.concurrent.CompletableFuture;
 
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
+import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
+import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.data.postfields.ECompleted;
+import ca.dal.csci3130.g21.data.postfields.FilterID;
+import ca.dal.csci3130.g21.data.postings.IJobPostingDataLayer;
 import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.data.users.IUserDataLayer;
 import ca.dal.csci3130.g21.data.users.UserDataModel;
-import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 import ca.dal.csci3130.g21.databinding.ActivityMainBinding;
+import ca.dal.csci3130.g21.ui.postinglist.PostingListFragment;
 import ca.dal.csci3130.g21.ui.profilecard.ProfileCardView;
+import kotlin.Triple;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements OnMapReadyCallback {
     private AppBarConfiguration mAppBarConfiguration;
     private FirebaseAuth mAuth;
     private FirebaseAuth.AuthStateListener authStateListener;
     private UserDataModel user;
-    private UserDataLayer userDataLayer;
+    private IUserDataLayer userDataLayer;
 
     private FusedLocationProviderClient mFusedLocationClient;
     private CompletableFuture<UserDataModel> userFuture;
+
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
+    private GoogleMap mMap;
+    private IJobPostingDataLayer jobPostingDataLayer;
 
 
     @Override
@@ -51,12 +78,24 @@ public class MainActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
 
-        userDataLayer = new UserDataLayer();
+        userDataLayer = DataLayerFactory.getDataLayer(DataLayerType.USERS);
 
 
         if(getUser()){
             userFuture.thenAccept(this::saveRole);
         }
+
+        // Get current FCM registration token
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    if (!task.isSuccessful()) {
+                        Log.w("FCM", "Fetching FCM token failed", task.getException());
+                        return;
+                    }
+                    String token = task.getResult();
+                    Log.d("FCM", "Token: " + token);
+                    QCFirebaseMessagingService.saveFcmTokenToFirestore(token);
+                });
 
 
         // Binding UI components using ViewBinding
@@ -92,28 +131,97 @@ public class MainActivity extends AppCompatActivity {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_gallery, R.id.nav_slideshow)
+                R.id.nav_home, R.id.nav_gallery)
                 .setOpenableLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
 
+
         // Listen for authentication state changes
         authStateListener = firebaseAuth -> invalidateOptionsMenu();
+        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.home_map);
+        if (mapFragment != null) {
+            mapFragment.getMapAsync(this);
+        }
+
+        jobPostingDataLayer = DataLayerFactory.getDataLayer(DataLayerType.JOB_POSTINGS);
     }
+
+    @Override
+    public void onMapReady(GoogleMap googleMap) {
+        mMap = googleMap;
+        Log.d("MainActivity", "Map is ready.");
+        fetchAndDisplayJobLocations();
+    }
+
+    private void fetchAndDisplayJobLocations() {
+        jobPostingDataLayer.fetchJobLocations()
+                .thenAccept(locations -> runOnUiThread(() -> {
+                    Log.d("JobLocation", "Total locations fetched: " + locations.size());
+                    if (mMap == null) {
+                        Log.e("MapError", "Google Map is not initialized.");
+                        return;
+                    }
+
+                    // Clear previous markers before adding new ones
+                    mMap.clear();
+
+                    // Add markers for each job location
+                    for (Triple<String, Double, Double> entry : locations.values()) {
+                        Log.d("JobLocation", "Fetched job: " + entry.getFirst() + ", Lat: " + entry.getSecond() + ", Long: " + entry.getThird());
+                        String jobName = entry.getFirst();
+                        double latitude = entry.getSecond();
+                        double longitude = entry.getThird();
+
+                        LatLng jobLocation = new LatLng(latitude, longitude);
+
+                        // Add marker to Google Map
+                        mMap.addMarker(new MarkerOptions()
+                                .position(jobLocation)
+                                .title(jobName)); // Set job name as title
+                    }
+
+                    // Optional: Move camera to the first job location
+                    if (!locations.isEmpty()) {
+                        Triple<String, Double, Double> firstEntry = locations.values().iterator().next();
+                        LatLng firstLocation = new LatLng(firstEntry.getSecond(), firstEntry.getThird());
+                        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(firstLocation, 2));
+                    }
+
+                }))
+                .exceptionally(e -> {
+                    Log.e("Firestore Error", "Failed to fetch job locations", e);
+                    return null;
+                });
+    }
+
+
 
     private void getLocation(){
 
         if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
-        mFusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
+        mFusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null).addOnSuccessListener(location -> {
             if (location != null) {
                 String locationMess = "latitude: " + location.getLatitude() + " longitude: " + location.getLongitude();
                 Toast.makeText(MainActivity.this,locationMess,Toast.LENGTH_LONG).show();
+                //update user location
+                if (mAuth.getCurrentUser() == null) {
+                    return;
+                }
+                String userId = mAuth.getCurrentUser().getUid();
+                GeoPoint geoPoint = new GeoPoint(location.getLatitude(), location.getLongitude());
+                String geohash = GeoFireUtils.getGeoHashForLocation(
+                        new GeoLocation(geoPoint.getLatitude(), geoPoint.getLongitude())
+                );
+
+                userDataLayer.updateUserLocation(userId, geoPoint, geohash);
             } else {
-                Toast.makeText(MainActivity.this, "please grant permission for locaiton", Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, "please grant permission for location", Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -139,11 +247,18 @@ public class MainActivity extends AppCompatActivity {
         MenuItem loginItem = menu.findItem(R.id.action_login);
 
         MenuItem prefsItem = menu.findItem(R.id.action_settings);
-        MenuItem rating = menu.findItem(R.id.rating);
+        MenuItem withdrawItem = menu.findItem(R.id.withdraw_button);
         MenuItem search = menu.findItem(R.id.action_search);
 
         prefsItem.setOnMenuItemClickListener(i -> {
             var intent = new Intent(this, PreferencesActivity.class);
+            startActivity(intent);
+            return true;
+        });
+
+        withdrawItem.setOnMenuItemClickListener(i -> {
+            var intent = new Intent(this, WithdrawActivity.class);
+            intent.putExtra("userId", user.userId());
             startActivity(intent);
             return true;
         });
@@ -154,11 +269,6 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        rating.setOnMenuItemClickListener(i -> {
-            RatingDialogFragment dialog = RatingDialogFragment.newInstance(user.userId(), user.name());
-            dialog.show(getSupportFragmentManager(), "RatingDialog");
-            return true;
-        });
 
         // Update menu title based on authentication state
         if (mAuth.getCurrentUser() != null) {
@@ -179,7 +289,6 @@ public class MainActivity extends AppCompatActivity {
                 mAuth.signOut();
                 Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(this, LoginActivity.class));
-                finish();
             } else {
                 startActivity(new Intent(this, LoginActivity.class));
             }
@@ -195,6 +304,16 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         return NavigationUI.navigateUp(navController, mAppBarConfiguration)
                 || super.onSupportNavigateUp();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (mAuth.getCurrentUser() != null) {
+            userDataLayer.getUserById(mAuth.getCurrentUser().getUid())
+                    .thenAccept(this::saveRole);
+        }
     }
 
     private void createJobPostingActivity() {
@@ -217,7 +336,34 @@ public class MainActivity extends AppCompatActivity {
         this.user = user;
         NavigationView a = (NavigationView) this.findViewById(R.id.nav_view);
         ProfileCardView profile =  (ProfileCardView) ((ViewGroup) a.getHeaderView(0)).getChildAt(0);
+
+
         profile.setUserName(user.name());
-        profile.setRating(1);
+        profile.setRating(user.calculateReview());
+        profile.setId(user.userId());
+
+        if (user.role() == EUserRole.EMPLOYER) {
+            ((DrawerLayout) mAppBarConfiguration.getOpenableLayout())
+                    .findViewById(R.id.nav_gallery)
+                    .setVisibility(GONE);
+
+            ((PostingListFragment) getForegroundFragment())
+                    .setFilterParameters(new FilterParameters(
+                            null,
+                            null,
+                            0,
+                            0,
+                            null,
+                            EFilterSorting.AGE,
+                            ECompleted.NOTCOMPLETED,
+                            FilterID.custom(user.userId()),
+                            FilterID.ANY
+                    ));
+        }
+    }
+
+    private Fragment getForegroundFragment(){
+        Fragment navHostFragment = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
+        return navHostFragment == null ? null : navHostFragment.getChildFragmentManager().getFragments().get(0);
     }
 }

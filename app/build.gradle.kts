@@ -1,12 +1,24 @@
+import java.io.FileInputStream
+import java.util.Properties
+
+import com.android.build.api.dsl.Packaging
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
 }
 
+var credntialsPropertiesFile = rootProject.file("gradle.properties")
+var credentialsProperties = Properties()
+credentialsProperties.load(FileInputStream(credntialsPropertiesFile))
+
 android {
     namespace = "ca.dal.csci3130.g21"
     compileSdk = 35
+    buildFeatures {
+        buildConfig = true
+    }
 
     defaultConfig {
         applicationId = "ca.dal.csci3130.g21"
@@ -16,6 +28,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "PAYPAL_CLIENT_ID", (credentialsProperties["PAYPAL_CLIENT_ID"].toString()))
     }
 
     buildTypes {
@@ -36,6 +49,12 @@ android {
     }
     buildFeatures {
         viewBinding = true
+    }
+    packaging {
+        resources {
+            excludes += "META-INF/INDEX.LIST"
+            excludes += "META-INF/DEPENDENCIES"
+        }
     }
 }
 
@@ -62,11 +81,25 @@ dependencies {
     implementation(libs.firebase.auth.v2320)
     implementation(libs.androidx.swiperefreshlayout)
 
+    //Notification
+    implementation(libs.firebase.messaging)
+    implementation(libs.geofire.android)
+    implementation(libs.google.auth.library.oauth2.http)
+
+    //Notification
+    implementation(libs.firebase.messaging)
+    implementation(libs.geofire.android)
+
     //maps
     implementation (libs.play.services.maps.v1900);
     implementation (libs.play.services.location.v2110);
-    implementation (libs.android.maps.utils);
+    implementation (libs.android.maps.utils)
+    implementation(libs.volley);
+    implementation(libs.androidx.legacy.support.v4)
+    implementation(libs.androidx.recyclerview);
 
+    implementation(libs.paypal.android.sdk)
+    implementation(libs.converter.gson)
 
     testImplementation(libs.junit)
     testImplementation(libs.core)
@@ -79,7 +112,5 @@ dependencies {
     androidTestImplementation(libs.rules)
     androidTestImplementation(libs.espresso.intents)
     androidTestImplementation (libs.mockito.android)
-
-
 
 }

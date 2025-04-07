@@ -87,6 +87,7 @@ public class MainActivityTest {
 
     @Test
     public void checkIfMoved2Preferences() throws UiObjectNotFoundException {
+        loginEmployer();
         openActionBarOverflowOrOptionsMenu(getInstrumentation().getTargetContext());
         UiObject preferences = device.findObject(new UiSelector().text("Preferences"));
         preferences.click();
@@ -109,5 +110,14 @@ public class MainActivityTest {
         preferences.click();
         UiObject title = device.findObject(new UiSelector().text("Sorting"));
         assertTrue(title.exists());
+    }
+
+    @Test
+    public void checkIfMoved2Withdraw() throws UiObjectNotFoundException {
+        openActionBarOverflowOrOptionsMenu(getInstrumentation().getTargetContext());
+        UiObject preferences = device.findObject(new UiSelector().text("Withdraw"));
+        preferences.click();
+        UiObject button = device.findObject(new UiSelector().text("WITHDRAW"));
+        assertTrue(button.exists());
     }
 }

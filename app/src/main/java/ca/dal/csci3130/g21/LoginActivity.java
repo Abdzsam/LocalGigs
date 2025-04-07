@@ -18,6 +18,8 @@ public class LoginActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
     private ProgressBar progressBar;
 
+    private boolean registered = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -44,8 +46,8 @@ public class LoginActivity extends AppCompatActivity {
 
         // Handle register link click, redirect to RegisterActivity
         registerLink.setOnClickListener(v -> {
-            startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
-            finish();
+            startActivity(new Intent(this, RegisterActivity.class));
+            registered = true;
         });
     }
 
@@ -90,5 +92,13 @@ public class LoginActivity extends AppCompatActivity {
                         Toast.makeText(LoginActivity.this, "Login failed: " + error, Toast.LENGTH_LONG).show();
                     }
                 });
+    }
+
+    @Override
+    public void onResume(){
+        super.onResume();
+        if (registered){
+            finish();
+        }
     }
 }

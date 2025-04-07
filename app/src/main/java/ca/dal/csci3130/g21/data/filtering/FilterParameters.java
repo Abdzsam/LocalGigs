@@ -9,10 +9,11 @@ import com.google.android.gms.maps.model.LatLng;
 
 import org.jetbrains.annotations.Nullable;
 
-import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
+
+import ca.dal.csci3130.g21.data.postfields.ECompleted;
+import ca.dal.csci3130.g21.data.postfields.FilterID;
 
 /**
  * A record storing all of the parameters used to search the database, and how the result should be sorted
@@ -30,18 +31,21 @@ public record FilterParameters(
         double maximumDistance,
         double minimumPay,
         @Nullable String keywords,
-        EFilterSorting sorting
+        EFilterSorting sorting,
+        ECompleted completed,
+        FilterID employer,
+        FilterID assignee
 ) implements Parcelable {
-    public static final FilterParameters DEFAULT = new FilterParameters(null, null, Double.MAX_VALUE, 0d, null, EFilterSorting.UNSPECIFIED);
+    public static final FilterParameters DEFAULT = new FilterParameters(null, null, Double.MAX_VALUE, 0d, null, EFilterSorting.UNSPECIFIED, ECompleted.NOTCOMPLETED, FilterID.ANY, FilterID.NONE);
 
-    public static final Creator<FilterParameters> CREATOR = new Creator<FilterParameters>() {
+    public static final Creator<FilterParameters> CREATOR = new Creator<>() {
         @Override
         public FilterParameters createFromParcel(Parcel in) {
             var location = in.readParcelable(LatLng.class.getClassLoader(), LatLng.class);
             var maximumDistance = in.readDouble();
             var minimumPay = in.readDouble();
             var keywords = in.readString();
-            var sorting = EFilterSorting.valueOf(EFilterSorting.class, in.readString());
+            var sorting = Enum.valueOf(EFilterSorting.class, in.readString());
             Set<String> tags = null;
             var len = in.readInt();
             if (len != 0) {
@@ -50,7 +54,26 @@ public record FilterParameters(
                     tags.add(in.readString());
                 }
             }
-            return new FilterParameters(tags, location, maximumDistance, minimumPay, keywords, sorting);
+            var completed = ECompleted.values()[in.readInt()];
+            var selectedID = in.readInt();
+            FilterID employer;
+            if (0 == selectedID) {
+                employer = FilterID.ANY;
+            } else if (1 == selectedID) {
+                employer = FilterID.NONE;
+            } else {
+                employer = FilterID.custom(in.readString());
+            }
+            selectedID = in.readInt();
+            FilterID assignee;
+            if (selectedID == 0) {
+                assignee = FilterID.ANY;
+            } else if (selectedID == 1) {
+                assignee = FilterID.NONE;
+            } else {
+                assignee = FilterID.custom(in.readString());
+            }
+            return new FilterParameters(tags, location, maximumDistance, minimumPay, keywords, sorting, completed, employer, assignee);
         }
 
         @Override
@@ -79,6 +102,23 @@ public record FilterParameters(
             for (var tag : tags) {
                 dest.writeString(tag);
             }
+        }
+        dest.writeInt(completed.ordinal());
+        if (employer.equals(FilterID.ANY)){
+           dest.writeInt(0);
+        } else if (employer.equals(FilterID.NONE)){
+            dest.writeInt(1);
+        } else {
+            dest.writeInt(2);
+            dest.writeString(employer.getId());
+        }
+        if (assignee.equals(FilterID.ANY)){
+            dest.writeInt(0);
+        } else if (assignee.equals(FilterID.NONE)) {
+            dest.writeInt(1);
+        } else {
+            dest.writeInt(2);
+            dest.writeString(assignee.getId());
         }
     }
 }

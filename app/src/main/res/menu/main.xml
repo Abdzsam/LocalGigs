@@ -6,15 +6,18 @@
         android:orderInCategory="100"
         android:title="@string/action_settings"
         app:showAsAction="never" />
+
     <item
-        android:id="@+id/rating"
+        android:id="@+id/withdraw_button"
         android:orderInCategory="101"
-        android:title="rating"
+        android:title="@string/withdraw"
         app:showAsAction="never" />
+
     <item
         android:id="@+id/action_login"
         android:title="Login"
-        app:showAsAction="always" />
+        app:showAsAction="always"
+        />
 
     <item
         android:id="@+id/action_search"

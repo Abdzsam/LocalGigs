@@ -59,7 +59,7 @@ public class TagInputView extends FlexboxLayout {
         Chip chip = new Chip(this.getContext());
         chip.setText(value);
         chip.setCloseIconVisible(true);
-        var group = ((ViewGroup) textInput.getParent());
+        var group = (ViewGroup) textInput.getParent();
 
         chip.setOnCloseIconClickListener(event -> {
             var index = tags.indexOf(value);
@@ -68,10 +68,16 @@ public class TagInputView extends FlexboxLayout {
             }
             tags.remove(index);
             group.removeViewAt(index);
+            if (tagsChangedListener != null) {
+                tagsChangedListener.onTagsChanged(tags);
+            }
         });
 
         group.addView(chip, group.getChildCount() - 1);
         tags.add(value);
+        if (tagsChangedListener != null && !suppressTagEvents) {
+            tagsChangedListener.onTagsChanged(tags);
+        }
     }
 
     /**
@@ -81,5 +87,36 @@ public class TagInputView extends FlexboxLayout {
      */
     public String[] getTags() {
         return tags.toArray(String[]::new);
+    }
+
+    public interface OnTagsChangedListener {
+        void onTagsChanged(List<String> tags);
+    }
+
+    private OnTagsChangedListener tagsChangedListener;
+    private boolean suppressTagEvents = false;
+
+    public void setOnTagsChangedListener(OnTagsChangedListener listener) {
+        this.tagsChangedListener = listener;
+    }
+
+    public void setTags(List<String> tags, boolean suppressEvents) {
+        this.tags.clear();
+        ViewGroup parent = (ViewGroup) textInput.getParent();
+        // Remove all chips except the EditText
+        int childCount = parent.getChildCount();
+        for (int i = childCount - 1; i >= 0; i--) {
+            if (parent.getChildAt(i) != textInput) {
+                parent.removeViewAt(i);
+            }
+        }
+        suppressTagEvents = true;
+        for (String tag : tags) {
+            addTag(tag);
+        }
+        suppressTagEvents = false;
+        if (!suppressEvents && tagsChangedListener != null) {
+            tagsChangedListener.onTagsChanged(this.tags);
+        }
     }
 }

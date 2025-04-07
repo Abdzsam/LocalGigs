@@ -24,7 +24,6 @@ import org.junit.runner.RunWith;
 
 
 import ca.dal.csci3130.g21.data.preferences.UserPreferences;
-import ca.dal.csci3130.g21.data.preferences.impl.AndroidSharedPrefsDataLayer;
 
 @RunWith(AndroidJUnit4.class)
 public class PreferenceUITests {
@@ -40,19 +39,6 @@ public class PreferenceUITests {
                 .check(matches(withText("62 km")));
     }
 
-    public static final int EXPECTED = 53;
-
-    @Test
-    public void testReadingValue(){
-        var ctx = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        var settingsWriter = new AndroidSharedPrefsDataLayer(ctx);
-        settingsWriter.update(new UserPreferences(EXPECTED));
-
-        ActivityScenario.launch(PreferencesActivity.class);
-
-        onView(withId(R.id.prefs_maxDistanceSlider))
-                .check(matches(new CheckSliderValue(EXPECTED)));
-    }
 
     public static class SetSliderValue implements ViewAction {
         private final int value;

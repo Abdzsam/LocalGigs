@@ -13,8 +13,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
 import ca.dal.csci3130.g21.data.users.IUserDataLayer;
-import ca.dal.csci3130.g21.data.users.impl.UserDataLayer;
 
 public class RatingDialogFragment extends DialogFragment {
     private String userId;
@@ -23,7 +24,7 @@ public class RatingDialogFragment extends DialogFragment {
 
 
     public RatingDialogFragment() {
-        layer = new UserDataLayer();
+        layer = DataLayerFactory.getDataLayer(DataLayerType.USERS);
     }
 
     public static RatingDialogFragment newInstance(String userId, String userName) {
@@ -64,6 +65,7 @@ public class RatingDialogFragment extends DialogFragment {
         submitButton.setOnClickListener(v -> {
             float rating = ratingBar.getRating();
             saveRating(userId, rating);
+            dismiss();
         });
 
         builder.setView(view);
@@ -73,13 +75,4 @@ public class RatingDialogFragment extends DialogFragment {
     public void saveRating(String personId, float rating) {
         layer.addReview(personId, rating);
     }
-
-
-        //write this code below to call this fragment from other activities.
-//    String userId = "Enf31jJQ19hF88RihDqUkYADc4A3";  // Replace with actual user ID
-//    String userName = "test6@dal.ca";  // Replace with actual name
-//
-//    RatingDialogFragment dialog = RatingDialogFragment.newInstance(userId, userName);
-//        dialog.show(getSupportFragmentManager(), "RatingDialog");
-
 }

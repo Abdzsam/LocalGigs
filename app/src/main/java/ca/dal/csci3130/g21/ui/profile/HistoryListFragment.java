@@ -1,0 +1,90 @@
+package ca.dal.csci3130.g21.ui.profile;
+
+import static ca.dal.csci3130.g21.JobViewingActivity.TARGET_POST_ID;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import ca.dal.csci3130.g21.JobViewingActivity;
+import ca.dal.csci3130.g21.data.DataLayerFactory;
+import ca.dal.csci3130.g21.data.DataLayerType;
+import ca.dal.csci3130.g21.data.users.EUserRole;
+import ca.dal.csci3130.g21.databinding.FragmentPostingsBinding;
+import ca.dal.csci3130.g21.ui.postinglist.JobPostingRecord;
+
+public class HistoryListFragment extends Fragment {
+
+    private FragmentPostingsBinding binding;
+    private HistoryAdapter adapter;
+    private String userId;
+    private String userRole;
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater,
+                             ViewGroup container, Bundle savedInstanceState) {
+        var jobPostingDataLayer = DataLayerFactory.getDataLayer(DataLayerType.JOB_POSTINGS);
+
+        binding = FragmentPostingsBinding.inflate(inflater, container, false);
+        View root = binding.getRoot();
+
+        userId = getArguments().getString("userId");
+        userRole = getArguments().getString("role");
+
+        EUserRole role = EUserRole.fromString(userRole);
+
+
+        binding.refreshView.setOnRefreshListener(() -> jobPostingDataLayer.getUserHistory(userId, role)
+                .thenAccept(result -> {
+                    adapter.setPosts(result.toArray(JobPostingRecord[]::new));
+                    binding.refreshView.setRefreshing(false);
+                }));
+        jobPostingDataLayer.getUserHistory(userId, role)
+                .thenAccept(result -> {
+                    var formatted = result.toArray(JobPostingRecord[]::new);
+                    RecyclerView recyclerView = binding.recyclerView;
+                    recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
+                    adapter = new HistoryAdapter(formatted, model -> {
+                        Log.v("CLICK", "You have clicked the job: " + model.id());
+
+                        var context = getContext();
+                        Intent intent = new Intent(context, JobViewingActivity.class);
+                        intent.putExtra(TARGET_POST_ID, model);
+                        startActivity(intent);
+                    });
+                    recyclerView.setAdapter(adapter);
+                })
+                .exceptionally(ex -> {
+                    Log.e("POSTING_FRAGMENT", "Couldn't load posts", ex);
+                    return null;
+                });
+
+        return root;
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+
+    @Override
+    public void onResume(){
+        super.onResume();
+
+        var layer = DataLayerFactory.getDataLayer(DataLayerType.JOB_POSTINGS);
+        layer.getUserHistory(userId, EUserRole.fromString(userRole))
+                .thenAccept(result -> {
+                    adapter.setPosts(result.toArray(JobPostingRecord[]::new));
+                    binding.refreshView.setRefreshing(false);
+                });
+    }
+}

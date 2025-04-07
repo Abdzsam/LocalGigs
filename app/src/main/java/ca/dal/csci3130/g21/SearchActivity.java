@@ -25,6 +25,8 @@ import java.util.Set;
 
 import ca.dal.csci3130.g21.data.filtering.EFilterSorting;
 import ca.dal.csci3130.g21.data.filtering.FilterParameters;
+import ca.dal.csci3130.g21.data.postfields.ECompleted;
+import ca.dal.csci3130.g21.data.postfields.FilterID;
 import ca.dal.csci3130.g21.ui.taginput.TagInputView;
 
 public class SearchActivity extends AppCompatActivity {
@@ -85,7 +87,7 @@ public class SearchActivity extends AppCompatActivity {
 
             @Override
             public void onStartTrackingTouch(SeekBar seekBar) {
-
+                // don't care
             }
 
             @Override
@@ -96,7 +98,7 @@ public class SearchActivity extends AppCompatActivity {
 
         updatePayText(getMinPay());
 
-        adapter = new ArrayAdapter<EFilterSorting>(this, R.layout.spinner_item, R.id.itemTextView, EFilterSorting.values());
+        adapter = new ArrayAdapter<>(this, R.layout.spinner_item, R.id.itemTextView, EFilterSorting.values());
         sortingSpinner.setAdapter(adapter);
 
         sortingSpinner.setSelection(adapter.getPosition(EFilterSorting.UNSPECIFIED));
@@ -121,7 +123,7 @@ public class SearchActivity extends AppCompatActivity {
     private double getMinPay() {
         var value = paySeeker.getProgress();
 
-        return ((float) value / 100.0) * MAX_MIN_PAY;
+        return value / 100.0 * MAX_MIN_PAY;
     }
 
     private void updatePayText(double pay) {
@@ -137,10 +139,13 @@ public class SearchActivity extends AppCompatActivity {
         return new FilterParameters(
                 tags,
                 location,
-                100.0,
+                10000.0,
                 getMinPay(),
                 keywords,
-                sorting
+                sorting,
+                ECompleted.NOTCOMPLETED,
+                FilterID.ANY,
+                FilterID.NONE
         );
 
     }
