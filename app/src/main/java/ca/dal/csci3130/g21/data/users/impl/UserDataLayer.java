@@ -105,6 +105,7 @@ public class UserDataLayer implements IUserDataLayer {
         user.put("location", data.location());
         user.put("radius", data.radius());
         user.put("fcmToken", data.fcmToken());
+        user.put("moneyPool", 0);
 
         db.collection(USER)
                 .document(data.userId())

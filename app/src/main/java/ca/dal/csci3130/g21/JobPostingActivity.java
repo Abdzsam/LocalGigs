@@ -1,6 +1,7 @@
 package ca.dal.csci3130.g21;
 
 import android.app.DatePickerDialog;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.EditText;
@@ -8,9 +9,11 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.Volley;
+import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -166,9 +169,28 @@ public class JobPostingActivity extends AppCompatActivity implements OnMapReadyC
 
     private void setupMapDefaults() {
         LatLng defaultLocation =new LatLng(0, 0);
-        mMap.moveCamera(CameraUpdateFactory.newLatLng(defaultLocation));
-        centerMarker = mMap.addMarker(new MarkerOptions().position(defaultLocation).title("Selected Location"));
-        selectedLocation =defaultLocation;
+
+        setMapView(defaultLocation, 0f);
+
+        var locationClient = LocationServices.getFusedLocationProviderClient(this);
+        if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        locationClient.getLastLocation()
+                .addOnCompleteListener(location -> {
+                   var result = location.getResult();
+                   setMapView(
+                           new LatLng(result.getLatitude(), result.getLongitude()),
+                           15
+                   );
+                });
+    }
+
+    private void setMapView(LatLng location, float zoom) {
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(location, zoom));
+        centerMarker = mMap.addMarker(new MarkerOptions().position(location).title("Selected Location"));
+        selectedLocation = location;
         updateLocationText();
     }
 
